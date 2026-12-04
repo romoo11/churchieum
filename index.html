@@ -1102,7 +1102,94 @@
 .al-add span{background:#e6f4ea;color:#1e7b3a}.al-rem span{background:#fdeaea;color:#b42318}
 .al-more{margin-top:8px}
 .al-scope{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-/* 속별 명부 › 출생년도별 표 */
+/* 인쇄 화면 — 색 폴더와 설정 칸 */
+.backup-btn.on{box-shadow:inset 0 0 0 2px #E2B94B;color:#FFE9A8}
+.pr-top{padding:12px 16px !important;margin-bottom:0 !important}
+.pr-tabs{margin-top:12px}
+.pr-tabs .folder-tab{padding-left:4px;padding-right:4px}
+@media(max-width:900px){ .pr-tabs .folder-tab{flex:0 0 auto;padding-left:13px;padding-right:13px} }
+.folder-tab.pt-sok   {background:linear-gradient(180deg,#FFA273 0%,#EE6A2E 45%,#C9480F 100%)}
+.folder-tab.pt-school{background:linear-gradient(180deg,#6FD8AA 0%,#27A873 45%,#16804F 100%)}
+.folder-tab.pt-pos   {background:linear-gradient(180deg,#7CC1F5 0%,#2C8FDC 45%,#1666AB 100%)}
+.folder-tab.pt-year  {background:linear-gradient(180deg,#FFE08A 0%,#EDB42E 45%,#C8900A 100%);color:#3B2A00;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.folder-tab.pt-att   {background:linear-gradient(180deg,#7FD9D6 0%,#2AA6A2 45%,#167874 100%)}
+.folder-tab.pt-pray  {background:linear-gradient(180deg,#DE8ACB 0%,#B2449F 45%,#862875 100%)}
+.folder-tab.pt-absent{background:linear-gradient(180deg,#9FB0C8 0%,#5E7490 45%,#3D4F66 100%)}
+.folder-tab.pt-label {background:linear-gradient(180deg,#D9B38C 0%,#A8703A 45%,#7A4A1E 100%)}
+.folder-tab.pt-custom{background:linear-gradient(180deg,#A9A2F2 0%,#6A5FD6 45%,#463BA6 100%)}
+.panel.pr-panel{border-top:6px solid #ccc;border-top-left-radius:6px;border-top-right-radius:6px;margin-top:-2px;position:relative;z-index:1}
+.pr-panel.pt-sok{border-top-color:#C9480F}.pr-panel.pt-school{border-top-color:#16804F}.pr-panel.pt-pos{border-top-color:#1666AB}
+.pr-panel.pt-year{border-top-color:#C8900A}.pr-panel.pt-att{border-top-color:#167874}.pr-panel.pt-pray{border-top-color:#862875}
+.pr-panel.pt-absent{border-top-color:#3D4F66}.pr-panel.pt-label{border-top-color:#7A4A1E}.pr-panel.pt-custom{border-top-color:#463BA6}
+.pr-panel.by-set .by-lab{flex-basis:112px}
+.by-set input.by-date{width:158px}
+.by-set input.pr-title{flex:1 1 220px;max-width:420px}
+.by-set .by-line select{max-width:100%}
+/* 인쇄 화면 — 종이에 실리는 것 */
+.by-sheet .pr-block + .pr-block{margin-top:18px}
+.by-sheet .pr-grp{font-family:inherit;font-size:15.5px;font-weight:800;margin:0 0 6px;padding:0 0 4px;border:0;border-bottom:2px solid #1f2a48;color:#1b2236;display:flex;gap:8px;align-items:baseline}
+.by-sheet .pr-grp::after{display:none}
+.by-sheet .pr-grp span{font-weight:400;font-size:12.5px;color:#555}
+.by-sheet .by-tbl.pl{font-size:13.5px}
+.by-sheet .by-tbl.pl td.nm{white-space:nowrap;font-weight:700}
+.by-sheet .by-tbl.pl td.bd,.by-sheet .by-tbl.pl td.ph,.by-sheet .by-tbl.pl td.sk{white-space:nowrap}
+.by-sheet .by-tbl.pl td.nm,.by-sheet .by-tbl.pl td.bd,.by-sheet .by-tbl.pl td.ph,.by-sheet .by-tbl.pl td.sk,.by-sheet .by-tbl.pl td.num{width:1%}
+.by-sheet .by-tbl.pl.att td.num{width:auto}
+.by-sheet .by-tbl.pl td.tx{white-space:pre-wrap}
+.by-sheet .by-tbl.pl td.num{text-align:center;white-space:nowrap}
+.by-sheet .by-tbl.pl .wk-sub{font-weight:400;font-size:12px;color:#555}
+.by-sheet .by-tbl.pinfo th{width:84px;background:#f3ead6;text-align:center;font-weight:700;white-space:nowrap}
+.pr-faces{display:grid;gap:12px 8px}
+.pr-face{text-align:center;font-size:13.5px;break-inside:avoid;page-break-inside:avoid;min-width:0}
+.pr-face img,.pr-face .pr-noimg{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;border:1px solid #9aa1b3;display:block;box-sizing:border-box}
+.pr-face .pr-noimg{display:flex;align-items:center;justify-content:center;color:#9aa1b3;font-size:11px;background:#f6f6f8}
+.pr-face b{display:block;margin-top:4px;word-break:keep-all;color:#1b2236}
+@media screen and (max-width:560px){ .pr-faces{grid-template-columns:repeat(3, 1fr) !important} }
+.pr-person{border-top:2px solid #1f2a48;padding-top:9px}
+.pr-person + .pr-person{margin-top:20px}
+.pp-head{display:flex;align-items:center;gap:10px;margin-bottom:7px;color:#1b2236;flex-wrap:wrap}
+.pp-head img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #9aa1b3}
+.pp-head b{font-size:17px}
+.pp-tag{font-size:11.5px;border:1px solid #9aa1b3;border-radius:999px;padding:1px 8px;color:#555}
+.pp-sec{margin-top:9px}
+.pp-sec h3{font-family:inherit;font-size:13px;font-weight:800;margin:0 0 3px;color:#1b2236}
+.pp-none{font-size:12.5px;color:#777;margin:0}
+.lb-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line,#e5e7eb);border-radius:14px;padding:12px;margin-bottom:18px}
+.lb-page{display:grid;margin:0 auto 14px;overflow:hidden}
+.lb{box-sizing:border-box;padding:3mm 5mm;overflow:hidden;display:flex;flex-direction:column;justify-content:center;
+  border:1px dashed #b8bfce;color:#111;font-size:10.5pt;line-height:1.35;word-break:keep-all}
+.lb.lb-skip{border-style:dotted;background:#f6f6f8}
+.lb .lb-nm{font-weight:700;font-size:12.5pt;margin-top:1.5mm}
+.lb .lb-zip{font-size:10.5pt;margin-top:.8mm;letter-spacing:.06em}
+/* 교인 정보 수정 — 우편번호와 주소 찾기 */
+.addr-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.addr-row input.zip-in{width:104px;flex:0 0 auto;text-align:center}
+.modal-back .panel.addr-find{max-width:520px;padding:16px 14px}
+.addr-find .addr-box{width:100%;height:440px;max-height:62vh;min-height:400px;border:1px solid var(--line,#e5e7eb);border-radius:10px;overflow:hidden;position:relative}
+.addr-find .addr-msg{margin:10px 0}
+@media(max-width:560px){ .modal-back .panel.addr-find{padding:12px 8px} }
+@media(max-width:640px){
+  .by-sheet .by-wrap > .by-tbl.pl{min-width:620px}
+  .by-sheet .by-wrap > .by-tbl.pl.att{min-width:0}
+}
+@media print{
+  .pr-block.newpage,.pr-person.newpage{break-before:page;page-break-before:always}
+  .by-sheet .pr-grp{font-size:12pt !important;break-after:avoid;page-break-after:avoid;margin:0 0 2mm !important}
+  .by-sheet table.by-tbl.pl{font-size:10pt !important;line-height:1.4 !important}
+  .by-sheet .by-tbl.pl th,.by-sheet .by-tbl.pl td{padding:1.2mm 2mm !important}
+  .by-sheet .by-tbl.pl thead th{font-size:9.5pt !important}
+  .by-sheet .by-tbl.pinfo th{background:#f3ead6 !important;width:22mm !important}
+  .by-sheet .by-tbl thead{display:table-header-group}
+  .pr-face{font-size:9.5pt}
+  .pr-face .pr-noimg{background:#f6f6f8 !important}
+  .pp-head b{font-size:13pt}
+  .pp-sec h3{font-size:10pt !important}
+  .lb-wrap{border:none !important;padding:0 !important;margin:0 !important;overflow:visible !important;border-radius:0 !important}
+  .lb-page{margin:0 !important;break-after:page;page-break-after:always}
+  .lb-page:last-child{break-after:auto;page-break-after:auto}
+  .lb{border-color:transparent !important;background:none !important}
+}
+/* 인쇄 › 출생년도별 표 */
 .by-set .by-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
 .by-set .by-lab{font-weight:700;color:var(--pine-deep);font-size:13.5px;flex:0 0 76px}
 .by-set input.by-year{width:96px;text-align:center}
@@ -1911,13 +1998,13 @@ const schoolDeptOf = m => {
 const ROLE_LABEL = {admin:"관리자", editor:"구성원", viewer:"구성원", pending:"승인 대기"};
 
 const emptyMember = () => ({
-  id: uid(), name:"", birth:"", phone:"", address:"", position:"성도", gender:"", memo:"", photo:"",
+  id: uid(), name:"", birth:"", phone:"", address:"", zip:"", position:"성도", gender:"", memo:"", photo:"",
   sok:"", family:[], depts:[], visits:[], prayers:[]
 });
 
 /* ───────── 대문 그림 (교회와 사람들, 스테인드글라스) ───────── */
 /* 판 표시 — 고칠 때마다 바꿉니다. 로그인 화면 맨 아래에 보이므로 새 판이 올라갔는지 바로 알 수 있습니다 */
-const APP_VER = "10.19";
+const APP_VER = "10.20";
 
 /* 교회이음 로고 원본 모양(파란 판) — 로그인 화면 큰 자리에 씁니다 */
 const BRAND_TILE = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsCAMAAABOo35HAAADAFBMVEXr6+v19fUAAAACJ3HY19jIyMkENooCF1IABjG3t7gAHGWnqK3+/v4OM3fW1tcORJUAC0iOmK4TJFSxuMcALIMFSKfZ3OLGxcW+vr41RXIoOWxTZo5zh6ptd5MtZrOYpLgQVa9MVnbKycoLFDhIWoYxVZO8ws4sNlgqSYkpWqbd4OaZmZzR0dEzd8bg3t4AABhES26Ei6Vja4pWdqmWqceDhplHiNJmfKR5gpsjK1A5hNOqqqrg3uANaMlacpqlrsI0crt7krf8/PtXYXt/f3/W1db7+/v8/Pzg4N8FW8TNzc4bZLpRldXY19hkZnnk5OT7+/sbUZw8UntGaqcpa8PAwL77+/sWddDAvr7Ix8nf4N9ERVlRlOXMy87p6en+/f7AvsDJycnp6ern5+hZpuO+vr/W1dY5juNBesdWgrl3mMa+wL/Hx8gAC2QdMF0kJTkjLWQ7ku1yp9jX2NfW1tccQHwiPIM5QlpCT4GgnqXo6Ofo6OkbITwAPqY8Y5lCjOWDncaesMrp6OpZot5wtesdgd8dhuZVVVVzdH5/f/9tj8Fur+WDfo+/v8G+z+Cq///e3uHf3+Le3eDe3+Hf3+D/qv/m3ubg4N4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC4kFz8AAABAHRSTlP+/gD//v7////+//4C/5D//////v///7wE////////////eP///////////3j//v///////////////wP+//////90/wLOMFH+/5L//w7/ja///////s///y3///8TEY/+VW/Q/3kw///////W////////TK3//////ymy////////Vv////8D/wL///95/wNGYpa90QMfjAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADuqVPQAANihJREFUeNrtnYeD28a17geLMiC4MBpJm21Jisuy62zVVlldsiRbstx74rjkpd+b3CQ35eb2+3rv799958wMgAEJkCCJla0yKdrlghjMD985c6aTtRcpdyIvEFwQrHWRXnkWkijLhcD6Dwve+GlJiwAji9xwff3e/fu3b7/99ktPd/p/b0P6+uv79++F5VovCpa44f3b73xEZiUlPeHnZKGU63o5B/kzIv6XK1dN++bPt++vx6VcDRa7x1v3bn8EeWuQMpk8lUkw+/Pte+t59EXmo7r3QyCl6br2THFKEtO+uX1vvrzIHFRf3H+2SYW8wGjeub8+B9cMWPhVMD8yRYrdGlON/3NVGGhqqmm1mrhudoLLrkLKde2iafoJrk46WSzDN7fXWbEXhgWI128riIokMOmlcrn8KkueV34CyfNezZu8P82/W3Txn8qlUlIGhOPKFhfJltX9j5KoOCj2UPMeqZQrBXp2EgLQ86aZwpq+PCiVGDl4VBnYrq59dD9bXCRLVvfeSaBipPDeJXwwsmxSEsHBt+6osEyvvlouadGHmq69cy9LXCRdVmiBenwPwkjhSyDPnGtnwMqxLEAKtzPERVJZoaxiVNs6ClYnz2qFSLSSjIvo5J31VFokzQTvo6yIpCoQ6jMdOkAhyxIuTfvoXhotksIKTLCkx9TB/J5tUoIQaCIsKIjrdorjIlMm+MoPlQeRCYZ3eB5oYWHDghNd++E0LTLJ6q134EsRYIbquSDFcYHDEaVFWnfXZ8FaX//iHUXXo2oUfRV5flhxeWih4/rhZNOaTPRbxazQW+nPFyohLj2itfbv1rNgra/ffSdy7YTLSnn+kl7+hES0EtpKwFr7oVL6MmL1CXkuWaG4SiGt22uvpMPCmEEvRRWD/pyikmnp2n053iISq/twFXnBipVfxBC6JkenJGb1NwqJWWnPMytGi/fof/mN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";
@@ -1996,7 +2083,7 @@ function cleanMember(d){
   ["prayers","visits","family","depts"].forEach(k=>{
     if(x[k] != null) x[k] = Array.isArray(x[k]) ? x[k].filter(v=>v && typeof v==="object") : [];
   });
-  ["name","position","gender","birth","phone","address","memo"].forEach(k=>{
+  ["name","position","gender","birth","phone","address","memo","zip"].forEach(k=>{
     if(x[k] != null && typeof x[k] !== "string") x[k] = String(x[k]);
   });
   if(typeof x.birth==="string" && /^\d{8}$/.test(x.birth))
@@ -3257,6 +3344,9 @@ function App({sb, profile, logout, churchId, leaveChurch}){
     if(v !== view) pushHistory();
     setView(v); if(v==="members") setMemView({mode:"list"}); window.scrollTo(0,0);
   };
+  /* 인쇄 화면 — 교인 명단을 볼 수 있는 분만 (담당 없는 분·출석 체크만 맡은 분은 제외) */
+  const canPrint = !noScope && !attOnly;
+  const goPrint = () => { if(!canPrint) return; if(view !== "print") pushHistory(); setView("print"); window.scrollTo(0,0); };
   const openMember = id => {
     if(attOnly) return;
     if(isLeader && !viewMembers.some(m=>m.id===id)) return;
@@ -3327,6 +3417,8 @@ function App({sb, profile, logout, churchId, leaveChurch}){
           <div className="top-right">
             <button className="backup-btn refresh-btn" title="새로 불러오기"
               onClick={()=>window.location.reload()} aria-label="새로 불러오기">⟳</button>
+            {canPrint && <button className={"backup-btn print-btn" + (view==="print" ? " on" : "")} onClick={goPrint}
+              title="명단·현황 인쇄">인쇄</button>}
             {guestOwner && <span className={"owner-flag" + (helpOpen ? " open" : "")}
               title={helpOpen
                 ? (helpUntil ? `교회이음 운영자 · 지원 허용 중 (${helpUntil.toLocaleString("ko-KR")} 까지)` : "교회이음 운영자 · 넘기기 전이라 고칠 수 있습니다")
@@ -3388,7 +3480,7 @@ function App({sb, profile, logout, churchId, leaveChurch}){
             schoolClasses={schoolClasses} saveClasses={saveClasses}
             canOrder={canOrder} saveOrder={saveOrder} orderVer={memberOrder.length}
             canFix={canEdit || listEnts.some(isW)}
-            canBulk={isAdmin} bulkSave={bulkSaveMembers} churchName={churchName}
+            canBulk={isAdmin} bulkSave={bulkSaveMembers}
             canEditClass={(deptKey)=> canEdit ||
               listEnts.some(e => isW(e) && (entKey(e)==="S_ALL" || entKey(e)==="S_"+deptKey))}/> :
           memView.mode==="form" && memView.id && !canEditMember(byId(memView.id))
@@ -3439,6 +3531,11 @@ function App({sb, profile, logout, churchId, leaveChurch}){
             canEdit={canEdit && !noScope} seeSecret={canSeeSecret}
             openable={!noScope && !attOnly}
             meName={profile.name || profile.email} meId={profile.id}/>}
+        {view==="print" && (canPrint
+          ? <PrintCenter members={myMembers} prayMembers={seeable} att={att} specials={specials} schoolClasses={schoolClasses}
+              churchName={churchName} seeSecret={canSeeSecret} limited={!canSeeVisits} meId={profile.id}
+              canSeeAbsent={canSeeAbsent} canSeeAtt={isAdmin || isPastorNow}/>
+          : <p className="empty">인쇄는 교인 명단을 볼 수 있는 분만 쓸 수 있습니다.</p>)}
         {view==="team" && isAdmin && <Team sb={sb} me={profile} leaders={leaders} saveLeaders={saveLeaders}
           churchId={churchId} joinCode={joinCode}/>}
         {view==="cfg" && isAdmin && <ChurchConfig key={cfgVer} saveConfig={saveConfig} churchName={churchName}
@@ -3996,11 +4093,11 @@ function SchoolDept({g, canEdit, setMemView, data, saveDept, canOrder, saveOrder
   );
 }
 
-/* ───────── 속별 명부 › 출생년도별 표 — 범위를 정해 표로 보고 인쇄합니다 ─────────
+/* ───────── 인쇄 › 출생년도별 표 — 범위를 정해 표로 보고 인쇄합니다 ─────────
    속(선교회)마다 출생년도별로 묶어 「선교회 · 출생년도 · 인원 · 명단」 표를 만듭니다.
    속 나누기는 속별 명부와 같은 규칙(sokOf)을 그대로 씁니다. 넘겨받은 명단(내가 볼 수 있는 교인)만 씁니다. */
 const BY_YEAR_KEY = "churchByYearOpt";
-function SokYearTable({members, churchName, onClose}){
+function SokYearTable({members, churchName, onClose, panelClass}){
   const manual = SOK_MODE === "manual" || SOK_MODE === "area";
   const saved = useMemo(() => {
     try{ const v = JSON.parse(localStorage.getItem(BY_YEAR_KEY)); return (v && typeof v === "object" && !Array.isArray(v)) ? v : {}; }
@@ -4076,10 +4173,10 @@ function SokYearTable({members, churchName, onClose}){
 
   return (
     <div>
-      <div className="panel by-set no-print">
+      <div className={"panel by-set no-print" + (panelClass ? " " + panelClass : "")}>
         <div className="row" style={{justifyContent:"space-between"}}>
-          <h2 style={{margin:0}}>출생년도별 표 <span className="muted small">범위를 정해 표로 보고 인쇄합니다</span></h2>
-          <button type="button" className="btn sm ghost" onClick={onClose}>속별 명부로 돌아가기</button>
+          <h2 style={{margin:0}}>출생년도별 명단 <span className="muted small">선교회(속) · 출생년도 · 인원 · 명단</span></h2>
+          {onClose && <button type="button" className="btn sm ghost" onClick={onClose}>돌아가기</button>}
         </div>
         {!manual && <div className="by-line">
           <span className="by-lab">구분</span>
@@ -4111,7 +4208,7 @@ function SokYearTable({members, churchName, onClose}){
           {hasAbsent && <label className="by-chk"><input type="checkbox" checked={withAbsent} onChange={e => setWithAbsent(e.target.checked)}/>장기결석자도 넣기</label>}
         </div>
         <div className="by-line">
-          <button type="button" className="btn" disabled={total === 0} onClick={() => { try{ window.print(); }catch(_){} }}>인쇄</button>
+          <button type="button" className="btn pr-go" disabled={total === 0} onClick={() => { try{ window.print(); }catch(_){} }}>인쇄</button>
           <span className="by-tip">아래 표가 그대로 인쇄됩니다. 인쇄 창에서 「PDF로 저장」을 고르면 파일로 남길 수 있습니다.</span>
         </div>
       </div>
@@ -4149,8 +4246,704 @@ function SokYearTable({members, churchName, onClose}){
   );
 }
 
-function MemberList({members: members0, setMemView, canEdit, schoolClasses, saveClasses, canEditClass, canOrder, saveOrder, canFix = false, canBulk = false, bulkSave, churchName = ""}){
-  const [yearTbl, setYearTbl] = useState(false);     /* 속별 명부 › 출생년도별 표를 보는 중인가 */
+/* ═════════ 인쇄 — 위 띠의 「인쇄」 단추로 여는 화면 ═════════
+   색 폴더마다 한 가지씩 뽑습니다: 속별 · 교회학교 · 직분별 · 출생년도별 · 출석 현황 · 중보기도 · 장기결석 · 주소 라벨 · 맞춤
+   · 넘겨받은 명단(내가 볼 수 있는 교인)만 씁니다 — 속장은 자기 속만 나옵니다.
+   · 심방은 화면에서 볼 수 있는 것만(남의 심방은 권한이 있을 때만), 긴밀 기도는 볼 수 있는 분에게만 나옵니다.
+   · 인쇄할 때는 설정 칸(no-print)이 빠지고 종이(.by-sheet / .lb-wrap)만 남습니다. */
+const prStr = v => v == null ? "" : String(v);
+const prArr = v => (Array.isArray(v) ? v : []).filter(x => x && typeof x === "object");
+/* 자료가 어긋나 있어도 멈추지 않게 — 빈 칸·숫자로 들어간 값·이름 없는 교인을 글자로 맞춰 둡니다 */
+const prList = ms => (Array.isArray(ms) ? ms : []).filter(m => m && typeof m === "object" && m.id != null)
+  .map(m => ({...m, name: prStr(m.name).trim() || "(이름 없음)", birth: prStr(m.birth), position: prStr(m.position).trim(),
+    phone: prStr(m.phone), address: prStr(m.address).trim(), zip: zipOnly(m.zip), memo: prStr(m.memo), gender: prStr(m.gender).trim()}));
+const prDay = () => { const d = new Date(); return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`; };
+const prSok = m => { try{ return sokOf(m); }catch(_){ return null; } };
+const prDept = m => { try{ return schoolDeptOf(m); }catch(_){ return null; } };
+const prSokKey = s => s ? (s.id ? String(s.id) : String(s.g) + s.n) : "";
+/* 「속회」 칸에 적는 짧은 이름 — 나이로 나누는 교회는 "3여선교회", 직접 정한 교회는 속 이름 */
+const prKeyShort = k => {
+  if(k === "MIN") return "교역자"; if(k === "SAMO") return "사모"; if(k === "zz") return "미지정";
+  if(!(SOK_MODE === "manual" || SOK_MODE === "area") && /^[남여]\d+$/.test(k)) return k.slice(1) + k[0] + "선교회";
+  try{ return prStr(sokKeyLabel(k)); }catch(_){ return prStr(k); }
+};
+const prKeyLong = k => {
+  if(k === "MIN") return "교역자"; if(k === "SAMO") return "사모"; if(k === "zz") return "속 미지정";
+  try{ return prStr(sokKeyLabel(k)); }catch(_){ return prStr(k); }
+};
+const prSokName = (m, raw) => {             /* raw: 장기결석자도 원래 속을 적습니다 */
+  if(isLongAbsent(m) && !raw) return "장기결석";
+  if(isMinister(m)) return "교역자";
+  if(isSamo(m)) return "사모";
+  const s = prSok(m); if(s) return prKeyShort(prSokKey(s));
+  const d = isLongAbsent(m) ? null : prDept(m); return d ? prStr(d.label).replace(/\s*\(.*\)\s*$/, "") : "";
+};
+const prPhoto = m => (typeof m.photo === "string" && /^(data:image\/|https?:\/\/)/.test(m.photo)) ? m.photo : "";
+const prYearOf = m => /^\d{4}/.test(m.birth) ? Number(m.birth.slice(0, 4)) : 0;
+const prYearIn = v => /^\d{4}$/.test(v) ? Number(v) : null;
+/* 한 사람의 예배별 출석 — 올해·누적·최근 출석일 */
+const prAttRows = (m, att, specials) => {
+  const a = att && typeof att === "object" ? att : {};
+  const year = String(new Date().getFullYear());
+  const base = (Array.isArray(SERVICES) ? SERVICES : []).filter(s => s && s.key);
+  const known = [...base, ...prArr(specials).filter(s => s.key)];
+  const has = (d, k) => { const x = a[d] && typeof a[d] === "object" ? a[d][k] : null; return Array.isArray(x) && x.includes(m.id); };
+  const days = Object.keys(a).filter(d => typeof d === "string" && a[d] && typeof a[d] === "object").sort();
+  return known.map(s => {
+    const ds = days.filter(d => has(d, s.key));
+    return {key: s.key, label: prStr(s.label), total: ds.length, year: ds.filter(d => d.startsWith(year)).length, last: ds.length ? ds[ds.length - 1] : ""};
+  }).filter(r => base.some(x => x.key === r.key) || r.total > 0);
+};
+
+const PrChk = ({on, set, children}) =>
+  <label className="by-chk"><input type="checkbox" checked={!!on} onChange={e => set(e.target.checked)}/>{children}</label>;
+const PrBar = ({disabled, tip}) => (
+  <div className="by-line">
+    <button type="button" className="btn pr-go" disabled={!!disabled} onClick={() => { try{ window.print(); }catch(_){} }}>인쇄</button>
+    <span className="by-tip">{tip || "아래 내용이 그대로 인쇄됩니다. 인쇄 창에서 「PDF로 저장」을 고르면 파일로 남길 수 있습니다."}</span>
+  </div>);
+const PrYear = ({v, set, ph}) =>
+  <input className="by-year" type="text" inputMode="numeric" maxLength={4} placeholder={ph} value={v}
+    onChange={e => set(e.target.value.replace(/[^0-9]/g, "").slice(0, 4))}/>;
+function PrSheet({title, sub, notes, children}){
+  return (
+    <div className="by-sheet">
+      <h1>{title}</h1>
+      <div className="by-sub">{sub ? sub + " · " : ""}{prDay()} 기준</div>
+      {children}
+      <div className="by-note">{notes}{notes ? <br/> : null}※ 개인정보가 담긴 자료입니다. 교회 밖으로 나가지 않게 살펴 주세요.</div>
+    </div>);
+}
+const PrNone = ({children}) => <div className="panel empty no-print">{children}</div>;
+
+/* ── 속별 명단: 이름 · 생년월일 · 속회 · 연락처 · 주소 ── */
+function PrSok({members, church}){
+  const [pick, setPick] = useState("all");
+  const [newPage, setNewPage] = useState(false);
+  const [byName, setByName] = useState(false);
+  const map = {};
+  members.forEach(m => {
+    if(isLongAbsent(m)) return;
+    let key;
+    if(isMinister(m)) key = "MIN";
+    else if(isSamo(m)) key = "SAMO";
+    else { const s = prSok(m); if(s) key = prSokKey(s); else if(prDept(m)) return; else key = "zz"; }   /* 교회학교 나이는 속별 명단에 없음 */
+    (map[key] || (map[key] = [])).push(m);
+  });
+  let order = ["MIN", "SAMO", "zz"];
+  try{ order = ["MIN", "SAMO", ...sokKeys().map(String), "zz"]; }catch(_){}
+  const all = order.filter(k => map[k]).map(k => ({key: k, label: prKeyLong(k), short: prKeyShort(k), items: map[k].slice().sort(byName ? koSort : orderSort)}));
+  const groups = pick === "all" ? all : all.filter(g => g.key === pick);
+  const total = groups.reduce((n, g) => n + g.items.length, 0);
+  return (
+    <React.Fragment>
+      <div className="panel pr-panel by-set no-print pt-sok">
+        <h2 style={{margin:0}}>속별 명단 <span className="muted small">이름 · 생년월일 · 속회 · 연락처 · 주소</span></h2>
+        <div className="by-line">
+          <span className="by-lab">뽑을 속</span>
+          <select value={pick} onChange={e => setPick(e.target.value)}>
+            <option value="all">전체 ({all.reduce((n, g) => n + g.items.length, 0)}명)</option>
+            {all.map(g => <option key={g.key} value={g.key}>{g.label} ({g.items.length}명)</option>)}
+          </select>
+        </div>
+        <div className="by-line">
+          <span className="by-lab">적는 방법</span>
+          <PrChk on={newPage} set={setNewPage}>속마다 새 쪽에서 시작</PrChk>
+          <PrChk on={byName} set={setByName}>가나다순 (끄면 교회가 정한 순서)</PrChk>
+        </div>
+        <PrBar disabled={total === 0}/>
+      </div>
+      {total === 0 ? <PrNone>뽑을 교인이 없습니다.</PrNone> :
+      <PrSheet title={`${church} 속별 명단`} sub={`총 ${total}명`}>
+        {groups.map((g, i) => (
+          <div key={g.key} className={"pr-block" + (newPage && i > 0 ? " newpage" : "")}>
+            <h2 className="pr-grp">{g.label} <span>{g.items.length}명</span></h2>
+            <div className="by-wrap"><table className="by-tbl pl">
+              <thead><tr><th>이름</th><th>생년월일</th><th>속회</th><th>연락처</th><th>주소</th></tr></thead>
+              <tbody>{g.items.map(m => (
+                <tr key={m.id}><td className="nm">{m.name}{m.position ? " " + m.position : ""}</td><td className="bd">{m.birth}</td>
+                  <td className="sk">{g.short}</td><td className="ph">{m.phone}</td><td className="ad">{m.address}</td></tr>))}</tbody>
+            </table></div>
+          </div>))}
+      </PrSheet>}
+    </React.Fragment>);
+}
+
+/* ── 교회학교 반별 명단: 이름 · 생년월일 · 반 · 연락처 · 주소 · 메모 ── */
+function PrSchool({members, church, schoolClasses}){
+  const [pick, setPick] = useState("all");
+  const [newPage, setNewPage] = useState(false);
+  const depts = (Array.isArray(SCHOOL_DEPTS) ? SCHOOL_DEPTS : []).filter(s => s && s.key);
+  const data = schoolClasses && typeof schoolClasses === "object" ? schoolClasses : {};
+  const all = depts.map(s => {
+    const items = members.filter(m => { const d = prDept(m); return d && d.key === s.key; }).sort(orderSort);
+    const dd = data[s.key] && typeof data[s.key] === "object" ? data[s.key] : {};
+    const classes = Array.isArray(dd.classes) ? prArr(dd.classes).filter(c => c.id != null)
+      : ((DEFAULT_CLASSES[s.key] || []).map((n, i) => ({id: "c" + s.key + i, name: n})));
+    const of = dd.of && typeof dd.of === "object" ? dd.of : {};
+    const bucket = {}; classes.forEach(c => { bucket[c.id] = []; });
+    const rest = [];
+    items.forEach(m => { const cid = of[m.id]; if(cid != null && bucket[cid]) bucket[cid].push(m); else rest.push(m); });
+    const rows = classes.map(c => ({key: s.key + "|" + c.id, name: prStr(c.name) || "이름 없는 반", items: bucket[c.id]})).filter(r => r.items.length);
+    if(rest.length) rows.push({key: s.key + "|rest", name: classes.length ? "반 미배정" : "", items: rest});
+    return {key: s.key, label: prStr(s.label), rows, n: items.length};
+  }).filter(d => d.n > 0);
+  const shown = pick === "all" ? all : all.filter(d => d.key === pick);
+  const total = shown.reduce((n, d) => n + d.n, 0);
+  let first = true;
+  return (
+    <React.Fragment>
+      <div className="panel pr-panel by-set no-print pt-school">
+        <h2 style={{margin:0}}>교회학교 반별 명단 <span className="muted small">이름 · 생년월일 · 반 · 연락처 · 주소 · 메모</span></h2>
+        <div className="by-line">
+          <span className="by-lab">뽑을 부서</span>
+          <select value={pick} onChange={e => setPick(e.target.value)}>
+            <option value="all">전체 ({all.reduce((n, d) => n + d.n, 0)}명)</option>
+            {all.map(d => <option key={d.key} value={d.key}>{d.label} ({d.n}명)</option>)}
+          </select>
+        </div>
+        <div className="by-line">
+          <span className="by-lab">적는 방법</span>
+          <PrChk on={newPage} set={setNewPage}>반마다 새 쪽에서 시작</PrChk>
+        </div>
+        <PrBar disabled={total === 0}/>
+      </div>
+      {total === 0 ? <PrNone>교회학교 나이의 교인이 없습니다.</PrNone> :
+      <PrSheet title={`${church} 교회학교 반별 명단`} sub={`총 ${total}명`}>
+        {shown.map(d => d.rows.map(r => {
+          const brk = newPage && !first; first = false;
+          return (
+          <div key={r.key} className={"pr-block" + (brk ? " newpage" : "")}>
+            <h2 className="pr-grp">{d.label}{r.name ? " · " + r.name : ""} <span>{r.items.length}명</span></h2>
+            <div className="by-wrap"><table className="by-tbl pl">
+              <thead><tr><th>이름</th><th>생년월일</th><th>반</th><th>연락처</th><th>주소</th><th>메모</th></tr></thead>
+              <tbody>{r.items.map(m => (
+                <tr key={m.id}><td className="nm">{m.name}</td><td className="bd">{m.birth}</td><td className="sk">{r.name}</td>
+                  <td className="ph">{m.phone}</td><td className="ad">{m.address}</td><td className="tx">{m.memo}</td></tr>))}</tbody>
+            </table></div>
+          </div>); }))}
+      </PrSheet>}
+    </React.Fragment>);
+}
+
+/* ── 직분별 명단: 이름과 사진 ── */
+function PrPos({members, church}){
+  const [off, setOff] = useState([]);
+  const [cols, setCols] = useState(6);
+  const map = {};
+  members.forEach(m => { if(isLongAbsent(m)) return; const p = m.position || "성도"; (map[p] || (map[p] = [])).push(m); });
+  const P = Array.isArray(POSITIONS) ? POSITIONS : [];
+  const all = [...P.filter(p => map[p]), ...Object.keys(map).filter(p => !P.includes(p)).sort((a, b) => a.localeCompare(b, "ko"))];
+  const groups = all.filter(p => !off.includes(p)).map(p => ({pos: p, items: map[p].slice().sort(orderSort)}));
+  const total = groups.reduce((n, g) => n + g.items.length, 0);
+  const toggle = p => setOff(o => o.includes(p) ? o.filter(x => x !== p) : [...o, p]);
+  return (
+    <React.Fragment>
+      <div className="panel pr-panel by-set no-print pt-pos">
+        <h2 style={{margin:0}}>직분별 명단 <span className="muted small">이름과 사진</span></h2>
+        <div className="by-line">
+          <span className="by-lab">넣을 직분</span>
+          <div className="svc-tabs" style={{margin:0}}>
+            {all.map(p => <button key={p} type="button" className={off.includes(p) ? "" : "on"} aria-pressed={!off.includes(p)}
+              onClick={() => toggle(p)}>{p} {map[p].length}</button>)}
+          </div>
+          <button type="button" className="btn sm ghost" onClick={() => setOff([])}>모두 넣기</button>
+          <button type="button" className="btn sm ghost" onClick={() => setOff(all.slice())}>모두 빼기</button>
+        </div>
+        <div className="by-line">
+          <span className="by-lab">한 줄에</span>
+          <select value={cols} onChange={e => setCols(Number(e.target.value) || 6)}>
+            {[4, 5, 6, 8].map(n => <option key={n} value={n}>{n}명</option>)}
+          </select>
+          <span className="by-tip">사진이 없는 분은 빈 칸으로 나옵니다.</span>
+        </div>
+        <PrBar disabled={total === 0}/>
+      </div>
+      {total === 0 ? <PrNone>넣을 직분을 골라 주세요.</PrNone> :
+      <PrSheet title={`${church} 직분별 명단`} sub={`총 ${total}명`}>
+        {groups.map(g => (
+          <div key={g.pos} className="pr-block">
+            <h2 className="pr-grp">{g.pos} <span>{g.items.length}명</span></h2>
+            <div className="pr-faces" style={{gridTemplateColumns: `repeat(${cols}, 1fr)`}}>
+              {g.items.map(m => (
+                <div key={m.id} className="pr-face">
+                  {prPhoto(m) ? <img src={prPhoto(m)} alt=""/> : <div className="pr-noimg">사진 없음</div>}
+                  <b>{m.name}</b>
+                </div>))}
+            </div>
+          </div>))}
+      </PrSheet>}
+    </React.Fragment>);
+}
+
+/* ── 출석 현황: 주별 · 월별 · 년별 ── */
+function PrAtt({att, church}){
+  const a = att && typeof att === "object" ? att : {};
+  const [unit, setUnit] = useState("week");
+  const [weeks, setWeeks] = useState(12);
+  const [end, setEnd] = useState(todayStr());
+  const days = Object.keys(a).filter(d => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && a[d] && typeof a[d] === "object" && !isNaN(new Date(d + "T00:00:00"))).sort();
+  const thisYear = String(new Date().getFullYear());
+  const years = [...new Set([...days.map(d => d.slice(0, 4)), thisYear])].sort();
+  const [year, setYear] = useState(thisYear);
+  const base = (Array.isArray(SERVICES) ? SERVICES : []).filter(s => s && s.key);
+  const colOf = k => base.some(s => s.key === k) ? k : "__sp";
+  const key = x => `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`;
+  const sunOf = d => { const x = new Date(d + "T00:00:00"); x.setDate(x.getDate() - x.getDay()); return x; };
+
+  /* 줄(주·달·해)을 먼저 정하고, 날짜마다 맞는 줄에 더합니다 */
+  let rows = [];
+  if(unit === "week"){
+    const e = /^\d{4}-\d{2}-\d{2}$/.test(end) && !isNaN(new Date(end + "T00:00:00")) ? end : todayStr();
+    const last = sunOf(e);
+    for(let i = weeks - 1; i >= 0; i--){
+      const s = new Date(last); s.setDate(s.getDate() - i * 7);
+      const t = new Date(s); t.setDate(t.getDate() + 6);
+      rows.push({id: key(s), label: `${s.getFullYear()}년 ${s.getMonth() + 1}월 ${Math.ceil(s.getDate() / 7)}주`,
+        sub: `${s.getMonth() + 1}/${s.getDate()}~${t.getMonth() + 1}/${t.getDate()}`});
+    }
+  } else if(unit === "month"){
+    const now = new Date();
+    const upto = year === thisYear ? now.getMonth() + 1 : 12;
+    for(let m = 1; m <= upto; m++) rows.push({id: `${year}-${pad(m)}`, label: `${year}년 ${m}월`, sub: ""});
+  } else {
+    rows = years.filter(y => days.some(d => d.startsWith(y))).map(y => ({id: y, label: `${y}년`, sub: ""}));
+  }
+  const idx = {}; rows.forEach((r, i) => { r.c = {}; r.sum = 0; idx[r.id] = i; });
+  days.forEach(d => {
+    const id = unit === "week" ? key(sunOf(d)) : unit === "month" ? d.slice(0, 7) : d.slice(0, 4);
+    const i = idx[id]; if(i === undefined) return;
+    Object.keys(a[d]).forEach(k => {
+      const ids = a[d][k]; if(!Array.isArray(ids) || !ids.length) return;
+      const c = colOf(k); const cell = rows[i].c[c] || (rows[i].c[c] = {sum: 0, cnt: 0});
+      cell.sum += ids.length; cell.cnt += 1; rows[i].sum += ids.length;
+    });
+  });
+  const cols = [...base.map(s => ({key: s.key, label: prStr(s.label)})), {key: "__sp", label: "특별예배"}].filter(c => rows.some(r => r.c[c.key]));
+  const any = cols.length > 0;
+  const cellTxt = c => !c ? "-" : unit === "week" ? String(c.sum) : `${Math.round(c.sum / c.cnt)} (${c.cnt}회)`;
+  const foot = k => {
+    const cs = rows.map(r => r.c[k]).filter(Boolean);
+    if(!cs.length) return "-";
+    if(unit === "week") return String(Math.round(cs.reduce((n, c) => n + c.sum, 0) / cs.length));
+    const s = cs.reduce((n, c) => n + c.sum, 0), n = cs.reduce((x, c) => x + c.cnt, 0);
+    return `${Math.round(s / n)} (${n}회)`;
+  };
+  const sums = rows.map(r => r.sum).filter(v => v > 0);
+  const footSum = !sums.length ? "-" : unit === "week" ? String(Math.round(sums.reduce((x, y) => x + y, 0) / sums.length)) : String(sums.reduce((x, y) => x + y, 0));
+  const unitName = unit === "week" ? "주별" : unit === "month" ? "월별" : "년별";
+  const range = !rows.length ? "" : unit === "week" ? `${rows[0].label} ~ ${rows[rows.length - 1].label}` : unit === "month" ? `${year}년` : `${rows[0].label} ~ ${rows[rows.length - 1].label}`;
+  return (
+    <React.Fragment>
+      <div className="panel pr-panel by-set no-print pt-att">
+        <h2 style={{margin:0}}>출석 현황 <span className="muted small">주별 · 월별 · 년별</span></h2>
+        <div className="by-line">
+          <span className="by-lab">묶는 단위</span>
+          <div className="svc-tabs" style={{margin:0}}>
+            {[["week", "주별"], ["month", "월별"], ["year", "년별"]].map(([v, l]) =>
+              <button key={v} type="button" className={unit === v ? "on" : ""} onClick={() => setUnit(v)}>{l}</button>)}
+          </div>
+        </div>
+        {unit === "week" && <div className="by-line">
+          <span className="by-lab">기간</span>
+          <input className="by-date" type="date" value={end} onChange={e => setEnd(e.target.value)}/><span>까지 최근</span>
+          <select value={weeks} onChange={e => setWeeks(Number(e.target.value) || 12)}>
+            {[4, 8, 12, 26, 52].map(n => <option key={n} value={n}>{n}주</option>)}
+          </select>
+        </div>}
+        {unit === "month" && <div className="by-line">
+          <span className="by-lab">연도</span>
+          <select value={year} onChange={e => setYear(e.target.value)}>
+            {years.map(y => <option key={y} value={y}>{y}년</option>)}
+          </select>
+        </div>}
+        <PrBar disabled={!any}/>
+      </div>
+      {!any ? <PrNone>이 기간에는 출석 기록이 없습니다.</PrNone> :
+      <PrSheet title={`${church} 출석 현황 (${unitName})`} sub={range}
+        notes={unit === "week"
+          ? "※ 칸의 숫자는 그 주에 체크된 출석 인원입니다(미소속 방문자 포함). 맨 아래 줄은 기록이 있는 주의 평균입니다."
+          : "※ 칸의 숫자는 모인 날의 평균 출석 인원이고, 괄호 안은 모인 횟수입니다. 연인원은 출석을 모두 더한 수입니다."}>
+        <div className="by-wrap"><table className="by-tbl pl att">
+          <thead><tr><th>{unit === "week" ? "주" : unit === "month" ? "달" : "해"}</th>{cols.map(c => <th key={c.key}>{c.label}</th>)}<th>{unit === "week" ? "합계" : "연인원"}</th></tr></thead>
+          <tbody>
+            {rows.map(r => (
+              <tr key={r.id}><td className="nm">{r.label}{r.sub ? <span className="wk-sub"> {r.sub}</span> : null}</td>
+                {cols.map(c => <td key={c.key} className="num">{cellTxt(r.c[c.key])}</td>)}
+                <td className="num">{r.sum || "-"}</td></tr>))}
+            <tr className="tot"><td className="nm">{unit === "week" ? "평균" : "전체"}</td>
+              {cols.map(c => <td key={c.key} className="num">{foot(c.key)}</td>)}<td className="num">{footSum}</td></tr>
+          </tbody>
+        </table></div>
+      </PrSheet>}
+    </React.Fragment>);
+}
+
+/* ── 중보기도 제목: 일반과 긴밀을 나누어 ── */
+function PrPray({members, church, seeSecret}){
+  const [kind, setKind] = useState("normal");     /* normal | secret | both */
+  const [status, setStatus] = useState("open");   /* open | answered | all */
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const kindNow = seeSecret ? kind : "normal";
+  const dOK = v => /^\d{4}-\d{2}-\d{2}$/.test(v);
+  const all = members.flatMap(m => prArr(m.prayers).map(p => ({id: prStr(p.id), date: prStr(p.date), request: prStr(p.request),
+      answered: p.status === "answered", answeredDate: prStr(p.answeredDate), secret: !!p.secret, who: m.name + (m.position ? " " + m.position : ""), mid: m.id})))
+    .filter(p => seeSecret || !p.secret)                      /* 긴밀 기도는 볼 수 있는 분에게만 — 처음부터 뺍니다 */
+    .filter(p => status === "all" || (status === "answered") === p.answered)
+    .filter(p => (!dOK(from) || p.date >= from) && (!dOK(to) || p.date <= to))
+    .sort((x, y) => y.date.localeCompare(x.date));
+  const normal = all.filter(p => !p.secret), secret = all.filter(p => p.secret);
+  const secs = kindNow === "normal" ? [{k: "n", title: "", items: normal}]
+    : kindNow === "secret" ? [{k: "s", title: "", items: secret}]
+    : [{k: "n", title: "일반 기도 제목", items: normal}, {k: "s", title: "긴밀 기도 제목", items: secret}];
+  const total = secs.reduce((n, s) => n + s.items.length, 0);
+  const hasSecret = kindNow !== "normal" && secret.length > 0;
+  const stName = status === "open" ? "요청 중" : status === "answered" ? "응답됨" : "전체";
+  return (
+    <React.Fragment>
+      <div className="panel pr-panel by-set no-print pt-pray">
+        <h2 style={{margin:0}}>중보기도 제목 <span className="muted small">{seeSecret ? "일반과 긴밀을 나누어 뽑습니다" : "일반 기도 제목"}</span></h2>
+        {seeSecret && <div className="by-line">
+          <span className="by-lab">종류</span>
+          <div className="svc-tabs" style={{margin:0}}>
+            {[["normal", "일반만"], ["secret", "긴밀만"], ["both", "일반 + 긴밀 (따로)"]].map(([v, l]) =>
+              <button key={v} type="button" className={kind === v ? "on" : ""} onClick={() => setKind(v)}>{l}</button>)}
+          </div>
+        </div>}
+        <div className="by-line">
+          <span className="by-lab">상태</span>
+          <div className="svc-tabs" style={{margin:0}}>
+            {[["open", "요청 중"], ["answered", "응답됨"], ["all", "전체"]].map(([v, l]) =>
+              <button key={v} type="button" className={status === v ? "on" : ""} onClick={() => setStatus(v)}>{l}</button>)}
+          </div>
+        </div>
+        <div className="by-line">
+          <span className="by-lab">요청일</span>
+          <input className="by-date" type="date" value={from} onChange={e => setFrom(e.target.value)}/><span>부터</span>
+          <input className="by-date" type="date" value={to} onChange={e => setTo(e.target.value)}/><span>까지</span>
+          <span className="by-tip">비워 두면 모든 날짜</span>
+        </div>
+        <PrBar disabled={total === 0}/>
+      </div>
+      {total === 0 ? <PrNone>조건에 맞는 기도 제목이 없습니다.</PrNone> :
+      <PrSheet title={`${church} 중보기도 제목${kindNow === "secret" ? " (긴밀)" : kindNow === "both" ? " (일반 · 긴밀)" : ""}`}
+        sub={`${stName} · 총 ${total}건`}
+        notes={hasSecret ? "※ 긴밀 기도 제목이 들어 있습니다. 목회자와 관리자 외에는 보이지 않게 해 주세요." : ""}>
+        {secs.map((s, i) => (
+          <div key={s.k} className={"pr-block" + (i > 0 ? " newpage" : "")}>
+            {s.title && <h2 className="pr-grp">{s.title} <span>{s.items.length}건</span></h2>}
+            {s.items.length === 0 ? <p className="pp-none">해당하는 기도 제목이 없습니다.</p> :
+            <div className="by-wrap"><table className="by-tbl pl">
+              <thead><tr><th>요청일</th><th>이름</th><th>기도 제목</th><th>상태</th></tr></thead>
+              <tbody>{s.items.map((p, j) => (
+                <tr key={p.mid + "|" + p.id + "|" + j}><td className="bd">{p.date}</td><td className="nm">{p.who}</td>
+                  <td className="tx">{p.request}</td><td className="sk">{p.answered ? "응답" + (p.answeredDate ? ` (${p.answeredDate})` : "") : "요청 중"}</td></tr>))}</tbody>
+            </table></div>}
+          </div>))}
+      </PrSheet>}
+    </React.Fragment>);
+}
+
+/* ── 한 사람의 내용 묶음 — 장기결석자 명단과 맞춤 인쇄가 함께 씁니다 ── */
+function PrPerson({m, parts, att, specials, limited, meId, seeSecret, newPage}){
+  const P = parts || {};
+  const visits = prArr(m.visits).filter(v => !limited || v.byId === meId)      /* 남의 심방은 볼 수 있는 분에게만 */
+    .slice().sort((x, y) => prStr(y.when).localeCompare(prStr(x.when)));
+  const prayers = prArr(m.prayers).filter(p => seeSecret || !p.secret)          /* 긴밀 기도는 볼 수 있는 분에게만 */
+    .slice().sort((x, y) => prStr(y.date).localeCompare(prStr(x.date)));
+  const fam = prArr(m.family), depts = prArr(m.depts);
+  const age = /^\d{4}-\d{2}-\d{2}$/.test(m.birth) ? calcAge(m.birth) : null;
+  const info = [];
+  if(P.birth) info.push(["생년월일", m.birth ? m.birth + (age !== null && !isNaN(age) ? ` (${age}세)` : "") : "미입력"]);
+  if(P.gender) info.push(["성별", m.gender || "미입력"]);
+  if(P.sok) info.push(["속회", prSokName(m, true) || "미지정"]);
+  if(P.phone) info.push(["연락처", m.phone || "미입력"]);
+  if(P.address) info.push(["주소", m.address ? (m.zip ? `(${m.zip}) ` : "") + m.address : "미입력"]);
+  if(P.memo && m.memo) info.push(["메모", m.memo]);
+  const attRows = P.att ? prAttRows(m, att, specials) : [];
+  const Sec = ({title, n, children}) => <div className="pp-sec"><h3>{title}{n != null ? ` ${n}건` : ""}</h3>{children}</div>;
+  return (
+    <div className={"pr-person" + (newPage ? " newpage" : "")}>
+      <div className="pp-head">
+        {P.photo && prPhoto(m) ? <img src={prPhoto(m)} alt=""/> : null}
+        <b>{m.name}</b><span>{m.position || "성도"}</span>
+        {isLongAbsent(m) && <span className="pp-tag">장기결석</span>}
+      </div>
+      {info.length > 0 && <table className="by-tbl pl pinfo"><tbody>
+        {info.map(([k, v]) => <tr key={k}><th>{k}</th><td className="tx">{v}</td></tr>)}</tbody></table>}
+      {P.family && <Sec title="가족" n={fam.length}>{fam.length === 0 ? <p className="pp-none">등록된 가족이 없습니다.</p> :
+        <table className="by-tbl pl"><thead><tr><th>관계</th><th>이름</th><th>나이</th><th>직업 / 학교</th></tr></thead>
+          <tbody>{fam.map((f, i) => <tr key={i}><td className="sk">{prStr(f.relation)}</td><td className="nm">{prStr(f.name)}</td>
+            <td className="sk">{/^\d{1,3}$/.test(prStr(f.age)) ? f.age + "세" : prStr(f.age)}</td><td className="tx">{prStr(f.job)}</td></tr>)}</tbody></table>}</Sec>}
+      {P.depts && <Sec title="봉사" n={depts.length}>{depts.length === 0 ? <p className="pp-none">등록된 봉사 이력이 없습니다.</p> :
+        <table className="by-tbl pl"><thead><tr><th>부서</th><th>기간</th><th>상태</th></tr></thead>
+          <tbody>{[...depts.filter(d => d.current), ...depts.filter(d => !d.current)].map((d, i) => <tr key={i}><td className="nm">{prStr(d.name)}</td>
+            <td className="sk">{(d.from || d.to) ? `${prStr(d.from) || "?"} ~ ${d.current ? "현재" : (prStr(d.to) || "?")}` : "기간 없음"}</td>
+            <td className="sk">{d.current ? "섬기는 중" : "지난 봉사"}</td></tr>)}</tbody></table>}</Sec>}
+      {P.att && <Sec title="예배 출석">{attRows.length === 0 ? <p className="pp-none">출석 기록이 없습니다.</p> :
+        <table className="by-tbl pl"><thead><tr><th>예배</th><th>올해 출석</th><th>누적</th><th>최근 출석일</th></tr></thead>
+          <tbody>{attRows.map(r => <tr key={r.key}><td className="nm">{r.label}</td><td className="num">{r.year}회</td>
+            <td className="num">{r.total}회</td><td className="sk">{r.last || "기록 없음"}</td></tr>)}</tbody></table>}</Sec>}
+      {P.visits && <Sec title="심방" n={visits.length}>{visits.length === 0 ? <p className="pp-none">심방 기록이 없습니다.</p> :
+        <table className="by-tbl pl"><thead><tr><th>일시</th><th>목적</th><th>내용</th><th>적은 분</th></tr></thead>
+          <tbody>{visits.map((v, i) => <tr key={i}><td className="bd">{prStr(v.when).replace("T", " ")}</td><td className="sk">{prStr(v.purpose)}</td>
+            <td className="tx">{prStr(v.note)}</td><td className="sk">{prStr(v.by)}</td></tr>)}</tbody></table>}</Sec>}
+      {P.prayers && <Sec title="중보기도" n={prayers.length}>{prayers.length === 0 ? <p className="pp-none">기도 제목이 없습니다.</p> :
+        <table className="by-tbl pl"><thead><tr><th>요청일</th><th>기도 제목</th><th>상태</th></tr></thead>
+          <tbody>{prayers.map((p, i) => <tr key={i}><td className="bd">{prStr(p.date)}</td>
+            <td className="tx">{p.secret ? "[긴밀] " : ""}{prStr(p.request)}</td>
+            <td className="sk">{p.status === "answered" ? "응답" + (p.answeredDate ? ` (${prStr(p.answeredDate)})` : "") : "요청 중"}</td></tr>)}</tbody></table>}</Sec>}
+    </div>);
+}
+const PR_ALL_PARTS = {photo:true, birth:true, gender:true, sok:true, phone:true, address:true, memo:true, family:true, depts:true, att:true, visits:true, prayers:true};
+
+/* ── 장기결석자 명단: 그분의 모든 내용 ── */
+function PrAbsent({members, church, att, specials, limited, meId, seeSecret}){
+  const [newPage, setNewPage] = useState(false);
+  const list = members.filter(isLongAbsent).sort(orderSort);
+  return (
+    <React.Fragment>
+      <div className="panel pr-panel by-set no-print pt-absent">
+        <h2 style={{margin:0}}>장기결석자 명단 <span className="muted small">신상 · 가족 · 봉사 · 예배출석 · 심방 · 중보기도</span></h2>
+        <div className="by-line">
+          <span className="by-lab">적는 방법</span>
+          <PrChk on={newPage} set={setNewPage}>한 분마다 새 쪽에서 시작</PrChk>
+        </div>
+        <PrBar disabled={list.length === 0}/>
+      </div>
+      {list.length === 0 ? <PrNone>장기결석자로 옮겨 둔 분이 없습니다.</PrNone> :
+      <PrSheet title={`${church} 장기결석자 명단`} sub={`총 ${list.length}명`}
+        notes={(limited ? "※ 심방은 본인이 적은 기록만 나옵니다. " : "") + (!seeSecret ? "※ 긴밀 기도 제목은 나오지 않습니다." : "")}>
+        {list.map((m, i) => <PrPerson key={m.id} m={m} parts={PR_ALL_PARTS} att={att} specials={specials}
+          limited={limited} meId={meId} seeSecret={seeSecret} newPage={newPage && i > 0}/>)}
+      </PrSheet>}
+    </React.Fragment>);
+}
+
+/* ── 우편 주소 라벨: 주소 → 받는 분 ── */
+const PR_LABELS = {
+  "14": {c:2, r:7, w:99.1, h:38.1, name:"14칸 (2줄 × 7칸)"},
+  "16": {c:2, r:8, w:99.1, h:33.9, name:"16칸 (2줄 × 8칸)"},
+  "21": {c:3, r:7, w:63.5, h:38.1, name:"21칸 (3줄 × 7칸)"},
+  "24": {c:3, r:8, w:63.5, h:33.9, name:"24칸 (3줄 × 8칸)"},
+};
+function PrLabel({members}){
+  const [kind, setKind] = useState("14");
+  const [honor, setHonor] = useState("nim");      /* nim | gwiha | none */
+  const [merge, setMerge] = useState(true);
+  const [pos, setPos] = useState("all");
+  const [start, setStart] = useState("1");
+  const S = PR_LABELS[kind] || PR_LABELS["14"];
+  const gap = 2.54, top = (297 - S.r * S.h) / 2, side = (210 - S.c * S.w - (S.c - 1) * gap) / 2;
+  const base = members.filter(m => !isLongAbsent(m));
+  const P = Array.isArray(POSITIONS) ? POSITIONS : [];
+  const have = [...new Set(base.map(m => m.position || "성도"))];
+  const posList = [...P.filter(p => have.includes(p)), ...have.filter(p => !P.includes(p)).sort((a, b) => a.localeCompare(b, "ko"))];
+  const picked = base.filter(m => pos === "all" || (m.position || "성도") === pos).sort(orderSort);
+  const withAd = picked.filter(m => m.address);
+  const noAd = picked.length - withAd.length;
+  const plain = m => !m.position || ["성도", "청년", "방문"].includes(m.position);   /* 직분을 붙여 부르지 않는 분 */
+  const to = (m, n) => {
+    const who = plain(m) ? m.name : m.name + " " + m.position;
+    if(n > 1) return honor === "none" ? `${who} 가정` : plain(m) ? `${who} 님 가정` : `${who}님 가정`;
+    return honor === "nim" ? (plain(m) ? `${who} 님` : `${who}님`) : honor === "gwiha" ? `${who} 귀하` : who;
+  };
+  const items = [];
+  if(merge){
+    const seen = {};
+    withAd.forEach(m => { const k = m.address.replace(/\s+/g, " "); if(seen[k]) seen[k].n += 1; else { seen[k] = {m, n: 1}; items.push(seen[k]); } });
+  } else withAd.forEach(m => items.push({m, n: 1}));
+  const per = S.c * S.r;
+  const skip = Math.min(per - 1, Math.max(0, (parseInt(start, 10) || 1) - 1));
+  const cells = [...Array(skip).fill(null), ...items];
+  const pages = []; for(let i = 0; i < cells.length; i += per) pages.push(cells.slice(i, i + per));
+  return (
+    <React.Fragment>
+      {/* 라벨 용지는 여백이 따로 있어, 이 폴더를 인쇄할 때만 쪽 여백을 용지에 맞춥니다 */}
+      <style>{`@media print{ @page{ size:A4; margin:${top.toFixed(2)}mm ${side.toFixed(2)}mm 0 ${side.toFixed(2)}mm; } }`}</style>
+      <div className="panel pr-panel by-set no-print pt-label">
+        <h2 style={{margin:0}}>우편 주소 라벨 <span className="muted small">주소 · 받는 분 · 우편번호</span></h2>
+        <div className="by-line">
+          <span className="by-lab">라벨 용지</span>
+          <select value={kind} onChange={e => { setKind(e.target.value); setStart("1"); }}>
+            {Object.keys(PR_LABELS).map(k => <option key={k} value={k}>A4 {PR_LABELS[k].name} · {PR_LABELS[k].w}×{PR_LABELS[k].h}mm</option>)}
+          </select>
+          <span>시작 칸</span>
+          <input className="by-year" type="text" inputMode="numeric" maxLength={2} value={start}
+            onChange={e => setStart(e.target.value.replace(/[^0-9]/g, "").slice(0, 2))}/>
+          <span className="by-tip">쓰다 남은 용지는 비어 있는 첫 칸 번호를 적습니다.</span>
+        </div>
+        <div className="by-line">
+          <span className="by-lab">받는 분</span>
+          <select value={pos} onChange={e => setPos(e.target.value)}>
+            <option value="all">전체 교인</option>
+            {posList.map(p => <option key={p} value={p}>{p}</option>)}
+          </select>
+          <select value={honor} onChange={e => setHonor(e.target.value)}>
+            <option value="nim">홍길동 권사님</option>
+            <option value="gwiha">홍길동 권사 귀하</option>
+            <option value="none">홍길동 권사</option>
+          </select>
+          <PrChk on={merge} set={setMerge}>주소가 같은 가족은 한 장으로</PrChk>
+        </div>
+        <PrBar disabled={items.length === 0}
+          tip="인쇄 창에서 배율을 「100%(실제 크기)」로 두세요. 용지마다 여백이 조금씩 달라, 먼저 보통 종이에 뽑아 라벨 용지와 겹쳐 보시기를 권합니다."/>
+        <div className="by-line"><span className="by-tip">라벨 {items.length}장 · {pages.length}쪽{noAd ? ` · 주소가 없는 ${noAd}명은 빠졌습니다` : ""}
+          {items.some(it => !it.m.zip) ? ` · 우편번호가 없는 ${items.filter(it => !it.m.zip).length}장은 주소와 이름만 나옵니다 (교인 정보 수정의 「주소 찾기」로 넣습니다)` : ""}</span></div>
+      </div>
+      {items.length === 0 ? <PrNone>주소가 적힌 교인이 없습니다.</PrNone> :
+      <div className="lb-wrap">
+        {pages.map((pg, pi) => (
+          <div key={pi} className="lb-page" style={{gridTemplateColumns: `repeat(${S.c}, ${S.w}mm)`, gridAutoRows: `${S.h}mm`, columnGap: `${gap}mm`,
+              width: `${(S.c * S.w + (S.c - 1) * gap).toFixed(2)}mm`, height: `${(S.r * S.h - 0.4).toFixed(2)}mm`}}>
+            {pg.map((it, i) => it
+              ? <div key={i} className="lb"><div className="lb-ad">{it.m.address}</div><div className="lb-nm">{to(it.m, it.n)}</div>
+                  {it.m.zip ? <div className="lb-zip">(우) {it.m.zip}</div> : null}</div>
+              : <div key={i} className="lb lb-skip"></div>)}
+          </div>))}
+      </div>}
+    </React.Fragment>);
+}
+
+/* ── 맞춤: 대상과 인쇄 항목을 직접 고릅니다 ── */
+function PrCustom({members, church, att, specials, limited, meId, seeSecret, canSeeAbsent}){
+  const [gender, setGender] = useState("all");
+  const [posOn, setPosOn] = useState([]);                 /* 고른 직분 — 비어 있으면 전체 */
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const [sokPick, setSokPick] = useState("all");
+  const [withAbsent, setWithAbsent] = useState(false);
+  const [F, setF] = useState({birth:true, sok:true, phone:true, address:true});
+  const [X, setX] = useState({family:false, depts:false, att:false, visits:false, prayers:false});
+  const [title, setTitle] = useState("");
+  const [newPage, setNewPage] = useState(false);
+  const P = Array.isArray(POSITIONS) ? POSITIONS : [];
+  const have = [...new Set(members.map(m => m.position || "성도"))];
+  const posList = [...P.filter(p => have.includes(p)), ...have.filter(p => !P.includes(p)).sort((a, b) => a.localeCompare(b, "ko"))];
+  let sokList = []; try{ sokList = sokKeys().map(String); }catch(_){}
+  let lo = prYearIn(from), hi = prYearIn(to);
+  if(lo != null && hi != null && lo > hi){ const t = lo; lo = hi; hi = t; }
+  const list = members.filter(m => {
+    if(isLongAbsent(m) && !(canSeeAbsent && withAbsent)) return false;
+    if(gender !== "all" && m.gender !== gender) return false;
+    if(posOn.length && !posOn.includes(m.position || "성도")) return false;
+    if(lo != null || hi != null){ const y = prYearOf(m); if(!y || (lo != null && y < lo) || (hi != null && y > hi)) return false; }
+    if(sokPick !== "all" && prSokKey(prSok(m)) !== sokPick) return false;
+    return true;
+  }).sort(orderSort);
+  const anyX = Object.keys(X).some(k => X[k]);
+  const cond = [gender === "all" ? "" : gender === "여" ? "여자" : "남자", posOn.length ? posOn.join("·") : "",
+    (lo != null && hi != null) ? `${lo}~${hi}년생` : lo != null ? `${lo}년생부터` : hi != null ? `${hi}년생까지` : "",
+    sokPick !== "all" ? prKeyShort(sokPick) : "", (canSeeAbsent && withAbsent) ? "장기결석자 포함" : ""].filter(Boolean);
+  const togglePos = p => setPosOn(o => o.includes(p) ? o.filter(x => x !== p) : [...o, p]);
+  const fChk = (k, l) => <PrChk key={k} on={F[k]} set={v => setF(o => ({...o, [k]: v}))}>{l}</PrChk>;
+  const xChk = (k, l) => <PrChk key={k} on={X[k]} set={v => setX(o => ({...o, [k]: v}))}>{l}</PrChk>;
+  const cols = [["birth", "생년월일", "bd", m => m.birth], ["sok", "속회", "sk", m => prSokName(m)],
+    ["phone", "연락처", "ph", m => m.phone], ["address", "주소", "ad", m => m.address]].filter(c => F[c[0]]);
+  return (
+    <React.Fragment>
+      <div className="panel pr-panel by-set no-print pt-custom">
+        <h2 style={{margin:0}}>맞춤 인쇄 <span className="muted small">대상과 인쇄 항목을 직접 고릅니다</span></h2>
+        <div className="by-line">
+          <span className="by-lab">제목</span>
+          <input className="pr-title" type="text" maxLength={40} placeholder={`${church} 교인 명단`} value={title} onChange={e => setTitle(e.target.value)}/>
+        </div>
+        <div className="by-line">
+          <span className="by-lab">대상 · 성별</span>
+          <div className="svc-tabs" style={{margin:0}}>
+            {[["all", "전체"], ["여", "여자"], ["남", "남자"]].map(([v, l]) =>
+              <button key={v} type="button" className={gender === v ? "on" : ""} onClick={() => setGender(v)}>{l}</button>)}
+          </div>
+        </div>
+        <div className="by-line">
+          <span className="by-lab">대상 · 직분</span>
+          <div className="svc-tabs" style={{margin:0}}>
+            {posList.map(p => <button key={p} type="button" className={posOn.includes(p) ? "on" : ""} aria-pressed={posOn.includes(p)}
+              onClick={() => togglePos(p)}>{p}</button>)}
+          </div>
+          <span className="by-tip">{posOn.length ? "" : "고르지 않으면 모든 직분"}</span>
+          {posOn.length > 0 && <button type="button" className="btn sm ghost" onClick={() => setPosOn([])}>직분 모두</button>}
+        </div>
+        <div className="by-line">
+          <span className="by-lab">대상 · 출생년도</span>
+          <PrYear v={from} set={setFrom} ph="예: 1960"/><span>년생부터</span>
+          <PrYear v={to} set={setTo} ph="예: 1970"/><span>년생까지</span>
+          <span className="by-tip">비워 두면 모든 출생년도</span>
+        </div>
+        <div className="by-line">
+          <span className="by-lab">대상 · 속회</span>
+          <select value={sokPick} onChange={e => setSokPick(e.target.value)}>
+            <option value="all">전체</option>
+            {sokList.map(k => <option key={k} value={k}>{prKeyLong(k)}</option>)}
+          </select>
+          {canSeeAbsent && members.some(isLongAbsent) && <PrChk on={withAbsent} set={setWithAbsent}>장기결석자도 넣기</PrChk>}
+        </div>
+        <div className="by-line">
+          <span className="by-lab">인쇄 · 기본</span>
+          {fChk("birth", "생년월일")}{fChk("sok", "속회")}{fChk("phone", "연락처")}{fChk("address", "주소")}
+        </div>
+        <div className="by-line">
+          <span className="by-lab">인쇄 · 기록</span>
+          {xChk("family", "가족")}{xChk("depts", "봉사")}{xChk("att", "예배출석")}{xChk("visits", "심방")}{xChk("prayers", "중보기도")}
+          {anyX && <PrChk on={newPage} set={setNewPage}>한 분마다 새 쪽</PrChk>}
+        </div>
+        <PrBar disabled={list.length === 0}/>
+      </div>
+      {list.length === 0 ? <PrNone>조건에 맞는 분이 없습니다. 대상을 다시 골라 주세요.</PrNone> :
+      <PrSheet title={title.trim() || `${church} 교인 명단`} sub={`${cond.length ? "대상: " + cond.join(" · ") + " · " : ""}총 ${list.length}명`}
+        notes={anyX ? ((X.visits && limited ? "※ 심방은 본인이 적은 기록만 나옵니다. " : "") + (X.prayers && !seeSecret ? "※ 긴밀 기도 제목은 나오지 않습니다." : "")) : ""}>
+        {anyX
+          ? list.map((m, i) => <PrPerson key={m.id} m={m} parts={{...F, ...X}} att={att} specials={specials}
+              limited={limited} meId={meId} seeSecret={seeSecret} newPage={newPage && i > 0}/>)
+          : <div className="by-wrap"><table className="by-tbl pl">
+              <thead><tr><th>번호</th><th>이름</th>{cols.map(c => <th key={c[0]}>{c[1]}</th>)}</tr></thead>
+              <tbody>{list.map((m, i) => (
+                <tr key={m.id}><td className="num">{i + 1}</td><td className="nm">{m.name}{m.position ? " " + m.position : ""}</td>
+                  {cols.map(c => <td key={c[0]} className={c[2]}>{c[3](m)}</td>)}</tr>))}</tbody>
+            </table></div>}
+      </PrSheet>}
+    </React.Fragment>);
+}
+
+/* ── 인쇄 화면 본체 — 색 폴더 ── */
+function PrintCenter({members: m0, prayMembers: p0, att, specials, schoolClasses, churchName, seeSecret, limited, meId, canSeeAbsent, canSeeAtt}){
+  const members = useMemo(() => prList(m0), [m0]);
+  const prayMembers = useMemo(() => prList(p0), [p0]);
+  const tabs = [
+    {k:"sok", l:"속별"}, {k:"school", l:"교회학교"}, {k:"pos", l:"직분별"}, {k:"year", l:"출생년도별"},
+    ...(canSeeAtt ? [{k:"att", l:"출석 현황"}] : []),
+    {k:"pray", l:"중보기도"},
+    ...(canSeeAbsent ? [{k:"absent", l:"장기결석"}] : []),
+    {k:"label", l:"주소 라벨"}, {k:"custom", l:"맞춤"},
+  ];
+  const [tab, setTab] = useState("sok");
+  const cur = tabs.some(t => t.k === tab) ? tab : "sok";
+  const church = prStr(churchName).trim() || "우리교회";
+  const care = {att, specials, limited, meId, seeSecret};
+  return (
+    <div className="pr-center">
+      <div className="panel no-print pr-top">
+        <h2 style={{margin:0}}>인쇄 <span className="muted small">폴더를 골라 설정한 뒤 [인쇄]를 누릅니다 · 교인 {members.filter(m => !isLongAbsent(m)).length}명</span></h2>
+      </div>
+      <div className="folder-tabs pr-tabs no-print" role="tablist">
+        {tabs.map(t => (
+          <button key={t.k} type="button" role="tab" aria-selected={cur === t.k}
+            className={"folder-tab pt-" + t.k + (cur === t.k ? " on" : "")} onClick={() => setTab(t.k)}>{t.l}</button>))}
+      </div>
+      {cur === "sok" && <PrSok members={members} church={church}/>}
+      {cur === "school" && <PrSchool members={members} church={church} schoolClasses={schoolClasses}/>}
+      {cur === "pos" && <PrPos members={members} church={church}/>}
+      {cur === "year" && <SokYearTable members={members} churchName={church} panelClass="pr-panel pt-year"/>}
+      {cur === "att" && canSeeAtt && <PrAtt att={att} church={church}/>}
+      {cur === "pray" && <PrPray members={prayMembers} church={church} seeSecret={seeSecret}/>}
+      {cur === "absent" && canSeeAbsent && <PrAbsent members={members} church={church} {...care}/>}
+      {cur === "label" && <PrLabel members={members}/>}
+      {cur === "custom" && <PrCustom members={members} church={church} canSeeAbsent={canSeeAbsent} {...care}/>}
+    </div>);
+}
+
+function MemberList({members: members0, setMemView, canEdit, schoolClasses, saveClasses, canEditClass, canOrder, saveOrder, canFix = false, canBulk = false, bulkSave}){
   const [bulk, setBulk] = useState(false);          /* 여러 명 고치기 중인가 */
   const [sel, setSel] = useState([]);               /* 고른 교인 id */
   const [bulkVal, setBulkVal] = useState("");       /* 새 직분 또는 새 속 */
@@ -4164,7 +4957,6 @@ function MemberList({members: members0, setMemView, canEdit, schoolClasses, save
       : {...m, name:str(m.name), birth:str(m.birth), position:str(m.position), phone:str(m.phone), address:str(m.address)}), [members0]);
   const [ordering, setOrdering] = useState(null);   /* 순서를 바꾸는 중인 묶음 */
   const [book, setBook] = useState("all"); // all=교인 명부 | sok=속별 명부
-  const yearOn = book==="sok" && yearTbl;
   const [q, setQ] = useState("");
   const [pos, setPos] = useState("전체");
   const [mode, setMode] = useState("pos"); // pos=직분별 | name=가나다순
@@ -4275,18 +5067,18 @@ function MemberList({members: members0, setMemView, canEdit, schoolClasses, save
 
   return (
     <div>
-      <div className={"panel" + (yearOn ? " no-print" : "")}>
+      <div className="panel">
         <div className="row" style={{justifyContent:"space-between"}}>
           <h2 style={{margin:0}}>교인 <span className="muted small">{members.filter(m=>!isLongAbsent(m)).length}명
             {members.some(isLongAbsent) && ` · 장기결석 ${members.filter(isLongAbsent).length}명`}</span></h2>
           {canEdit && <button className="btn gold" onClick={()=>setMemView({mode:"form"})}>+ 새 교인 등록</button>}
         </div>
         <div className="svc-tabs" style={{marginTop:14, marginBottom:0}}>
-          <button className={book==="all"?"on":""} onClick={()=>{ setYearTbl(false); setBook("all"); }}>교인 명부</button>
-          <button className={book==="sok"?"on":""} onClick={()=>{ setYearTbl(false); setBook("sok"); }}>속별 명부</button>
-          <button className={book==="school"?"on":""} onClick={()=>{ setYearTbl(false); setBook("school"); }}>교회학교</button>
+          <button className={book==="all"?"on":""} onClick={()=>setBook("all")}>교인 명부</button>
+          <button className={book==="sok"?"on":""} onClick={()=>setBook("sok")}>속별 명부</button>
+          <button className={book==="school"?"on":""} onClick={()=>setBook("school")}>교회학교</button>
         </div>
-        {!yearOn && <div className="row" style={{marginTop:12}}>
+        <div className="row" style={{marginTop:12}}>
           {!(book==="all" && mode==="order") &&
           <input placeholder="이름·연락처·주소 검색" value={q} onChange={e=>setQ(e.target.value)} style={{flex:"1 1 200px"}}/>}
           {book==="all" && mode!=="order" && <select value={pos} onChange={e=>setPos(e.target.value)}>
@@ -4302,11 +5094,8 @@ function MemberList({members: members0, setMemView, canEdit, schoolClasses, save
             <button className={"btn sm ghost" + (bulk ? " on" : "")} style={{marginLeft:8}}
               onClick={()=>{ setBulk(!bulk); setSel([]); setBulkVal(""); }}>
               {bulk ? "단체수정 끝내기" : "단체수정"}</button>}
-          {book==="sok" && !bulk &&
-            <button className="btn sm ghost" style={{marginLeft:8}}
-              onClick={()=>{ setOrdering(null); setYearTbl(true); }}>출생년도별 표 · 인쇄</button>}
-        </div>}
-        {!yearOn && (book==="sok" || book==="school") && canOrder && saveOrder &&   /* 안내글은 고칠 수 있는 분에게만 */
+        </div>
+        {(book==="sok" || book==="school") && canOrder && saveOrder &&   /* 안내글은 고칠 수 있는 분에게만 */
           <p className="lead-note"><i></i>{book==="sok" ? "속마다" : "반마다"} 첫 칸(금색 테두리)은 {book==="sok" ? "속장" : "리더"} 자리입니다.
             {" "}순서는 머리표의 [순서] 단추로 수정합니다.</p>}
       </div>
@@ -4330,8 +5119,7 @@ function MemberList({members: members0, setMemView, canEdit, schoolClasses, save
                   ? "고른 분의 속을 직접 지정합니다. 주소 방식이면 주소보다 이 지정이 우선합니다."
                   : "이 교회는 나이로 자동 배정합니다. 직접 지정하면 그분들은 자동 배정에서 빠져 고정됩니다."}</span>
           </div>}
-      {yearOn ? <SokYearTable members={members} churchName={churchName} onClose={()=>setYearTbl(false)}/> :
-       list.length===0 ? <div className="panel empty">조건에 맞는 교인이 없습니다.</div> :
+      {list.length===0 ? <div className="panel empty">조건에 맞는 교인이 없습니다.</div> :
        book==="school" ?
         <div>
           {schoolGroups.every(g=>g.items.length===0) ?
@@ -4399,14 +5187,81 @@ function MemberList({members: members0, setMemView, canEdit, schoolClasses, save
 }
 
 /* ───────── 교인 등록/수정 ───────── */
+/* ───────── 주소 찾기 — 카카오 우편번호 서비스 ─────────
+   신청이나 열쇠 없이 쓰는 공개 서비스입니다. 「주소 찾기」를 누를 때에만 불러오고,
+   못 불러오면(인터넷이 끊겼을 때 등) 주소와 우편번호를 직접 적으면 됩니다. */
+const POSTCODE_SRC = "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
+const postcodeCtor = () => {
+  try{ return (window.kakao && window.kakao.Postcode) || (window.daum && window.daum.Postcode) || null; }catch(_){ return null; }
+};
+let postcodeWait = null;
+function loadPostcode(){
+  if(postcodeCtor()) return Promise.resolve(postcodeCtor());
+  if(postcodeWait) return postcodeWait;
+  postcodeWait = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    let done = false;
+    const end = ok => { if(done) return; done = true; clearTimeout(t);
+      if(ok) resolve(ok); else { postcodeWait = null; try{ s.remove(); }catch(_){} reject(new Error("주소 찾기를 불러오지 못했습니다")); } };
+    const t = setTimeout(() => end(postcodeCtor()), 10000);
+    s.src = POSTCODE_SRC; s.async = true;
+    s.onload = () => { let n = 0; const tick = () => { const c = postcodeCtor(); if(c) end(c); else if(++n > 20) end(null); else setTimeout(tick, 100); }; tick(); };
+    s.onerror = () => end(null);
+    document.head.appendChild(s);
+  });
+  return postcodeWait;
+}
+const zipOnly = v => { const z = String(v == null ? "" : v).replace(/[^0-9]/g, ""); return z.length === 5 ? z : ""; };
+function AddressFinder({onPick, onClose}){
+  const box = useRef(null);
+  const [state, setState] = useState("loading");     /* loading | ok | fail */
+  useEffect(() => {
+    let alive = true;
+    loadPostcode().then(P => {
+      if(!alive || !box.current) return;
+      try{
+        new P({
+          oncomplete: d => {
+            if(!alive || !d || typeof d !== "object") return;
+            const jibun = d.userSelectedType === "J";
+            const base = String((jibun ? (d.jibunAddress || d.autoJibunAddress) : (d.roadAddress || d.autoRoadAddress)) || d.address || "").trim();
+            if(!base) return;
+            const bld = !jibun && d.buildingName ? ` (${String(d.buildingName).trim()})` : "";
+            onPick({address: base + bld, zip: zipOnly(d.zonecode)});
+          },
+          width: "100%", height: "100%",
+        }).embed(box.current, {autoClose: false});
+        setState("ok");
+      }catch(_){ setState("fail"); }
+    }).catch(() => { if(alive) setState("fail"); });
+    return () => { alive = false; };
+  }, []);
+  return (
+    <div className="modal-back" onClick={onClose}>
+      <div className="panel addr-find" onClick={e => e.stopPropagation()}>
+        <div className="row" style={{justifyContent:"space-between", alignItems:"center"}}>
+          <h2 style={{margin:0}}>주소 찾기</h2>
+          <button type="button" className="btn sm ghost" onClick={onClose}>닫기</button>
+        </div>
+        <p className="muted small" style={{margin:"8px 0"}}>도로 이름·건물 이름·동 이름으로 찾아 고르면 주소와 우편번호가 들어갑니다. 동·호수는 고른 뒤 주소 칸 끝에 이어 적어 주세요.</p>
+        {state === "loading" && <p className="muted small addr-msg">불러오는 중…</p>}
+        {state === "fail" && <p className="empty addr-msg">주소 찾기를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요. 주소와 우편번호를 직접 적으셔도 됩니다.</p>}
+        {/* 검색 칸은 크기가 잡힌 채로 있어야 서비스가 제대로 그려집니다 — 못 불러왔을 때만 숨깁니다 */}
+        <div className="addr-box" ref={box} style={state === "fail" ? {display:"none"} : null}></div>
+      </div>
+    </div>);
+}
+
 function MemberForm({init, onSave, onCancel, canAbsent = false}){
   /* 자료가 어긋나도 멈추지 않게 — 가족·봉사 칸이 없는 교인도 열립니다 */
   const [m, setM] = useState(() => {
     const o = init ? JSON.parse(JSON.stringify(init)) : emptyMember();
     ["family","depts","visits","prayers"].forEach(k => { if(!Array.isArray(o[k])) o[k] = []; });
-    ["name","position","gender","birth","phone","address","memo"].forEach(k => { if(o[k] == null) o[k] = ""; else if(typeof o[k] !== "string") o[k] = String(o[k]); });
+    ["name","position","gender","birth","phone","address","memo","zip"].forEach(k => { if(o[k] == null) o[k] = ""; else if(typeof o[k] !== "string") o[k] = String(o[k]); });
     return o;
   });
+  const [finding, setFinding] = useState(false);     /* 주소 찾기 창을 띄웠는가 */
+  const addrRef = useRef(null);
   const set = (k,v)=>setM(o=>({...o,[k]:v}));
   const setArr = (k, i, f, v)=>setM(o=>{ const a=[...o[k]]; a[i]={...a[i],[f]:v}; return {...o,[k]:a}; });
   const addRow = (k, row)=>setM(o=>({...o,[k]:[...o[k], row]}));
@@ -4471,8 +5326,20 @@ function MemberForm({init, onSave, onCancel, canAbsent = false}){
           <b>장기결석자</b>
           <span className="muted">— 재적 교인 수·출석 명단·생일에서 빠지고, 속에서 나와 "장기결석자"로 모입니다. 관리자와 교역자만 봅니다.</span>
         </label>}
-      <div className="field"><label>주소</label>
-        <input value={m.address} onChange={e=>set("address",e.target.value)} placeholder="시/구/동 상세주소"/></div>
+      <div className="field"><label>주소 <span className="muted small">(「주소 찾기」로 고르면 우편번호가 함께 들어갑니다)</span></label>
+        <div className="addr-row">
+          <input className="zip-in" value={m.zip} inputMode="numeric" maxLength={5} placeholder="우편번호" aria-label="우편번호"
+            onChange={e=>set("zip", e.target.value.replace(/[^0-9]/g,"").slice(0,5))}/>
+          <button type="button" className="btn sm ghost" onClick={()=>setFinding(true)}>주소 찾기</button>
+          {m.zip && <span className="muted small">주소를 바꾸면 우편번호도 다시 찾아 주세요.</span>}
+        </div>
+        <input ref={addrRef} value={m.address} onChange={e=>set("address",e.target.value)} placeholder="시/구/동 상세주소"/></div>
+      {finding && <AddressFinder onClose={()=>setFinding(false)}
+        onPick={({address, zip}) => {
+          setM(o => ({...o, address, zip}));
+          setFinding(false);
+          setTimeout(() => { try{ const el = addrRef.current; if(el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }catch(_){} }, 60);
+        }}/>}
       <div className="field"><label>메모</label>
         <textarea rows="2" value={m.memo} onChange={e=>set("memo",e.target.value)} placeholder="특이사항, 신앙 배경 등"/></div>
 
@@ -4601,7 +5468,7 @@ function MemberDetail({m, att, setMemView, update, remove, canEdit, canDelete, a
                 ? "미지정 — 주소에 맞는 속이 없습니다. 주소를 확인하거나 '정보 수정'에서 속회를 골라 주세요"
                 : "미지정 — 성별과 생년월일을 입력하면 자동 배정됩니다"}</span>}{m.gender && <span className="muted small"> · 성별: {m.gender}</span>}</td></tr>
             <tr><th>연락처</th><td>{m.phone ? <a href={"tel:"+m.phone.replace(/[^0-9+]/g,"")}>{m.phone}</a> : <span className="muted">미입력</span>}</td></tr>
-            <tr><th>주소</th><td>{m.address || <span className="muted">미입력</span>}</td></tr>
+            <tr><th>주소</th><td>{zipOnly(m.zip) ? `(${zipOnly(m.zip)}) ` : ""}{m.address || <span className="muted">미입력</span>}</td></tr>
             {m.memo && <tr><th>메모</th><td>
               <div className={"memo-box" + (memoOpen ? " open" : "")} style={{whiteSpace:"pre-wrap"}}>{m.memo}</div>
               {String(m.memo).split("\n").length > 3 || String(m.memo).length > 120
@@ -6139,7 +7006,7 @@ function ChurchConfig({saveConfig, churchName, homePhoto, homePhotoReady, initia
 /* ═══ 업데이트 소식 — 새 기능을 올릴 때 맨 위에 한 줄씩 더합니다 ═══
    who: "all" 모두 · "pastor" 관리자·교역자 · "admin" 관리자만  (쓸 수 없는 분에게는 보이지 않습니다) */
 const UPDATES = [
-  {date:"2026-12-04", who:"pastor", text:"교인 → 속별 명부에 「출생년도별 표 · 인쇄」가 생겼습니다. 출생년도 범위를 정해 표로 보고 바로 인쇄할 수 있습니다."},
+  {date:"2026-12-04", who:"pastor", text:"위쪽 띠에 「인쇄」 단추가 생겼습니다. 속별·교회학교 반별·직분별(사진)·출생년도별 명단, 출석 현황, 중보기도 제목, 주소 라벨, 맞춤 명단을 폴더에서 골라 인쇄합니다. 교인 정보 수정에는 「주소 찾기」가 생겨, 주소를 고르면 우편번호가 함께 들어가고 주소 라벨에 찍힙니다."},
   {date:"2026-11-20", who:"admin",  text:"출석 화면 맨 아래에 「출석 체크 기록」이 생겼습니다. 누가 언제 누구를 체크했는지 담임목사님만 보실 수 있습니다."},
   {date:"2026-10-15", who:"admin",  text:"홈 화면 배너에 올해 교회 표어를 넣을 수 있습니다. 설정 → 사진·표어에서 적어 주세요. 교회 사진은 왼쪽에 더 크게 나옵니다."},
   {date:"2026-10-12", who:"all",    text:"대문 화면과 앱 아이콘을 새 교회이음 로고에 맞춰 바꿨습니다. 휴대폰 바탕화면 아이콘은 지웠다가 다시 '홈 화면에 추가'하시면 새것으로 바뀝니다."},
