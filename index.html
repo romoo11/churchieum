@@ -1167,6 +1167,24 @@
 .modal-back .panel.addr-find{max-width:520px;padding:16px 14px}
 .addr-find .addr-box{width:100%;height:440px;max-height:62vh;min-height:400px;border:1px solid var(--line,#e5e7eb);border-radius:10px;overflow:hidden;position:relative}
 .addr-find .addr-msg{margin:10px 0}
+/* 우편번호 채우기 창 */
+.modal-back .panel.zip-fill{max-width:640px;max-height:88vh;overflow:auto;padding:16px 16px 18px}
+.zip-fill .zf-list{border-top:1px solid var(--line,#e5e7eb)}
+.zip-fill .zf-row{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line,#e5e7eb)}
+.zip-fill .zf-ad{flex:1 1 auto;min-width:0;font-size:14.5px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.zip-fill .zf-row .btn{flex:0 0 auto;white-space:nowrap}
+.zip-fill .zf-last{display:flex;align-items:center;gap:10px;background:#eef6ee;border:1px solid #cfe3cf;border-radius:10px;padding:9px 12px;margin:0 0 10px;font-size:14px;line-height:1.45}
+.zip-fill .zf-last > div{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.zip-fill .zf-last .btn{flex:0 0 auto;white-space:nowrap}
+.zip-fill .zf-auto{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:#f3f5fb;border:1px solid #dfe4f1;border-radius:10px;padding:10px 12px;margin:0 0 10px}
+.zip-fill .zf-auto .btn{flex:0 0 auto;white-space:nowrap}
+.zip-fill .zf-auto > .muted{flex:1 1 260px;min-width:0;line-height:1.5}
+.zip-fill .zf-run{font-weight:700;white-space:nowrap}
+.zip-fill .zf-msg{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:#fff7e6;border:1px solid #f0dfb5;font-size:14px;line-height:1.5}
+.zip-fill .zf-autolist{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:#eef6ee;border:1px solid #cfe3cf;font-size:14px}
+.zip-fill .zf-why{color:#a15c00;font-weight:600}
+.by-set .zip-line{align-items:center}
+@media(max-width:560px){ .modal-back .panel.zip-fill{padding:12px 10px 14px} }
 @media(max-width:560px){ .modal-back .panel.addr-find{padding:12px 8px} }
 @media(max-width:640px){
   .by-sheet .by-wrap > .by-tbl.pl{min-width:620px}
@@ -2004,7 +2022,7 @@ const emptyMember = () => ({
 
 /* ───────── 대문 그림 (교회와 사람들, 스테인드글라스) ───────── */
 /* 판 표시 — 고칠 때마다 바꿉니다. 로그인 화면 맨 아래에 보이므로 새 판이 올라갔는지 바로 알 수 있습니다 */
-const APP_VER = "10.20b";
+const APP_VER = "10.21";
 
 /* 교회이음 로고 원본 모양(파란 판) — 로그인 화면 큰 자리에 씁니다 */
 const BRAND_TILE = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsCAMAAABOo35HAAADAFBMVEXr6+v19fUAAAACJ3HY19jIyMkENooCF1IABjG3t7gAHGWnqK3+/v4OM3fW1tcORJUAC0iOmK4TJFSxuMcALIMFSKfZ3OLGxcW+vr41RXIoOWxTZo5zh6ptd5MtZrOYpLgQVa9MVnbKycoLFDhIWoYxVZO8ws4sNlgqSYkpWqbd4OaZmZzR0dEzd8bg3t4AABhES26Ei6Vja4pWdqmWqceDhplHiNJmfKR5gpsjK1A5hNOqqqrg3uANaMlacpqlrsI0crt7krf8/PtXYXt/f3/W1db7+/v8/Pzg4N8FW8TNzc4bZLpRldXY19hkZnnk5OT7+/sbUZw8UntGaqcpa8PAwL77+/sWddDAvr7Ix8nf4N9ERVlRlOXMy87p6en+/f7AvsDJycnp6ern5+hZpuO+vr/W1dY5juNBesdWgrl3mMa+wL/Hx8gAC2QdMF0kJTkjLWQ7ku1yp9jX2NfW1tccQHwiPIM5QlpCT4GgnqXo6Ofo6OkbITwAPqY8Y5lCjOWDncaesMrp6OpZot5wtesdgd8dhuZVVVVzdH5/f/9tj8Fur+WDfo+/v8G+z+Cq///e3uHf3+Le3eDe3+Hf3+D/qv/m3ubg4N4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC4kFz8AAABAHRSTlP+/gD//v7////+//4C/5D//////v///7wE////////////eP///////////3j//v///////////////wP+//////90/wLOMFH+/5L//w7/ja///////s///y3///8TEY/+VW/Q/3kw///////W////////TK3//////ymy////////Vv////8D/wL///95/wNGYpa90QMfjAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADuqVPQAANihJREFUeNrtnYeD28a17geLMiC4MBpJm21Jisuy62zVVlldsiRbstx74rjkpd+b3CQ35eb2+3rv799958wMgAEJkCCJla0yKdrlghjMD985c6aTtRcpdyIvEFwQrHWRXnkWkijLhcD6Dwve+GlJiwAji9xwff3e/fu3b7/99ktPd/p/b0P6+uv79++F5VovCpa44f3b73xEZiUlPeHnZKGU63o5B/kzIv6XK1dN++bPt++vx6VcDRa7x1v3bn8EeWuQMpk8lUkw+/Pte+t59EXmo7r3QyCl6br2THFKEtO+uX1vvrzIHFRf3H+2SYW8wGjeub8+B9cMWPhVMD8yRYrdGlON/3NVGGhqqmm1mrhudoLLrkLKde2iafoJrk46WSzDN7fXWbEXhgWI128riIokMOmlcrn8KkueV34CyfNezZu8P82/W3Txn8qlUlIGhOPKFhfJltX9j5KoOCj2UPMeqZQrBXp2EgLQ86aZwpq+PCiVGDl4VBnYrq59dD9bXCRLVvfeSaBipPDeJXwwsmxSEsHBt+6osEyvvlouadGHmq69cy9LXCRdVmiBenwPwkjhSyDPnGtnwMqxLEAKtzPERVJZoaxiVNs6ClYnz2qFSLSSjIvo5J31VFokzQTvo6yIpCoQ6jMdOkAhyxIuTfvoXhotksIKTLCkx9TB/J5tUoIQaCIsKIjrdorjIlMm+MoPlQeRCYZ3eB5oYWHDghNd++E0LTLJ6q134EsRYIbquSDFcYHDEaVFWnfXZ8FaX//iHUXXo2oUfRV5flhxeWih4/rhZNOaTPRbxazQW+nPFyohLj2itfbv1rNgra/ffSdy7YTLSnn+kl7+hES0EtpKwFr7oVL6MmL1CXkuWaG4SiGt22uvpMPCmEEvRRWD/pyikmnp2n053iISq/twFXnBipVfxBC6JkenJGb1NwqJWWnPMytGi/fof/mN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";
@@ -3007,6 +3025,49 @@ function App({sb, profile, logout, churchId, leaveChurch}){
     const cur = members.find(x=>x.id===id); if(!cur) return;
     saveMemberRow(fn(cur));
   };
+  /* 우편번호만 채우기(또는 비우기) — 고칠 수 있는 분만.
+     다른 분이 그 사이 고친 내용을 덮어쓰지 않게, 저장 직전에 서버의 지금 기록을 다시 읽어 그 위에 우편번호 칸만 바꿉니다.
+     pairs: [{ids:[교인 번호…], zip:"04524" 또는 ""}] */
+  const fillZip = async (pairs) => {
+    if(!canEdit || !sb) return false;
+    const want = new Map();
+    (Array.isArray(pairs) ? pairs : []).forEach(p => {
+      if(!p || !Array.isArray(p.ids)) return;
+      const z = p.zip ? zipOnly(p.zip) : "";
+      p.ids.forEach(id => { if(id != null) want.set(id, z); });
+    });
+    const ids = [...want.keys()];
+    if(!ids.length) return true;
+    let fresh = [];
+    try{
+      const r = await sb.from("members").select("id,data").eq("church_id", churchId).in("id", ids);
+      if(!r.error && Array.isArray(r.data)) fresh = r.data;
+    }catch(_){ fresh = []; }
+    const rows = ids.map(id => {
+      const f = fresh.find(r => r && r.id === id && r.data && typeof r.data === "object");
+      const cur = f ? f.data : members.find(x => x && x.id === id);
+      return cur ? {...cur, id, zip: want.get(id)} : null;
+    }).filter(Boolean);
+    if(!rows.length) return true;
+    setMembers(ms => ms.map(x => { const r = x && rows.find(y => y.id === x.id); return r ? (cleanMember(r) || x) : x; }));
+    const {error} = await sb.from("members").upsert(rows.map(m => ({church_id:churchId, id:m.id, data:m})));
+    if(error){ fail(error); loadAll(); return false; }
+    return true;
+  };
+  /* 주소 여러 곳의 우편번호를 서버 기능(juso-zip)에 묻습니다 — 승인키는 서버에만 있습니다.
+     돌려주는 값: {ok:true, results:[…]} 또는 {ok:false, why:"none|login|member|server"} */
+  const askZips = async (addresses) => {
+    try{
+      if(!sb || !sb.functions || typeof sb.functions.invoke !== "function") return {ok:false, why:"none"};
+      const {data, error} = await sb.functions.invoke("juso-zip", {body:{addresses}});
+      if(error){
+        const st = (error.context && error.context.status) || 0;
+        return {ok:false, why: st === 404 ? "none" : st === 401 ? "login" : st === 403 ? "member" : "server"};
+      }
+      if(!data || typeof data !== "object" || !Array.isArray(data.results)) return {ok:false, why:"server"};
+      return {ok:true, results:data.results};
+    }catch(_){ return {ok:false, why:"server"}; }
+  };
   /* 여러 명 고치기 — 서버의 bulk_save_members 가 관리자인지 다시 확인합니다 */
   const bulkSaveMembers = async (rows) => {
     const {data, error} = await sb.rpc("bulk_save_members", {c: churchId, rows});
@@ -3535,7 +3596,7 @@ function App({sb, profile, logout, churchId, leaveChurch}){
         {view==="print" && (canPrint
           ? <PrintCenter members={myMembers} prayMembers={seeable} att={att} specials={specials} schoolClasses={schoolClasses}
               churchName={churchName} seeSecret={canSeeSecret} limited={!canSeeVisits} meId={profile.id}
-              canSeeAbsent={canSeeAbsent} canSeeAtt={isAdmin || isPastorNow}/>
+              canSeeAbsent={canSeeAbsent} canSeeAtt={isAdmin || isPastorNow} onZip={canEdit ? fillZip : null} askZips={canEdit ? askZips : null}/>
           : <p className="empty">인쇄는 관리자와 교역자만 쓸 수 있습니다.</p>)}
         {view==="team" && isAdmin && <Team sb={sb} me={profile} leaders={leaders} saveLeaders={saveLeaders}
           churchId={churchId} joinCode={joinCode}/>}
@@ -4729,7 +4790,9 @@ const PR_LABELS = {
   "21": {c:3, r:7, w:63.5, h:38.1, name:"21칸 (3줄 × 7칸)"},
   "24": {c:3, r:8, w:63.5, h:33.9, name:"24칸 (3줄 × 8칸)"},
 };
-function PrLabel({members}){
+function PrLabel({members, onZip, askZips}){
+  const [zipOpen, setZipOpen] = useState(false);
+  const zipLeft = zipGroups(members).reduce((n, g) => n + g.ms.length, 0);   /* 주소는 있는데 우편번호가 없는 분 */
   const [kind, setKind] = useState("14");
   const [honor, setHonor] = useState("nim");      /* nim | gwiha | none */
   const [merge, setMerge] = useState(true);
@@ -4791,8 +4854,17 @@ function PrLabel({members}){
         <PrBar disabled={items.length === 0}
           tip="인쇄 창에서 배율을 「100%(실제 크기)」로 두세요. 용지마다 여백이 조금씩 달라, 먼저 보통 종이에 뽑아 라벨 용지와 겹쳐 보시기를 권합니다."/>
         <div className="by-line"><span className="by-tip">라벨 {items.length}장 · {pages.length}쪽{noAd ? ` · 주소가 없는 ${noAd}명은 빠졌습니다` : ""}
-          {items.some(it => !it.m.zip) ? ` · 우편번호가 없는 ${items.filter(it => !it.m.zip).length}장은 주소와 이름만 나옵니다 (교인 정보 수정의 「주소 찾기」로 넣습니다)` : ""}</span></div>
+          {items.some(it => !it.m.zip) ? ` · 우편번호가 없는 ${items.filter(it => !it.m.zip).length}장은 주소와 이름만 나옵니다` : ""}</span></div>
+        {zipLeft > 0 && <div className="by-line zip-line">
+          {onZip
+            ? <React.Fragment>
+                <button type="button" className="btn sm ghost zip-fill-btn" onClick={() => setZipOpen(true)}>우편번호 채우기 ({zipLeft}명)</button>
+                <span className="by-tip">주소는 있는데 우편번호가 없는 분을 모아 한꺼번에 찾아 넣습니다.</span>
+              </React.Fragment>
+            : <span className="by-tip">우편번호는 교인 정보 수정의 「주소 찾기」로 넣습니다 (수정 권한이 있는 분).</span>}
+        </div>}
       </div>
+      {zipOpen && onZip && <ZipFill members={members} onZip={onZip} askZips={askZips} onClose={() => setZipOpen(false)}/>}
       {items.length === 0 ? <PrNone>주소가 적힌 교인이 없습니다.</PrNone> :
       <div className="lb-wrap">
         {pages.map((pg, pi) => (
@@ -4908,7 +4980,7 @@ function PrCustom({members, church, att, specials, limited, meId, seeSecret, can
 }
 
 /* ── 인쇄 화면 본체 — 색 폴더 ── */
-function PrintCenter({members: m0, prayMembers: p0, att, specials, schoolClasses, churchName, seeSecret, limited, meId, canSeeAbsent, canSeeAtt}){
+function PrintCenter({members: m0, prayMembers: p0, att, specials, schoolClasses, churchName, seeSecret, limited, meId, canSeeAbsent, canSeeAtt, onZip, askZips}){
   const members = useMemo(() => prList(m0), [m0]);
   const prayMembers = useMemo(() => prList(p0), [p0]);
   const tabs = [
@@ -4939,7 +5011,7 @@ function PrintCenter({members: m0, prayMembers: p0, att, specials, schoolClasses
       {cur === "att" && canSeeAtt && <PrAtt att={att} church={church}/>}
       {cur === "pray" && <PrPray members={prayMembers} church={church} seeSecret={seeSecret}/>}
       {cur === "absent" && canSeeAbsent && <PrAbsent members={members} church={church} {...care}/>}
-      {cur === "label" && <PrLabel members={members}/>}
+      {cur === "label" && <PrLabel members={members} onZip={typeof onZip === "function" ? onZip : null} askZips={typeof askZips === "function" ? askZips : null}/>}
       {cur === "custom" && <PrCustom members={members} church={church} canSeeAbsent={canSeeAbsent} {...care}/>}
     </div>);
 }
@@ -5213,7 +5285,26 @@ function loadPostcode(){
   return postcodeWait;
 }
 const zipOnly = v => { const z = String(v == null ? "" : v).replace(/[^0-9]/g, ""); return z.length === 5 ? z : ""; };
-function AddressFinder({onPick, onClose}){
+/* 엑셀은 "04524"를 숫자로 읽어 앞의 0을 지웁니다(4524) — 네 자리면 0을 다시 붙입니다 */
+const zipFromSheet = v => { const z = String(v == null ? "" : v).replace(/[^0-9]/g, ""); return z.length === 5 ? z : z.length === 4 ? "0" + z : ""; };
+/* 주소에서 건물 번호(또는 번지)까지만 — 동·호수, 층, 괄호 속 건물 이름은 떼어 냅니다.
+   우편번호는 여기까지로 정해지므로, 찾을 때의 검색어와 "주소가 바뀌었는가"를 가릴 때 씁니다. */
+const addrCore = v => {
+  let s = "";
+  try{
+    s = String(v == null ? "" : v).replace(/\([^)]*\)/g, " ").split(",")[0].replace(/\s+/g, " ").trim();
+    const road = s.match(/^(.*?(?:로|길)\s?(?:지하\s?)?\d+(?:-\d+)?)(?=\s|$)/);
+    if(road) return road[1];
+    const jibun = s.match(/^(.*?(?:동|리|가|읍|면)\s?(?:산\s?)?\d+(?:-\d+)?)(?:번지)?(?=\s|$)/);
+    if(jibun) return jibun[1];
+    for(let i = 0; i < 4; i++){
+      const t = s.replace(/\s(?:제?\d+동(?:\s?\d+호)?|\d+호|(?:지하\s?)?\d+층)$/, "");
+      if(t === s) break; s = t.trim();
+    }
+  }catch(_){}
+  return s;
+};
+function AddressFinder({onPick, onClose, query, note}){
   const box = useRef(null);
   const [state, setState] = useState("loading");     /* loading | ok | fail */
   useEffect(() => {
@@ -5231,25 +5322,206 @@ function AddressFinder({onPick, onClose}){
             onPick({address: base + bld, zip: zipOnly(d.zonecode)});
           },
           width: "100%", height: "100%",
-        }).embed(box.current, {autoClose: false});
+        }).embed(box.current, query ? {autoClose: false, q: String(query)} : {autoClose: false});
         setState("ok");
       }catch(_){ setState("fail"); }
     }).catch(() => { if(alive) setState("fail"); });
     return () => { alive = false; };
   }, []);
   return (
-    <div className="modal-back" onClick={onClose}>
+    <div className="modal-back no-print" onClick={onClose}>
       <div className="panel addr-find" onClick={e => e.stopPropagation()}>
         <div className="row" style={{justifyContent:"space-between", alignItems:"center"}}>
           <h2 style={{margin:0}}>주소 찾기</h2>
           <button type="button" className="btn sm ghost" onClick={onClose}>닫기</button>
         </div>
-        <p className="muted small" style={{margin:"8px 0"}}>도로 이름·건물 이름·동 이름으로 찾아 고르면 주소와 우편번호가 들어갑니다. 동·호수는 고른 뒤 주소 칸 끝에 이어 적어 주세요.</p>
+        <p className="muted small" style={{margin:"8px 0"}}>{note || "도로 이름·건물 이름·동 이름으로 찾아 고르면 주소와 우편번호가 들어갑니다. 동·호수는 고른 뒤 주소 칸 끝에 이어 적어 주세요."}</p>
         {state === "loading" && <p className="muted small addr-msg">불러오는 중…</p>}
         {state === "fail" && <p className="empty addr-msg">주소 찾기를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요. 주소와 우편번호를 직접 적으셔도 됩니다.</p>}
         {/* 검색 칸은 크기가 잡힌 채로 있어야 서비스가 제대로 그려집니다 — 못 불러왔을 때만 숨깁니다 */}
         <div className="addr-box" ref={box} style={state === "fail" ? {display:"none"} : null}></div>
       </div>
+    </div>);
+}
+
+/* ───────── 우편번호 채우기 ─────────
+   주소는 적혀 있는데 우편번호가 없는 분을 주소별로 모아, 한 곳씩 찾아 넣습니다.
+   적어 둔 주소 글자는 건드리지 않고 우편번호 칸만 채웁니다. 주소가 같은 가족은 한 번에 들어갑니다. */
+const zipGroups = (members) => {
+  const out = [], seen = {};
+  try{
+    (Array.isArray(members) ? members : []).filter(m => m && typeof m === "object" && m.id != null)
+      .filter(m => String(m.address == null ? "" : m.address).trim() && !zipOnly(m.zip))
+      .slice().sort((a, b) => { try{ return orderSort(a, b); }catch(_){ return 0; } })
+      .forEach(m => {
+        const k = String(m.address).replace(/\s+/g, " ").trim();
+        if(seen[k]) seen[k].ms.push(m); else { seen[k] = {key:k, ms:[m]}; out.push(seen[k]); }
+      });
+  }catch(_){}
+  return out;
+};
+/* 서버가 돌려준 답 하나를 보고 정합니다 — 우편번호가 하나로 모일 때만 저절로 넣습니다 */
+const zipDecide = (r) => {
+  if(!r || typeof r !== "object") return {auto:"", why:"못 찾음"};
+  if(!r.ok) return {auto:"", why: r.why === "short" ? "주소가 너무 짧음" : "찾지 못함"};
+  const zips = (Array.isArray(r.zips) ? r.zips : []).map(zipOnly).filter(Boolean);
+  const total = Number(r.total) || 0;
+  if(zips.length === 1 && total <= 20) return {auto:zips[0], why:""};
+  if(zips.length === 0) return {auto:"", why:"찾지 못함"};
+  return {auto:"", why: zips.length > 1 ? `후보 ${zips.length}곳` : "후보가 많음"};
+};
+/* 더 물어도 소용없는 답 — 여기서 멈춥니다 */
+const zipStopWhy = (r) => {
+  if(!r || r.ok) return "";
+  if(r.why === "nokey") return "서버에 승인키가 없습니다.";
+  if(r.why === "blocked") return "행정안전부 주소 검색이 지금 응답하지 않습니다.";
+  if(r.why === "network") return "행정안전부 주소 검색에 연결하지 못했습니다.";
+  if(r.why === "juso" && /^E00(01|14)$/.test(String(r.code || ""))) return "승인키를 행정안전부가 받아 주지 않습니다.";
+  return "";
+};
+function ZipFill({members, onZip, askZips, onClose}){
+  const [find, setFind] = useState(null);       /* 지금 직접 찾는 주소 묶음 */
+  const [last, setLast] = useState(null);       /* 방금 직접 넣은 것 — 되돌릴 수 있게 */
+  const [done, setDone] = useState(0);
+  const [show, setShow] = useState(50);
+  const [run, setRun] = useState(null);         /* 한꺼번에 찾는 중: {i, n} */
+  const [auto, setAuto] = useState([]);         /* 저절로 채운 곳: [{key, ids, zip, names, road}] */
+  const [why, setWhy] = useState({});           /* 저절로 못 채운 까닭: {주소: "후보 2곳"} */
+  const [msg, setMsg] = useState("");
+  const [seeAuto, setSeeAuto] = useState(false);
+  const alive = useRef(true), stop = useRef(false);
+  useEffect(() => () => { alive.current = false; stop.current = true; }, []);
+  const groups = zipGroups(members);
+  const people = groups.reduce((n, g) => n + g.ms.length, 0);
+  const nm = m => String(m.name == null ? "" : m.name).trim() || "(이름 없음)";
+  const put = async (pairs) => { try{ return (await onZip(pairs)) !== false; }catch(_){ return false; } };
+  const pick = async (g, r) => {
+    const zip = zipOnly(r && r.zip);
+    if(!zip){ alert("고른 주소에 우편번호가 없습니다. 다른 주소를 골라 주세요."); return; }
+    const ids = g.ms.map(m => m.id);
+    setFind(null);
+    if(!(await put([{ids, zip}])) || !alive.current) return;
+    setLast({ids, zip, key:g.key, names:g.ms.map(nm), picked:String((r && r.address) || "")});
+    setDone(n => n + 1);
+  };
+  const undo = async () => { if(!last) return; const l = last; setLast(null); await put([{ids:l.ids, zip:""}]); if(alive.current) setDone(n => Math.max(0, n - 1)); };
+  /* 한꺼번에 찾기 — 여덟 곳씩 서버에 묻고, 우편번호가 하나로 모이는 곳만 넣습니다 */
+  const runAll = async () => {
+    if(run || !askZips) return;
+    const todo = groups.filter(g => !why[g.key]);
+    if(!todo.length){ setMsg("남은 주소는 모두 직접 골라야 하는 곳입니다. 「찾기」를 눌러 주세요."); return; }
+    stop.current = false; setMsg(""); setLast(null); setRun({i:0, n:todo.length});
+    let filled = 0, missed = 0, halt = "";
+    for(let i = 0; i < todo.length && !stop.current && !halt; i += 8){
+      const part = todo.slice(i, i + 8);
+      const ans = await askZips(part.map(g => addrCore(g.key)));
+      if(!alive.current) return;
+      if(!ans || !ans.ok){
+        halt = ans && ans.why === "none" ? "자동 찾기가 아직 준비되지 않았습니다. 「찾기」로 하나씩 넣어 주세요."
+          : ans && ans.why === "login" ? "로그인이 풀렸습니다. 새로고침한 뒤 다시 해 주세요."
+          : ans && ans.why === "member" ? "이 계정으로는 자동 찾기를 쓸 수 없습니다."
+          : "자동 찾기 서버에 연결하지 못했습니다. 잠시 뒤 다시 해 주세요.";
+        break;
+      }
+      const pairs = [], got = [], miss = {};
+      part.forEach((g, k) => {
+        const r = ans.results[k];
+        if(!r){ return; }                              /* 서버가 중간에 멈춘 뒤의 줄 — 다음에 다시 묻습니다 */
+        const s = zipStopWhy(r); if(s){ halt = halt || s; return; }
+        const d = zipDecide(r);
+        if(d.auto){
+          const ids = g.ms.map(m => m.id);
+          pairs.push({ids, zip:d.auto});
+          got.push({key:g.key, ids, zip:d.auto, names:g.ms.map(nm), road:String((r.hits && r.hits[0] && r.hits[0].road) || "")});
+        } else miss[g.key] = d.why;
+      });
+      missed += Object.keys(miss).length;
+      if(pairs.length){
+        const ok = await put(pairs);
+        if(!alive.current) return;
+        if(!ok){ halt = "저장하지 못했습니다. 잠시 뒤 다시 해 주세요."; break; }
+        filled += got.length; setAuto(a => [...a, ...got]);
+      }
+      setWhy(w => ({...w, ...miss}));
+      setRun({i:Math.min(i + 8, todo.length), n:todo.length});
+    }
+    if(!alive.current) return;
+    setRun(null);
+    setMsg(halt ? (filled ? `${filled}곳을 채운 뒤 멈췄습니다. ` : "") + halt
+      : stop.current ? `멈췄습니다. ${filled}곳을 채웠습니다.`
+      : filled ? `${filled}곳을 저절로 채웠습니다.${missed > 0 ? ` 나머지 ${missed}곳은 주소가 여러 곳으로 나오거나 찾지 못해, 「찾기」로 직접 골라 주세요.` : ""}`
+      : "저절로 채울 수 있는 곳이 없었습니다. 「찾기」로 직접 골라 주세요.");
+  };
+  const undoAuto = async (one) => {
+    const list = one ? [one] : auto;
+    if(!list.length) return;
+    if(!one && !confirm(`저절로 채운 ${list.length}곳의 우편번호를 모두 지울까요?`)) return;
+    if(!(await put(list.map(a => ({ids:a.ids, zip:""})))) || !alive.current) return;
+    const gone = new Set(list.map(a => a.key));
+    setAuto(a => a.filter(x => !gone.has(x.key)));
+    if(!one) setMsg("저절로 채운 우편번호를 모두 지웠습니다.");
+  };
+  const close = () => { stop.current = true; onClose(); };
+  return (
+    <div className="modal-back no-print" onClick={run ? undefined : close}>
+      <div className="panel zip-fill" onClick={e => e.stopPropagation()}>
+        <div className="row" style={{justifyContent:"space-between", alignItems:"center"}}>
+          <h2 style={{margin:0}}>우편번호 채우기</h2>
+          <button type="button" className="btn sm ghost" onClick={close}>닫기</button>
+        </div>
+        <p className="muted small" style={{margin:"8px 0"}}>
+          주소는 있는데 우편번호가 없는 분입니다. <b>우편번호만</b> 넣고, 적어 둔 주소는 그대로 둡니다.
+          주소가 같은 가족은 한 번에 채웁니다.</p>
+        {askZips && (groups.length > 0 || run) && <div className="zf-auto">
+          {run
+            ? <React.Fragment>
+                <span className="zf-run">찾는 중… {run.i} / {run.n}곳</span>
+                <button type="button" className="btn sm ghost" onClick={() => { stop.current = true; }}>멈춤</button>
+              </React.Fragment>
+            : <button type="button" className="btn zf-all" onClick={runAll}>한꺼번에 찾기</button>}
+          <span className="muted small">행정안전부 주소 검색에 <b>주소 글자만</b> 보내 찾습니다(이름·전화는 보내지 않습니다).
+            우편번호가 하나로 정해지는 곳만 넣고, 나머지는 아래에 남깁니다.</span>
+        </div>}
+        {msg && <p className="zf-msg">{msg}</p>}
+        {auto.length > 0 && <div className="zf-autolist">
+          <div className="row" style={{gap:8, alignItems:"center", flexWrap:"wrap"}}>
+            <b>저절로 채운 곳 {auto.length}곳</b>
+            <button type="button" className="btn sm ghost" onClick={() => setSeeAuto(v => !v)}>{seeAuto ? "접기" : "살펴보기"}</button>
+            <button type="button" className="btn sm ghost" disabled={!!run} onClick={() => undoAuto(null)}>모두 되돌리기</button>
+          </div>
+          {seeAuto && <div className="zf-list" style={{marginTop:8}}>
+            {auto.slice(0, 300).map(a => (
+              <div key={a.key} className="zf-row">
+                <div className="zf-ad"><div><b>(우) {a.zip}</b> {a.key}</div>
+                  <div className="muted small">{a.names.join(", ")}{a.road ? ` · 찾은 주소: ${a.road}` : ""}</div></div>
+                <button type="button" className="btn sm ghost" disabled={!!run} onClick={() => undoAuto(a)}>지우기</button>
+              </div>))}
+          </div>}
+        </div>}
+        <p className="small zf-count" style={{margin:"0 0 8px"}}>
+          남은 주소 <b>{groups.length}곳</b> ({people}명){done ? ` · 이번에 채운 주소 ${done}곳` : ""}</p>
+        {last && <div className="zf-last">
+          <div><b>(우) {last.zip}</b> 을 넣었습니다 — {last.names.join(", ")}
+            <div className="muted small">적힌 주소: {last.key}{last.picked ? ` / 고른 주소: ${last.picked}` : ""}</div></div>
+          <button type="button" className="btn sm ghost" onClick={undo}>되돌리기</button>
+        </div>}
+        {groups.length === 0
+          ? <p className="empty" style={{margin:"10px 0"}}>{(done || auto.length) ? "모두 채웠습니다." : "우편번호가 비어 있는 주소가 없습니다."}</p>
+          : <div className="zf-list">
+              {groups.slice(0, show).map(g => (
+                <div key={g.key} className="zf-row">
+                  <div className="zf-ad"><div>{g.key}</div>
+                    <div className="muted small">{g.ms.map(nm).join(", ")}{g.ms.length > 1 ? ` (${g.ms.length}명)` : ""}
+                      {why[g.key] ? <span className="zf-why"> · {why[g.key]}</span> : null}</div></div>
+                  <button type="button" className="btn sm" disabled={!!run} onClick={() => setFind(g)}>찾기</button>
+                </div>))}
+              {groups.length > show && <button type="button" className="btn sm ghost" style={{marginTop:8}} onClick={() => setShow(n => n + 50)}>더 보기 ({groups.length - show}곳 남음)</button>}
+            </div>}
+      </div>
+      {find && <div onClick={e => e.stopPropagation()}>
+        <AddressFinder query={addrCore(find.key)} onClose={() => setFind(null)} onPick={r => pick(find, r)}
+          note={`「${find.key}」에 맞는 주소를 골라 주세요. 우편번호만 들어가고, 적어 둔 주소는 바뀌지 않습니다.`}/>
+      </div>}
     </div>);
 }
 
@@ -6391,7 +6663,7 @@ function HelpPanel({helpUntil, handover, setHelp, logs, loadLogs}){
 
 /* ═══ 엑셀(CSV) 명부 — 내려받기 · 올리기 ═══
    엑셀에서 바로 열리도록 앞에 표식(BOM)을 붙여 저장합니다. */
-const CSV_COLS = ["이름","직분","성별","생년월일","연락처","주소","속","메모","가족"];
+const CSV_COLS = ["이름","직분","성별","생년월일","연락처","주소","우편번호","속","메모","가족"];
 
 const csvCell = v => {
   const s = v == null ? "" : String(v);
@@ -6480,13 +6752,13 @@ function ExcelSheet({members, bulkSave}){
 
   const template = () => saveFile("교인명단_서식.csv", toCSV([
     CSV_COLS,
-    ["김영숙","권사","여","1956-02-15","010-0000-0000","서울시 ○○구 ○○로 12, 101동 202호",
+    ["김영숙","권사","여","1956-02-15","010-0000-0000","서울시 ○○구 ○○로 12, 101동 202호","12345",
      manual ? (sokKeys()[0] ? sokKeyLabel(sokKeys()[0]) : "") : "", "메모는 자유롭게","남편:이태진, 아들:이영욱(33)"],
   ]));
 
   const exportAll = () => saveFile(`교인명단_${todayStr()}.csv`, toCSV([
     CSV_COLS,
-    ...list.map(m => [m.name, m.position, m.gender, m.birth, m.phone, m.address,
+    ...list.map(m => [m.name, m.position, m.gender, m.birth, m.phone, m.address, zipOnly(m.zip),
       m.sok ? sokKeyLabel(m.sok) : (sokOf(m) ? sokLabel(sokOf(m)) : ""), m.memo, famToText(m)]),
   ]));
 
@@ -6507,7 +6779,7 @@ function ExcelSheet({members, bulkSave}){
         const old = list.find(m => m.name === name && (!birth || !m.birth || m.birth === birth));
         return {name, birth, sokName, sokId, old,
           position:get(r2, "직분"), gender:get(r2, "성별"), phone:get(r2, "연락처"),
-          address:get(r2, "주소"), memo:get(r2, "메모"), family:textToFam(get(r2, "가족"))};
+          address:get(r2, "주소"), zip:zipFromSheet(get(r2, "우편번호")), memo:get(r2, "메모"), family:textToFam(get(r2, "가족"))};
       });
       setRows(out);
     };
@@ -6531,6 +6803,9 @@ function ExcelSheet({members, bulkSave}){
           gender:r.gender || base.gender || "", birth:r.birth || base.birth || "",
           phone:r.phone || base.phone || "", address:r.address || base.address || "",
           memo:r.memo || base.memo || ""};
+        /* 우편번호: 파일에 적혀 있으면 그것을, 없으면 넣어 둔 것을 그대로 — 다만 주소가 다른 곳으로 바뀌었으면 옛 우편번호는 비웁니다 */
+        const moved = !!(r.old && r.address && addrCore(r.address) !== addrCore(base.address));
+        next.zip = r.zip || (moved ? "" : zipOnly(base.zip));
         if(r.sokId) next.sok = r.sokId;
         if(r.family.length) next.family = r.family;
         return next;
@@ -6551,7 +6826,8 @@ function ExcelSheet({members, bulkSave}){
       <p className="muted small" style={{marginTop:0}}>
         서식을 내려받아 엑셀에서 채운 뒤 다시 올리면 교인이 한 번에 등록됩니다.
         칸 이름은 <b>{CSV_COLS.join(" · ")}</b> 이고, <b>이름</b>만 꼭 있으면 됩니다.
-        이름과 생년월일이 같은 분이 이미 있으면 그분 정보를 고칩니다.</p>
+        이름과 생년월일이 같은 분이 이미 있으면 그분 정보를 고칩니다.
+        우편번호는 비워 두어도 되고, 엑셀이 앞의 0을 지워도(04524 → 4524) 다시 붙여 넣습니다.</p>
       <div className="row" style={{gap:8, flexWrap:"wrap"}}>
         <button className="btn ghost" onClick={template} disabled={!!busy}>엑셀 서식 내려받기 (.csv)</button>
         <button className="btn ghost" onClick={exportAll} disabled={!!busy || !list.length}>지금 명단 내려받기 ({list.length}명)</button>
@@ -7007,6 +7283,7 @@ function ChurchConfig({saveConfig, churchName, homePhoto, homePhotoReady, initia
 /* ═══ 업데이트 소식 — 새 기능을 올릴 때 맨 위에 한 줄씩 더합니다 ═══
    who: "all" 모두 · "pastor" 관리자·교역자 · "admin" 관리자만  (쓸 수 없는 분에게는 보이지 않습니다) */
 const UPDATES = [
+  {date:"2026-12-05", who:"pastor", text:"인쇄 → 주소 라벨에 「우편번호 채우기」가 생겼습니다. 주소는 있는데 우편번호가 없는 분을 모아, 「한꺼번에 찾기」로 우편번호를 저절로 넣습니다(주소 글자만 행정안전부 주소 검색에 보냅니다). 저절로 못 찾은 곳은 「찾기」로 직접 고릅니다. 엑셀 서식에도 우편번호 칸이 생겼습니다."},
   {date:"2026-12-04", who:"pastor", text:"위쪽 띠에 「인쇄」 단추가 생겼습니다. 속별·교회학교 반별·직분별(사진)·출생년도별 명단, 출석 현황, 중보기도 제목, 주소 라벨, 맞춤 명단을 폴더에서 골라 인쇄합니다. 교인 정보 수정에는 「주소 찾기」가 생겨, 주소를 고르면 우편번호가 함께 들어가고 주소 라벨에 찍힙니다."},
   {date:"2026-11-20", who:"admin",  text:"출석 화면 맨 아래에 「출석 체크 기록」이 생겼습니다. 누가 언제 누구를 체크했는지 담임목사님만 보실 수 있습니다."},
   {date:"2026-10-15", who:"admin",  text:"홈 화면 배너에 올해 교회 표어를 넣을 수 있습니다. 설정 → 사진·표어에서 적어 주세요. 교회 사진은 왼쪽에 더 크게 나옵니다."},
