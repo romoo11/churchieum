@@ -950,6 +950,62 @@
   .folder-panel.f-att  {border-top-color:#D99E12}
   .folder-panel.f-visit{border-top-color:#1C9463}
   .folder-panel.f-pray {border-top-color:#9C3489}
+/* ═══ 헌금 (10.24) ═══ */
+  .folder-tab.f-give{background:linear-gradient(180deg,#8FD3D8 0%,#2E9AA6 45%,#1B6F7A 100%)}
+  .folder-panel.f-give{border-top-color:#1B6F7A}
+  .folder-tab.cf-give{background:linear-gradient(180deg,#8FD3D8 0%,#2E9AA6 45%,#1B6F7A 100%)}
+  .folder-panel.cf-give{border-top-color:#1B6F7A}
+  .give-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+  .give-lab{font-weight:700;color:var(--pine-deep);font-size:13.5px}
+  .give-line select,.give-line input,.give-year,.mg-year{width:auto;min-width:0}
+  .give-date{width:160px}
+  .give-q{width:190px;max-width:100%}
+  .give-text{width:100%;box-sizing:border-box;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;white-space:pre;overflow:auto}
+  .give-msg{margin:10px 0 0;color:#1B5E3A;font-weight:600}
+  .give-empty{margin:8px 0}
+  .give-warn{margin:12px 0;padding:10px 12px;border:1px solid #E3B341;background:#FFF8E1;border-radius:8px;color:#5B4300;font-size:13.5px}
+  .give-total{font-size:17px}
+  .give-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .give-chip{border:1px solid #C9D3E6;background:#F4F7FC;border-radius:999px;padding:3px 10px;font-size:13px;white-space:nowrap}
+  .give-check{margin:12px 0 0;padding-left:20px;font-size:14px}
+  .give-check li.ok{color:#1B5E3A}
+  .give-need{margin:14px 0 0;padding:10px 12px;border:1px solid #E08A7C;background:#FFF4F2;border-radius:8px}
+  .give-need.soft{border-color:#C9D3E6;background:#F7F9FD}
+  .give-need h4{margin:0 0 8px;font-size:14px}
+  .give-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0;border-top:1px dotted #C9CEDB}
+  .give-pick:first-of-type{border-top:0}
+  .give-pick .gp-name{flex:0 0 190px;max-width:100%}
+  .give-pick select{width:auto;max-width:100%}
+  .give-pick .gp-find{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .give-pick .gp-find input{width:160px}
+  .give-rows{margin-top:12px}
+  .give-rows summary{cursor:pointer;font-weight:600;color:#2C5AA0}
+  .give-kpis{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+  .give-kpi{flex:1 1 150px;border:1px solid #D5DCEA;border-radius:10px;padding:10px 14px;background:#F8FAFD}
+  .give-kpi span{display:block;font-size:12.5px;color:#5A6478}
+  .give-kpi b{font-size:20px;color:#1B2C4E}
+  .give-sum h3,.give-cfg h3{margin:18px 0 8px;font-size:15px}
+  .give-tbl{width:100%;border-collapse:collapse;font-size:14px}
+  .give-tbl th,.give-tbl td{border-bottom:1px solid #E1E6F0;padding:7px 9px;text-align:left;vertical-align:top}
+  .give-tbl thead th{background:#EEF2F9;color:#22355C;font-weight:700;white-space:nowrap}
+  .give-tbl tfoot th{background:#F6F8FC}
+  .give-tbl .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .give-tbl td.bar{width:34%;min-width:60px}
+  .give-tbl td.bar span{display:block;height:12px;border-radius:3px;background:#2E9AA6;min-width:0}
+  .give-tbl.gk,.give-tbl.gm,.give-tbl.gd{max-width:640px}
+  .linkish{background:none;border:0;padding:0;color:#2C5AA0;font:inherit;font-weight:600;cursor:pointer;text-align:left}
+  .linkish:hover{text-decoration:underline}
+  .give-onoff{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+  .give-onoff input{width:auto}
+  .mg-total{font-size:16px}
+  .mg-months{display:flex;align-items:flex-end;gap:4px;height:92px;margin:14px 0 12px;max-width:520px}
+  .mg-m{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+  .mg-bar{flex:1;width:100%;display:flex;align-items:flex-end}
+  .mg-bar i{display:block;width:100%;background:#2E9AA6;border-radius:3px 3px 0 0}
+  .mg-m em{font-style:normal;font-size:11px;color:#5A6478;margin-top:3px;white-space:nowrap}
+  .mg-m.zero em{color:#B0B7C6}
+  @media print{ .folder-panel.f-give{display:none !important} }   /* 교적 카드를 인쇄해도 헌금은 찍히지 않게 */
+  @media (max-width:640px){ .give-pick .gp-name{flex-basis:100%} .give-tbl{font-size:13px} .give-tbl th,.give-tbl td{padding:6px 6px} .mg-m em{font-size:9.5px} .give-kpi b{font-size:17px} }
   @media (max-width:640px){ .folder-tab{font-size:12.5px;letter-spacing:-.3px;padding:8px 2px 7px} .folder-tab.on{padding-bottom:10px} }
   /* 인쇄할 때는 모든 폴더를 펼쳐 교적 카드로 */
   @media print{
@@ -1512,7 +1568,7 @@ function ChurchHomeBanner({churchName, photo, motto}){
 
 /* 아래쪽 탭바에 쓰는 그림표와 짧은 이름 */
 const TAB_ICON = {home:"🏠", members:"👥", att:"✔", cal:"📅",
-  visit:"🤝", pray:"🙏", team:"👤", cfg:"⚙"};
+  visit:"🤝", pray:"🙏", give:"💝", team:"👤", cfg:"⚙"};
 const TAB_SHORT = {"예배 출석 체크":"출석", "출석 체크":"출석", "중보기도":"중보",
   "우리 속 교인":"우리 속", "담당 교인":"담당", "우리 부서":"우리 부서"};
 
@@ -1969,9 +2025,16 @@ const VISIT_ALL  = "VISIT_ALL";   /* 심방 기록 전체 보기 */
 const SECRET_ALL = "SECRET_ALL";  /* 긴밀 기도 보기 */
 const PASTOR   = "PASTOR";     /* 교역자 — 성도·교회학교 전체 열람·수정 */
 const ELDER    = "ELDER";      /* 장로 — 성도·교회학교 전체 열람만 */
+const FIN      = "FIN";        /* 재정부장 — 메뉴 「재정」을 봄(열람) · 올리고 되돌림(수정). 교인 범위와는 상관없습니다 */
+const FIN_LABEL = "재정부장 (재정 메뉴)";
 const ROLE_SCOPES = [PASTOR, ELDER, CARE_ALL, VISIT_ALL, SECRET_ALL];
 /* 사람 범위가 아닌, 보기 권한만 뜻하는 표시 */
-const VIEW_FLAGS = [CARE_ALL, VISIT_ALL, SECRET_ALL];
+const VIEW_FLAGS = [CARE_ALL, VISIT_ALL, SECRET_ALL, FIN];
+/* 헌금 기능 — 교회마다 설정에서 켭니다 (settings 의 giving). 기본은 꺼짐 */
+const GIVE_KINDS_DEFAULT = ["십일조", "주일헌금", "감사헌금", "선교헌금", "건축헌금", "절기헌금", "기타"];
+const cleanGiving = v => ({on: !!(v && typeof v === "object" && v.on === true),
+  kinds: [...new Set((v && Array.isArray(v.kinds) ? v.kinds : []).map(x => String(x == null ? "" : x).trim()).filter(Boolean))].slice(0, 40)});
+let GIVING = cleanGiving(null);
 /* 여선교회 전체·남선교회 전체(총여·총남선교회장) 담당은 속을 나이로 나누는 교회에만 내놓습니다.
    속을 직접 정하거나 주소로 나누는 교회에는 여·남선교회 구분이 없어, 고르는 칸에서 뺍니다 (대표 결정 2026-12-06).
    이미 받아 둔 분의 담당은 그대로 읽히고, 사용자 화면에서 뺄 수 있습니다. */
@@ -1982,6 +2045,7 @@ const SCOPE_LIST = () => [
   [ELDER, "장로 (성도·교회학교 전체)"],
   [VISIT_ALL, "심방 기록 전체 보기"],
   [SECRET_ALL, "긴밀 기도 보기"],
+  ...(GIVING.on ? [[FIN, FIN_LABEL]] : []),
   [ATT_ONLY, "예배 출석 체크만 (성도 전체 · 교회학교 제외)"],
   ["SOK_ALL", "속 전체 (남·여 모든 속)"],
   ...(sokByAge() ? Object.keys(WHOLE_SIDE).map(k => [k, WHOLE_SIDE[k]]) : []),
@@ -1993,7 +2057,7 @@ const SCOPE_LIST = () => [
 const LEGACY_SCOPE = {MIN:"교역자 명단", SAMO:"사모 명단", CARE_ALL:"심방·긴밀 기도 전체 보기"};
 const scopeLabel = k => {
   const f = SCOPE_LIST().find(x=>x[0]===k);
-  return f ? f[1] : (LEGACY_SCOPE[k] || WHOLE_SIDE[k] || "편성 없음");
+  return f ? f[1] : (LEGACY_SCOPE[k] || WHOLE_SIDE[k] || (k === FIN ? FIN_LABEL : "") || "편성 없음");
 };
 /* 지금 교회 방식에서는 새로 줄 수 없는 담당인가 (예전에 받아 둔 것만 남아 있는 경우) */
 const scopeRetired = k => !!WHOLE_SIDE[k] && !sokByAge();
@@ -2055,7 +2119,7 @@ const emptyMember = () => ({
 
 /* ───────── 대문 그림 (교회와 사람들, 스테인드글라스) ───────── */
 /* 판 표시 — 고칠 때마다 바꿉니다. 로그인 화면 맨 아래에 보이므로 새 판이 올라갔는지 바로 알 수 있습니다 */
-const APP_VER = "10.23";
+const APP_VER = "10.24";
 
 /* 교회이음 로고 원본 모양(파란 판) — 로그인 화면 큰 자리에 씁니다 */
 const BRAND_TILE = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAEsCAMAAABOo35HAAADAFBMVEXr6+v19fUAAAACJ3HY19jIyMkENooCF1IABjG3t7gAHGWnqK3+/v4OM3fW1tcORJUAC0iOmK4TJFSxuMcALIMFSKfZ3OLGxcW+vr41RXIoOWxTZo5zh6ptd5MtZrOYpLgQVa9MVnbKycoLFDhIWoYxVZO8ws4sNlgqSYkpWqbd4OaZmZzR0dEzd8bg3t4AABhES26Ei6Vja4pWdqmWqceDhplHiNJmfKR5gpsjK1A5hNOqqqrg3uANaMlacpqlrsI0crt7krf8/PtXYXt/f3/W1db7+/v8/Pzg4N8FW8TNzc4bZLpRldXY19hkZnnk5OT7+/sbUZw8UntGaqcpa8PAwL77+/sWddDAvr7Ix8nf4N9ERVlRlOXMy87p6en+/f7AvsDJycnp6ern5+hZpuO+vr/W1dY5juNBesdWgrl3mMa+wL/Hx8gAC2QdMF0kJTkjLWQ7ku1yp9jX2NfW1tccQHwiPIM5QlpCT4GgnqXo6Ofo6OkbITwAPqY8Y5lCjOWDncaesMrp6OpZot5wtesdgd8dhuZVVVVzdH5/f/9tj8Fur+WDfo+/v8G+z+Cq///e3uHf3+Le3eDe3+Hf3+D/qv/m3ubg4N4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC4kFz8AAABAHRSTlP+/gD//v7////+//4C/5D//////v///7wE////////////eP///////////3j//v///////////////wP+//////90/wLOMFH+/5L//w7/ja///////s///y3///8TEY/+VW/Q/3kw///////W////////TK3//////ymy////////Vv////8D/wL///95/wNGYpa90QMfjAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADuqVPQAANihJREFUeNrtnYeD28a17geLMiC4MBpJm21Jisuy62zVVlldsiRbstx74rjkpd+b3CQ35eb2+3rv799958wMgAEJkCCJla0yKdrlghjMD985c6aTtRcpdyIvEFwQrHWRXnkWkijLhcD6Dwve+GlJiwAji9xwff3e/fu3b7/99ktPd/p/b0P6+uv79++F5VovCpa44f3b73xEZiUlPeHnZKGU63o5B/kzIv6XK1dN++bPt++vx6VcDRa7x1v3bn8EeWuQMpk8lUkw+/Pte+t59EXmo7r3QyCl6br2THFKEtO+uX1vvrzIHFRf3H+2SYW8wGjeub8+B9cMWPhVMD8yRYrdGlON/3NVGGhqqmm1mrhudoLLrkLKde2iafoJrk46WSzDN7fXWbEXhgWI128riIokMOmlcrn8KkueV34CyfNezZu8P82/W3Txn8qlUlIGhOPKFhfJltX9j5KoOCj2UPMeqZQrBXp2EgLQ86aZwpq+PCiVGDl4VBnYrq59dD9bXCRLVvfeSaBipPDeJXwwsmxSEsHBt+6osEyvvlouadGHmq69cy9LXCRdVmiBenwPwkjhSyDPnGtnwMqxLEAKtzPERVJZoaxiVNs6ClYnz2qFSLSSjIvo5J31VFokzQTvo6yIpCoQ6jMdOkAhyxIuTfvoXhotksIKTLCkx9TB/J5tUoIQaCIsKIjrdorjIlMm+MoPlQeRCYZ3eB5oYWHDghNd++E0LTLJ6q134EsRYIbquSDFcYHDEaVFWnfXZ8FaX//iHUXXo2oUfRV5flhxeWih4/rhZNOaTPRbxazQW+nPFyohLj2itfbv1rNgra/ffSdy7YTLSnn+kl7+hES0EtpKwFr7oVL6MmL1CXkuWaG4SiGt22uvpMPCmEEvRRWD/pyikmnp2n053iISq/twFXnBipVfxBC6JkenJGb1NwqJWWnPMytGi/fof/mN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";
@@ -2924,6 +2988,7 @@ function App({sb, profile, logout, churchId, leaveChurch}){
   const [memberOrder, setMemberOrder] = useState([]);   /* 교인 배치 순서 (선임 먼저) */
   const [events, setEvents] = useState([]);   /* 교회 행사 [{id,date,endDate,title,place,note,kind}] */
   const [specials, setSpecials] = useState([]);  /* 특별예배 [{key,label,from,to}] */
+  const [giving, setGiving] = useState(cleanGiving(null));   /* 헌금 기능 {on, kinds} */
   const [joinCode, setJoinCode] = useState("");
   const [cfgVer, setCfgVer] = useState(0);       /* 설정이 바뀌면 화면 다시 그리기 */
   const [helpUntil, setHelpUntil] = useState(null);   /* 교회가 열어 준 지원 마감 시각 */
@@ -2944,6 +3009,11 @@ function App({sb, profile, logout, churchId, leaveChurch}){
 
   /* 교역자 담당을 받은 사람 (새 글 알림 대상) */
   const isPastorNow = myEnts.some(e => entKey(e) === PASTOR);
+  /* 헌금 — 서버 규칙과 같게: 그 교회의 진짜 관리자, 그리고 재정부장 담당. 교회이음 운영자는 지원 허용 중에도 보지 못합니다 */
+  const finEnt = myEnts.find(e => entKey(e) === FIN);
+  const giveAdmin = giving.on && profile.role === "admin" && !guestOwner;
+  const canGiveSee = giveAdmin || (giving.on && !guestOwner && !!finEnt);
+  const canGiveWrite = giveAdmin || (giving.on && !guestOwner && !!finEnt && entMode(finEnt) === "w");
   /* 심방 기록 전체 보기 / 긴밀 기도 보기 — 따로 정합니다 */
   const canSeeVisits = isAdmin || ownerRead || myEnts.some(e => entKey(e) === VISIT_ALL || entKey(e) === CARE_ALL);
   const canSeeSecret = isAdmin || myEnts.some(e => entKey(e) === SECRET_ALL || entKey(e) === CARE_ALL);
@@ -3032,6 +3102,9 @@ function App({sb, profile, logout, churchId, leaveChurch}){
       CHURCH_MOTTO = null;   /* 다른 교회 표어가 남지 않게 */
       const cc = (s.data||[]).find(r=>r && r.key==="churchConfig");
       if(cc && cc.value){ try{ applyChurchConfig(JSON.parse(cc.value)); setCfgVer(v=>v+1); }catch(_){} }
+      { const gv = (s.data||[]).find(r=>r && r.key==="giving"); let g = null;
+        if(gv && gv.value){ try{ g = JSON.parse(gv.value); }catch(_){ g = null; } }
+        GIVING = cleanGiving(g); setGiving(GIVING); }
       const sp = (s.data||[]).find(r=>r.key==="specialServices");
       if(sp && sp.value){ try{ setSpecials(JSON.parse(sp.value)||[]); }catch(_){ setSpecials([]); } }
       else setSpecials([]);
@@ -3383,6 +3456,14 @@ function App({sb, profile, logout, churchId, leaveChurch}){
     setCfgVer(v=>v+1);
   };
 
+  /* 헌금 기능 켜기·종류 — 관리자만 (서버도 설정 표는 관리자만 고칩니다) */
+  const saveGiving = async (next) => {
+    const g = cleanGiving(next);
+    const {error} = await sb.from("settings").upsert({church_id:churchId, key:"giving", value:JSON.stringify(g)});
+    if(error){ fail(error); return false; }
+    GIVING = g; setGiving(g); return true;
+  };
+
   const saveSpecials = async (next) => {
     setSpecials(next);
     const {error} = await sb.from("settings").upsert({church_id:churchId, key:"specialServices", value:JSON.stringify(next)});
@@ -3481,6 +3562,7 @@ function App({sb, profile, logout, churchId, leaveChurch}){
     navItems.splice(at >= 0 ? at : navItems.length, 0, ["visit","심방"]);
   }
   if(isAdmin){ navItems.push(["team","사용자"]); navItems.push(["cfg","설정"]); }
+  if(canGiveSee) navItems.push(["give","재정"]);   /* 재정(헌금 정리) — 메뉴 맨 끝 */
 
   if(!entered) return <Gate churchName={churchName} onEnter={enterApp} isAdmin={isAdmin} isPastor={isPastorNow}
       userName={profile.name || profile.email} onLogout={logout}/>;
@@ -3606,6 +3688,7 @@ function App({sb, profile, logout, churchId, leaveChurch}){
             canDelete={canEdit}
             allMembers={viewMembers} openMember={openMember}
             limited={!canSeeVisits} seeSecret={canSeeSecret} canAtt={canCheckAtt}
+            give={giveAdmin ? {sb, churchId} : null}
             canPray={!attOnly && (canEdit || canWriteM(memView && byId(memView.id)))}
             meName={profile.name || profile.email} meId={profile.id}
             outside={isLeader && !myMembers.some(x=>x.id===memView.id)}
@@ -3637,6 +3720,10 @@ function App({sb, profile, logout, churchId, leaveChurch}){
             canEdit={canEdit && !noScope} seeSecret={canSeeSecret}
             openable={!noScope && !attOnly}
             meName={profile.name || profile.email} meId={profile.id}/>}
+        {view==="give" && (canGiveSee
+          ? <Giving sb={sb} churchId={churchId} members={members} kinds={giving.kinds.length ? giving.kinds : GIVE_KINDS_DEFAULT}
+              meName={profile.name || profile.email} canWrite={canGiveWrite} openMember={giveAdmin ? openMember : null}/>
+          : <div className="panel"><p className="muted" style={{margin:0}}>재정 메뉴는 관리자와 재정부장 담당만 쓸 수 있습니다.</p></div>)}
         {view==="print" && (canPrint
           ? <PrintCenter members={myMembers} prayMembers={seeable} att={att} specials={specials} schoolClasses={schoolClasses}
               churchName={churchName} seeSecret={canSeeSecret} limited={!canSeeVisits} meId={profile.id}
@@ -3648,6 +3735,7 @@ function App({sb, profile, logout, churchId, leaveChurch}){
           homePhoto={homePhoto} homePhotoReady={homePhotoReady} initialMessage={cfgNotice}
           members={members} bulkSave={bulkSaveMembers}
           helpProps={{helpUntil, handover, setHelp, logs, loadLogs}}
+          giveProps={profile.role === "admin" && !guestOwner ? {giving, save: saveGiving} : null}
           backupProps={{canBackup:(canEdit && !isLeader), doExport, doImport:(isAdmin ? doImport : null)}}/>}
         </React.Fragment>}
       </div>
@@ -3779,6 +3867,7 @@ function Team({sb, me, leaders, saveLeaders, churchId, joinCode}){
           · <b>심방 기록 전체 보기</b> — 켜 준 사람만 심방 메뉴에서 남이 쓴 기록까지 봅니다.
             켜지 않아도 자기가 심방한 기록은 남기고 볼 수 있습니다<br/>
           · <b>긴밀 기도 보기</b> — 긴밀로 표시된 기도 제목을 볼 수 있습니다<br/>
+          {GIVING.on && <React.Fragment>· <b>재정부장</b> — 메뉴 맨 끝에 「재정」이 보입니다. 열람은 보기만, 수정은 올리기·되돌리기까지 (교인 화면의 헌금 폴더는 관리자만)<br/></React.Fragment>}
           담당을 하나도 안 주면 <b>달력과 일반 중보기도</b>만 보게 됩니다.
           심방 보기와 긴밀 기도 보기는 따로 정할 수 있습니다.</p>
         {rows!==null &&
@@ -5786,7 +5875,538 @@ function MemberForm({init, onSave, onCancel, canAbsent = false}){
 }
 
 /* ───────── 교인 상세 ───────── */
-function MemberDetail({m, att, setMemView, update, remove, canEdit, canDelete, allMembers, openMember, limited, seeSecret, outside, canPray, meName, meId, canAtt = true, specials, printChurch}){
+/* ═══════════════════════ 헌금 (10.24) ═══════════════════════
+   헌금 내역은 교인 기록(members)과 따로, 서버의 offerings 표에 둡니다. 교인 기록은 승인된 구성원이면
+   누구나 서버에서 읽을 수 있어서, 그 안에 넣으면 화면에서 가려도 새어 나갑니다.
+   offerings 표는 서버 규칙이 관리자와 「재정부장」 담당에게만 내어 줍니다 (설치 명령: 헌금_설치.sql).
+   · 메뉴 「재정」(맨 끝): 관리자 + 재정부장 담당 — 올리기(수정 담당)·정리·교인별·묶음·내역
+   · 교인창 「헌금」 폴더: 관리자만
+   · 교회마다 설정 → 헌금에서 켜야 보입니다 (기본은 꺼짐). */
+const won = n => (Math.round(Number(n)) || 0).toLocaleString("ko-KR") + "원";
+const giveErrKind = e => {
+  const s = String((e && e.message) || "") + " " + String((e && e.code) || "");
+  if(/42501|row-level security|permission denied/i.test(s)) return "deny";
+  if(/42P01|PGRST205|does not exist|schema cache|offerings/i.test(s)) return "none";
+  return "err";
+};
+/* 서버에서 온 한 줄을 화면에서 쓰기 좋게 — 어긋난 줄은 버립니다 */
+const cleanGive = r => {
+  if(!r || typeof r !== "object") return null;
+  const date = String(r.date == null ? "" : r.date).slice(0, 10);
+  const amount = Math.round(Number(r.amount));
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date) || !realDate(+date.slice(0, 4), +date.slice(5, 7), +date.slice(8, 10)) || !(amount > 0)) return null;
+  return {id: String(r.id == null ? "" : r.id), batch: String(r.batch == null ? "" : r.batch), date,
+    member_id: r.member_id == null ? "" : String(r.member_id), who: String(r.who == null ? "" : r.who).trim(),
+    kind: String(r.kind == null ? "" : r.kind).trim() || "기타", amount, note: String(r.note == null ? "" : r.note),
+    by_name: String(r.by_name == null ? "" : r.by_name), created_at: String(r.created_at == null ? "" : r.created_at)};
+};
+/* 한 번에 1000줄씩 끝까지 불러옵니다 */
+async function giveFetch(sb, churchId, opt){
+  const o = opt || {}; let all = [];
+  for(let from = 0; from < 300000; from += 1000){
+    let q = sb.from("offerings").select("*").eq("church_id", churchId);
+    if(o.member) q = q.eq("member_id", o.member);
+    if(o.from) q = q.gte("date", o.from);
+    if(o.to) q = q.lte("date", o.to);
+    const {data, error} = await q.order("date", {ascending:false}).range(from, from + 999);
+    if(error) return {error};
+    const part = Array.isArray(data) ? data : [];
+    all = all.concat(part);
+    if(part.length < 1000) break;
+  }
+  return {data: all.map(cleanGive).filter(Boolean)};
+}
+const realDate = (y, m, d) => { const t = new Date(y, m - 1, d);
+  return (y >= 1990 && y <= 2100 && t.getFullYear() === y && t.getMonth() === m - 1 && t.getDate() === d) ? `${y}-${pad(m)}-${pad(d)}` : ""; };
+/* 엑셀에서 온 날짜 글자 읽기: 2026-12-06 · 2026.12.6 · 26/12/6 · 12/6 · 12월 6일 · 20261206 · 엑셀 날짜 번호 */
+const giveDate = (v, yearHint) => {
+  const s = String(v == null ? "" : v).trim().replace(/\s*\(.\)\s*$/, "");   // 끝의 (일) 같은 요일은 뗌
+  let m;
+  if((m = s.match(/^(\d{4})\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})\s*일?\.?$/))) return realDate(+m[1], +m[2], +m[3]);
+  if((m = s.match(/^(\d{2})\s*[-./]\s*(\d{1,2})\s*[-./]\s*(\d{1,2})\.?$/))) return realDate(2000 + (+m[1]), +m[2], +m[3]);
+  if((m = s.match(/^(\d{1,2})\s*[-./월]\s*(\d{1,2})\s*일?\.?$/))) return realDate(yearHint, +m[1], +m[2]);
+  if((m = s.match(/^(\d{4})(\d{2})(\d{2})$/))) return realDate(+m[1], +m[2], +m[3]);
+  if(/^\d{5}$/.test(s) && +s > 32000 && +s < 75000){ const t = new Date(Date.UTC(1899, 11, 30) + (+s) * 86400000);
+    return realDate(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()); }
+  return "";
+};
+/* 금액 글자 읽기: 300,000 · 300000원 · ₩300,000 · 30만 · 30만원 · 1,000.00 → 못 읽으면 0 */
+const giveAmount = v => {
+  const s = String(v == null ? "" : v).replace(/[,\s원₩\\]/g, "");
+  let m;
+  if((m = s.match(/^(\d+)(?:\.0+)?$/))) return +m[1];
+  if((m = s.match(/^(\d+(?:\.\d+)?)만$/))) return Math.round(+m[1] * 10000);
+  return 0;
+};
+const giveNameKey = s => String(s == null ? "" : s).replace(/\(.*?\)/g, "").replace(/\s+/g, "");
+const giveAnon = k => /^(무명|익명|무기명|이름없음|미상|-*)$/.test(k);
+const giveKindKey = s => String(s == null ? "" : s).replace(/\s+/g, "").replace(/헌금$/, "");
+/* 적힌 종류를 설정해 둔 종류 이름에 맞춥니다 (「십일조 헌금」→「십일조」). 없으면 적힌 대로 둡니다 */
+const giveKindFix = (k, kinds) => { const key = giveKindKey(k); if(!key) return "";
+  const hit = (kinds || []).find(x => giveKindKey(x) === key); return hit || String(k).trim(); };
+
+/* 붙여 넣은 글(엑셀에서 복사 = 탭으로 나뉨, 또는 .csv)을 줄마다 읽습니다.
+   첫 줄이 제목 줄이면 제목으로 칸을 찾고, 아니면 칸의 모양(날짜·금액·글자)을 보고 짐작합니다. */
+function giveParse(text, opt){
+  const o = opt || {}; const year = o.year || new Date().getFullYear();
+  const raw = String(text == null ? "" : text).replace(/^﻿/, "").replace(/\r\n?/g, "\n");
+  let table = raw.indexOf("\t") >= 0 ? raw.split("\n").map(l => l.split("\t")) : parseCSV(raw);
+  table = (Array.isArray(table) ? table : []).map(r => (Array.isArray(r) ? r : []).map(c => String(c == null ? "" : c).trim()))
+    .map((r, i) => ({r, n: i + 1})).filter(x => x.r.some(c => c));
+  const out = {rows: [], bad: [], skipped: 0, hasHead: false, cols: {}};
+  if(!table.length) return out;
+  const H = {date:/^(날짜|일자|헌금일|헌금일자|헌금날짜|주일|date)$/i, who:/^(이름|성명|헌금자|헌금자명|교인|교인명|성도|성도명|name)$/i,
+    kind:/^(종류|헌금종류|헌금명|구분|항목|헌금항목|헌금구분|kind)$/i, amount:/^(금액|헌금액|헌금금액|액수|amount)$/i, note:/^(비고|메모|적요|내용|기도제목|note)$/i};
+  const cols = {};
+  table[0].r.forEach((c, i) => { const k0 = c.replace(/\s+/g, ""); Object.keys(H).forEach(k => { if(cols[k] == null && H[k].test(k0)) cols[k] = i; }); });
+  let body = table;
+  if(cols.amount != null || cols.who != null){ out.hasHead = true; body = table.slice(1); }
+  else {
+    const width = Math.max(...table.map(x => x.r.length));
+    const frac = (i, f) => { const cells = table.map(x => x.r[i] || "").filter(Boolean); return cells.length ? cells.filter(f).length / cells.length : 0; };
+    const dFrac = [], aFrac = [], tFrac = [];
+    for(let i = 0; i < width; i++){ dFrac[i] = frac(i, c => !!giveDate(c, year)); aFrac[i] = frac(i, c => giveAmount(c) >= 100 && !giveDate(c, year));
+      tFrac[i] = frac(i, c => /[가-힣A-Za-z]/.test(c) && !giveDate(c, year)); }
+    let best = -1; dFrac.forEach((f, i) => { if(f >= 0.6 && (best < 0 || f > dFrac[best])) best = i; }); if(best >= 0) cols.date = best;
+    for(let i = width - 1; i >= 0; i--){ if(i !== cols.date && aFrac[i] >= 0.6){ cols.amount = i; break; } }
+    const texts = []; for(let i = 0; i < width; i++){ if(i !== cols.date && i !== cols.amount && tFrac[i] >= 0.5) texts.push(i); }
+    if(texts.length) cols.who = texts[0]; if(texts.length > 1) cols.kind = texts[1]; if(texts.length > 2) cols.note = texts[2];
+  }
+  out.cols = cols;
+  const at = (x, k) => (cols[k] == null ? "" : (x.r[cols[k]] || ""));
+  body.forEach(x => {
+    const line = x.r.filter(Boolean).join(" · ");
+    const whoRaw = at(x, "who"), first = x.r.find(Boolean) || "";
+    if(/^(합계|총계|소계|계|총합계|total)$/i.test(giveNameKey(whoRaw)) || /^(합계|총계|소계|총합계|total)$/i.test(giveNameKey(first))){ out.skipped++; return; }
+    const amount = cols.amount == null ? 0 : giveAmount(at(x, "amount"));
+    const dRaw = at(x, "date");
+    const date = dRaw ? giveDate(dRaw, year) : (o.date || "");
+    if(!(amount > 0)){ out.bad.push({n: x.n, text: line, why: cols.amount == null ? "금액 칸을 찾지 못했습니다" : "금액을 읽지 못했습니다"}); return; }
+    if(amount >= 100000000000){ out.bad.push({n: x.n, text: line, why: "금액이 너무 큽니다"}); return; }
+    if(!date){ out.bad.push({n: x.n, text: line, why: dRaw ? "날짜를 읽지 못했습니다" : "날짜가 없습니다 (위에서 헌금 날짜를 골라 주세요)"}); return; }
+    const key = giveNameKey(whoRaw);
+    out.rows.push({n: x.n, date, who: giveAnon(key) ? "무명" : whoRaw.replace(/\s+/g, " ").trim(), kind: giveKindFix(at(x, "kind"), o.kinds) || o.kind || "기타",
+      amount, note: at(x, "note").slice(0, 300)});
+  });
+  return out;
+}
+/* 적힌 이름으로 교인 찾기 → {type:"anon"} 무명 · {type:"one",id} 한 분 · {type:"memo",id} 지난번에 고른 분 · {type:"many",cands} 여러 분 · {type:"none"} 명단에 없음 */
+function giveMatch(who, members, memory){
+  const key = giveNameKey(who);
+  if(giveAnon(key)) return {type:"anon"};
+  const ms = (members || []).filter(m => m && m.id && m.name);
+  let c = ms.filter(m => giveNameKey(m.name) === key);
+  if(!c.length){   // 「한정숙 권사」「한정숙권사」처럼 이름 뒤에 직분을 붙여 적은 경우
+    const pos = [...new Set([...(Array.isArray(POSITIONS) ? POSITIONS : []), "목사", "전도사", "장로", "권사", "집사", "성도", "청년", "사모"])]
+      .map(String).filter(Boolean).sort((a, b) => b.length - a.length);
+    const p = pos.find(x => key.length > x.length + 1 && key.slice(-x.length) === x);
+    if(p){ const base = key.slice(0, key.length - p.length); c = ms.filter(m => giveNameKey(m.name) === base);
+      const same = c.filter(m => (m.position || "") === p); if(same.length === 1) c = same; }
+  }
+  if(c.length === 1) return {type:"one", id: c[0].id};
+  const mem = memory && memory.get(key);
+  if(mem && (c.length ? c.some(m => m.id === mem) : ms.some(m => m.id === mem))) return {type:"memo", id: mem, cands: c};
+  if(c.length > 1) return {type:"many", cands: c};
+  return {type:"none"};
+}
+const giveMemberLabel = m => m ? `${m.name}${m.position ? " " + m.position : ""}${m.birth ? " · " + String(m.birth).slice(0, 4) + "년생" : ""}` : "";
+const lastSundayStr = () => { const d = new Date(); d.setDate(d.getDate() - d.getDay()); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const giveSum = rows => rows.reduce((n, r) => n + r.amount, 0);
+const giveWhen = s => { const t = new Date(s); return isNaN(t) ? "" : `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())} ${pad(t.getHours())}:${pad(t.getMinutes())}`; };
+
+/* 표가 없거나 권한이 없을 때의 안내 */
+function GiveState({state, retry}){
+  if(state === "load") return <p className="muted">불러오는 중입니다…</p>;
+  if(state === "none") return (
+    <div className="give-warn">
+      <b>헌금 표가 아직 서버에 설치되지 않았습니다.</b>
+      <p className="small" style={{margin:"6px 0 0"}}>교회이음에서 받은 설치 명령(헌금_설치.sql)을 Supabase의 SQL 입력 칸에서 한 번 실행하면 쓸 수 있습니다.</p>
+      {retry && <button className="btn sm ghost" style={{marginTop:8}} onClick={retry}>다시 확인</button>}
+    </div>);
+  if(state === "deny") return <div className="give-warn"><b>헌금 내역을 볼 권한이 없습니다.</b><p className="small" style={{margin:"6px 0 0"}}>관리자와, 관리자가 「재정부장」 담당을 준 분만 볼 수 있습니다.</p></div>;
+  if(state === "err") return <div className="give-warn"><b>헌금 내역을 불러오지 못했습니다.</b>{retry && <div><button className="btn sm ghost" style={{marginTop:8}} onClick={retry}>다시 불러오기</button></div>}</div>;
+  return null;
+}
+
+/* ───────── 헌금 올리기 ───────── */
+function GiveUpload({sb, churchId, members, kinds, meName, history, onDone}){
+  const [text, setText] = useState("");
+  const [date, setDate] = useState(lastSundayStr());
+  const [kind, setKind] = useState(kinds[0] || "기타");
+  const [parsed, setParsed] = useState(null);       // {rows, bad, skipped, groups, dup:Set}
+  const [picks, setPicks] = useState({});           // 이름 → 교인 번호 | "" (명단에 없는 분으로 둠)
+  const [skipDup, setSkipDup] = useState(true);
+  const [busy, setBusy] = useState("");
+  const [msg, setMsg] = useState("");
+  const [find, setFind] = useState({});             // 이름 → 찾는 글자 (명단에 없는 이름에 교인을 이어 줄 때)
+  const fileRef = useRef(null);
+  const memory = useMemo(() => { const map = new Map();
+    (history || []).slice().sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)))
+      .forEach(r => { if(r.member_id) map.set(giveNameKey(r.who), r.member_id); });
+    return map; }, [history]);
+  const byId = useMemo(() => { const map = new Map(); (members || []).forEach(m => { if(m && m.id) map.set(m.id, m); }); return map; }, [members]);
+
+  const readFile = f => { if(!f) return;
+    if(/\.xlsx?$/i.test(f.name)){ setMsg("엑셀 파일(.xlsx)은 바로 읽지 못합니다. 엑셀에서 칸을 골라 복사한 뒤 아래 칸에 붙여 넣거나, 「CSV UTF-8」로 저장해 올려 주세요."); return; }
+    const rd = new FileReader();
+    rd.onload = () => { setText(String(rd.result || "")); setParsed(null); setMsg(""); };
+    rd.onerror = () => setMsg("파일을 읽지 못했습니다.");
+    rd.readAsText(f); };
+
+  const preview = async () => {
+    setMsg(""); setParsed(null);
+    const p = giveParse(text, {date, kind, kinds, year: +(date || todayStr()).slice(0, 4)});
+    if(!p.rows.length && !p.bad.length){ setMsg("읽을 줄이 없습니다. 엑셀에서 이름·금액이 든 칸을 복사해 붙여 넣어 주세요."); return; }
+    /* 이름마다 누구인지 맞추기 */
+    const groups = []; const seen = new Map();
+    p.rows.forEach(r => { const k = giveNameKey(r.who); let g = seen.get(k);
+      if(!g){ g = {k, who: r.who, n: 0, sum: 0, m: giveMatch(r.who, members, memory)}; seen.set(k, g); groups.push(g); }
+      g.n++; g.sum += r.amount; });
+    /* 이미 올라와 있는 것과 같은 줄 찾기 — 같은 파일을 두 번 올리는 실수를 막으려고 */
+    let dup = new Set();
+    if(p.rows.length){
+      const ds = p.rows.map(r => r.date).sort();
+      setBusy("이미 올라온 내역과 견주는 중…");
+      const r = await giveFetch(sb, churchId, {from: ds[0], to: ds[ds.length - 1]});
+      setBusy("");
+      if(r.error){ const k = giveErrKind(r.error); setMsg(k === "none" ? "헌금 표가 아직 서버에 설치되지 않았습니다." : k === "deny" ? "헌금을 올릴 권한이 없습니다." : "서버에 묻지 못했습니다. 잠시 뒤 다시 해 주세요."); return; }
+      const have = new Map(); (r.data || []).forEach(x => { const k = [x.date, giveNameKey(x.who), giveKindKey(x.kind), x.amount].join("|"); have.set(k, (have.get(k) || 0) + 1); });
+      p.rows.forEach((x, i) => { const k = [x.date, giveNameKey(x.who), giveKindKey(x.kind), x.amount].join("|"); const left = have.get(k) || 0; if(left > 0){ dup.add(i); have.set(k, left - 1); } });
+    }
+    setPicks({}); setFind({}); setSkipDup(true);
+    setParsed({...p, groups, dup});
+  };
+
+  const pickOf = g => (g.k in picks) ? picks[g.k] : (g.m.type === "one" || g.m.type === "memo") ? g.m.id : g.m.type === "many" ? undefined : "";
+  const need = parsed ? parsed.groups.filter(g => g.m.type === "many" && pickOf(g) === undefined) : [];
+  const useRows = parsed ? parsed.rows.filter((r, i) => !(skipDup && parsed.dup.has(i))) : [];
+
+  const commit = async () => {
+    if(!parsed || !useRows.length || need.length || busy) return;
+    const batch = "b" + uid();
+    const gmap = new Map(parsed.groups.map(g => [g.k, g]));
+    const rows = useRows.map(r => { const g = gmap.get(giveNameKey(r.who)); const id = g ? pickOf(g) : "";
+      return {church_id: churchId, id: "g" + uid(), batch, date: r.date, member_id: id || null, who: r.who, kind: r.kind, amount: r.amount, note: r.note, by_name: meName || ""}; });
+    setBusy(`올리는 중… (0 / ${rows.length})`);
+    for(let i = 0; i < rows.length; i += 400){
+      const {error} = await sb.from("offerings").insert(rows.slice(i, i + 400));
+      if(error){
+        /* 중간에 막히면 이 묶음에서 이미 들어간 것을 지워, 반만 올라간 채로 남지 않게 합니다 */
+        const back = await sb.from("offerings").delete().eq("church_id", churchId).eq("batch", batch);
+        setBusy("");
+        const k = giveErrKind(error);
+        setMsg((k === "deny" ? "헌금을 올릴 권한이 없습니다 (재정부장 담당을 '수정'으로 받아야 합니다)." : k === "none" ? "헌금 표가 아직 서버에 설치되지 않았습니다." : "올리다가 멈췄습니다. 잠시 뒤 다시 해 주세요.")
+          + (back && back.error ? " 먼저 들어간 줄이 남아 있을 수 있으니 「올린 묶음」에서 확인해 주세요." : " 올라간 것은 없습니다."));
+        return;
+      }
+      setBusy(`올리는 중… (${Math.min(i + 400, rows.length)} / ${rows.length})`);
+    }
+    setBusy(""); setParsed(null); setText("");
+    setMsg(`${rows.length}건, 합계 ${won(giveSum(rows))}을 올렸습니다.`);
+    if(onDone) onDone();
+  };
+
+  const kindSum = useMemo(() => { const map = new Map(); useRows.forEach(r => map.set(r.kind, (map.get(r.kind) || 0) + r.amount)); return [...map.entries()]; }, [parsed, skipDup]);
+  const auto = parsed ? parsed.groups.filter(g => g.m.type === "one") : [];
+  const memo = parsed ? parsed.groups.filter(g => g.m.type === "memo") : [];
+  const many = parsed ? parsed.groups.filter(g => g.m.type === "many") : [];
+  const none = parsed ? parsed.groups.filter(g => g.m.type === "none") : [];
+  const anon = parsed ? parsed.groups.filter(g => g.m.type === "anon") : [];
+  const cnt = gs => gs.reduce((n, g) => n + g.n, 0);
+  const heads = gs => new Set(gs.map(g => g.m.id)).size;   /* 「한정숙」과 「한정숙 권사」는 한 분으로 셉니다 */
+
+  return (
+    <div className="give-up">
+      {!parsed && <React.Fragment>
+        <p className="small muted" style={{marginTop:0}}>엑셀에서 <b>날짜 · 이름 · 헌금 종류 · 금액 · 비고</b> 칸을 골라 복사한 뒤 아래에 붙여 넣으세요. 제목 줄은 있어도 없어도 됩니다.
+          날짜나 종류 칸이 없으면 여기서 고른 값이 들어갑니다.</p>
+        <div className="give-line">
+          <span className="give-lab">헌금 날짜</span>
+          <input type="date" className="give-date" value={date} onChange={e => setDate(e.target.value)}/>
+          <span className="give-lab" style={{marginLeft:10}}>종류가 없는 줄은</span>
+          <select className="give-kind" value={kind} onChange={e => setKind(e.target.value)}>{kinds.map(k => <option key={k} value={k}>{k}</option>)}</select>
+        </div>
+        <textarea className="give-text" rows="9" value={text} onChange={e => { setText(e.target.value); setMsg(""); }}
+          placeholder={"2026-12-06\t한정숙\t십일조\t300,000\n2026-12-06\t오세현\t주일헌금\t20,000\n2026-12-06\t무명\t주일헌금\t143,000"}/>
+        <div className="row" style={{gap:8, marginTop:8, flexWrap:"wrap"}}>
+          <button className="btn give-read" onClick={preview} disabled={!text.trim() || !!busy}>읽어 보기</button>
+          <button className="btn ghost" onClick={() => fileRef.current && fileRef.current.click()} disabled={!!busy}>파일(.csv) 고르기</button>
+          <input ref={fileRef} type="file" accept=".csv,.txt,text/csv,text/plain" style={{display:"none"}} onChange={e => { readFile(e.target.files && e.target.files[0]); e.target.value = ""; }}/>
+          {busy && <span className="muted small">{busy}</span>}
+        </div>
+      </React.Fragment>}
+
+      {parsed && <div className="give-prev">
+        <div className="give-total"><b>{useRows.length}건</b> · 합계 <b>{won(giveSum(useRows))}</b>
+          <span className="muted small"> ({[...new Set(useRows.map(r => r.date))].sort().join(", ") || "날짜 없음"})</span></div>
+        {kindSum.length > 0 && <div className="give-chips">{kindSum.map(([k, v]) => <span key={k} className="give-chip">{k} <b>{won(v)}</b></span>)}</div>}
+
+        <ul className="give-check">
+          {auto.length > 0 && <li className="ok">저절로 맞춘 분 <b>{heads(auto)}분</b> ({cnt(auto)}건)</li>}
+          {memo.length > 0 && <li className="ok">지난번에 고른 대로 맞춘 분 <b>{heads(memo)}분</b> ({cnt(memo)}건)</li>}
+          {anon.length > 0 && <li>무명 <b>{cnt(anon)}건</b> · {won(anon.reduce((n, g) => n + g.sum, 0))}</li>}
+          {parsed.skipped > 0 && <li>합계 줄 {parsed.skipped}개는 뺐습니다</li>}
+        </ul>
+
+        {many.length > 0 && <div className="give-need">
+          <h4>같은 이름이 여러 분 — 누구인지 골라 주세요 ({many.length}분)</h4>
+          {many.map(g => (
+            <div key={g.k} className="give-pick">
+              <span className="gp-name"><b>{g.who}</b> <span className="muted small">{g.n}건 · {won(g.sum)}</span></span>
+              <select value={pickOf(g) === undefined ? "?" : pickOf(g)} onChange={e => setPicks({...picks, [g.k]: e.target.value === "?" ? undefined : e.target.value})}>
+                <option value="?">— 골라 주세요 —</option>
+                {g.m.cands.map(m => <option key={m.id} value={m.id}>{giveMemberLabel(m)}</option>)}
+                <option value="">명단에 없는 분으로 둠</option>
+              </select>
+            </div>))}
+        </div>}
+
+        {none.length > 0 && <div className="give-need soft">
+          <h4>명단에 없는 이름 ({none.length}분) <span className="muted small" style={{fontWeight:400}}>— 그대로 두면 이름만 적어 올립니다. 교인이면 이어 주세요.</span></h4>
+          {none.map(g => { const id = pickOf(g); const q = (find[g.k] || "").replace(/\s+/g, "");
+            const hits = q.length >= 1 ? (members || []).filter(m => m && m.name && giveNameKey(m.name).indexOf(q) >= 0).slice(0, 6) : [];
+            return (
+            <div key={g.k} className="give-pick">
+              <span className="gp-name"><b>{g.who}</b> <span className="muted small">{g.n}건 · {won(g.sum)}</span></span>
+              {id ? <span className="gp-linked">→ {giveMemberLabel(byId.get(id))} <button className="btn sm ghost" onClick={() => setPicks({...picks, [g.k]: ""})}>풀기</button></span>
+                  : <span className="gp-find"><input placeholder="교인 이름으로 찾기" value={find[g.k] || ""} onChange={e => setFind({...find, [g.k]: e.target.value})}/>
+                      {hits.map(m => <button key={m.id} className="btn sm ghost" onClick={() => { setPicks({...picks, [g.k]: m.id}); setFind({...find, [g.k]: ""}); }}>{giveMemberLabel(m)}</button>)}</span>}
+            </div>); })}
+        </div>}
+
+        {parsed.dup.size > 0 && <div className="give-warn">
+          <b>이미 올라와 있는 것과 날짜·이름·종류·금액이 같은 줄이 {parsed.dup.size}건 있습니다.</b>
+          <label className="small" style={{display:"block", marginTop:6}}><input type="checkbox" checked={skipDup} onChange={e => setSkipDup(e.target.checked)}/> 같은 줄은 빼고 올리기 (같은 파일을 두 번 올리는 일을 막습니다)</label>
+        </div>}
+
+        {parsed.bad.length > 0 && <div className="give-warn">
+          <b>읽지 못해 빠지는 줄 {parsed.bad.length}개</b>
+          <ul className="small" style={{margin:"6px 0 0", paddingLeft:18}}>{parsed.bad.slice(0, 12).map(b => <li key={b.n}>{b.n}번째 줄 — {b.why}: <span className="muted">{b.text.slice(0, 60)}</span></li>)}
+            {parsed.bad.length > 12 && <li>… 그 밖에 {parsed.bad.length - 12}줄</li>}</ul>
+        </div>}
+
+        <details className="give-rows"><summary>올릴 줄 모두 보기 ({useRows.length}건)</summary>
+          <div className="tbl-wrap"><table className="give-tbl"><thead><tr><th>날짜</th><th>이름</th><th>종류</th><th className="num">금액</th><th>비고</th></tr></thead>
+            <tbody>{useRows.slice(0, 300).map((r, i) => <tr key={i}><td>{r.date}</td><td>{r.who}</td><td>{r.kind}</td><td className="num">{won(r.amount)}</td><td>{r.note}</td></tr>)}</tbody></table></div>
+          {useRows.length > 300 && <p className="small muted">처음 300줄만 보여 드립니다.</p>}
+        </details>
+
+        <div className="row" style={{gap:8, marginTop:12, flexWrap:"wrap", alignItems:"center"}}>
+          <button className="btn give-commit" onClick={commit} disabled={!useRows.length || need.length > 0 || !!busy}>확정해서 올리기 ({useRows.length}건 · {won(giveSum(useRows))})</button>
+          <button className="btn ghost" onClick={() => { setParsed(null); setMsg(""); }} disabled={!!busy}>고쳐서 다시 읽기</button>
+          {need.length > 0 && <span className="small" style={{color:"#B3261E"}}>누구인지 고르지 않은 이름이 {need.length}분 남았습니다.</span>}
+          {busy && <span className="muted small">{busy}</span>}
+        </div>
+      </div>}
+      {msg && <p className="give-msg">{msg}</p>}
+    </div>);
+}
+
+/* ───────── 메뉴 「재정」 (헌금 정리) ───────── */
+function Giving({sb, churchId, members, kinds, meName, canWrite, openMember}){
+  const thisYear = new Date().getFullYear();
+  const [year, setYear] = useState(thisYear);
+  const [rows, setRows] = useState([]);
+  const [state, setState] = useState("load");       // load | ok | none | deny | err
+  const [tab, setTab] = useState("sum");
+  const [q, setQ] = useState(""); const [fKind, setFKind] = useState(""); const [fMonth, setFMonth] = useState("");
+  const [more, setMore] = useState(100);
+  const [busy, setBusy] = useState("");
+  const [msg, setMsg] = useState("");
+  const seq = useRef(0);
+  const load = async (y) => {
+    const my = ++seq.current; setState("load");
+    const r = await giveFetch(sb, churchId, {from: `${y}-01-01`, to: `${y}-12-31`});
+    if(my !== seq.current) return;     // 연도를 빨리 바꾸면 늦게 온 답이 덮어쓰지 않게
+    if(r.error){ setRows([]); setState(giveErrKind(r.error)); return; }
+    setRows(r.data); setState("ok");
+  };
+  useEffect(() => { load(year); }, [year, churchId]);
+  const byId = useMemo(() => { const map = new Map(); (members || []).forEach(m => { if(m && m.id) map.set(m.id, m); }); return map; }, [members]);
+  const nameOf = r => { const m = r.member_id ? byId.get(r.member_id) : null;
+    return m ? m.name + (m.position ? " " + m.position : "") : giveAnon(giveNameKey(r.who)) ? "무명" : (r.who || "무명"); };
+
+  const total = giveSum(rows);
+  const byKind = useMemo(() => { const map = new Map(); rows.forEach(r => { const g = map.get(r.kind) || {k: r.kind, n: 0, sum: 0}; g.n++; g.sum += r.amount; map.set(r.kind, g); });
+    const order = k => { const i = kinds.indexOf(k); return i < 0 ? 999 : i; };
+    return [...map.values()].sort((a, b) => order(a.k) - order(b.k) || b.sum - a.sum); }, [rows, kinds]);
+  const byMonth = useMemo(() => { const a = Array.from({length: 12}, (_, i) => ({m: i + 1, n: 0, sum: 0}));
+    rows.forEach(r => { const i = +r.date.slice(5, 7) - 1; if(a[i]){ a[i].n++; a[i].sum += r.amount; } }); return a; }, [rows]);
+  const byDate = useMemo(() => { const map = new Map(); rows.forEach(r => { const g = map.get(r.date) || {d: r.date, n: 0, sum: 0}; g.n++; g.sum += r.amount; map.set(r.date, g); });
+    return [...map.values()].sort((a, b) => b.d.localeCompare(a.d)); }, [rows]);
+  const byPerson = useMemo(() => { const map = new Map();
+    rows.forEach(r => { const m = r.member_id ? byId.get(r.member_id) : null; const anon = !m && giveAnon(giveNameKey(r.who));
+      const k = m ? "id:" + m.id : anon ? "anon" : "nm:" + giveNameKey(r.who);
+      const g = map.get(k) || {k, id: m ? m.id : "", name: m ? m.name + (m.position ? " " + m.position : "") : anon ? "무명" : r.who, out: !m && !anon, anon, n: 0, sum: 0, last: ""};
+      g.n++; g.sum += r.amount; if(r.date > g.last) g.last = r.date; map.set(k, g); });
+    return [...map.values()].sort((a, b) => (a.anon - b.anon) || a.name.localeCompare(b.name, "ko")); }, [rows, byId]);
+  const batches = useMemo(() => { const map = new Map();
+    rows.forEach(r => { const g = map.get(r.batch) || {b: r.batch, n: 0, sum: 0, d0: r.date, d1: r.date, at: r.created_at, by: r.by_name};
+      g.n++; g.sum += r.amount; if(r.date < g.d0) g.d0 = r.date; if(r.date > g.d1) g.d1 = r.date; if(r.created_at && (!g.at || r.created_at < g.at)) g.at = r.created_at; map.set(r.batch, g); });
+    return [...map.values()].sort((a, b) => String(b.at).localeCompare(String(a.at)) || b.d1.localeCompare(a.d1)); }, [rows]);
+  const maxMonth = Math.max(1, ...byMonth.map(x => x.sum));
+  const people = byPerson.filter(g => g.id).length;
+  const qk = q.replace(/\s+/g, "");
+  const list = rows.filter(r => (!fKind || r.kind === fKind) && (!fMonth || r.date.slice(5, 7) === fMonth) && (!qk || giveNameKey(nameOf(r)).indexOf(qk) >= 0 || giveNameKey(r.who).indexOf(qk) >= 0));
+  const persons = byPerson.filter(g => !qk || giveNameKey(g.name).indexOf(qk) >= 0);
+
+  const undo = async (g) => {
+    if(!canWrite || busy) return;
+    if(!confirm(`이 묶음 ${g.n}건(합계 ${won(g.sum)})을 모두 지울까요?\n지운 뒤에는 되돌릴 수 없습니다.`)) return;
+    setBusy("지우는 중…"); setMsg("");
+    const {error} = await sb.from("offerings").delete().eq("church_id", churchId).eq("batch", g.b);
+    setBusy("");
+    if(error){ setMsg(giveErrKind(error) === "deny" ? "지울 권한이 없습니다." : "지우지 못했습니다. 잠시 뒤 다시 해 주세요."); return; }
+    setMsg(`묶음 ${g.n}건을 지웠습니다.`); load(year);
+  };
+  const dropRow = async (r) => {
+    if(!canWrite || busy) return;
+    if(!confirm(`${r.date} ${nameOf(r)} ${r.kind} ${won(r.amount)} — 이 한 줄을 지울까요?`)) return;
+    setBusy("지우는 중…"); setMsg("");
+    const {error} = await sb.from("offerings").delete().eq("church_id", churchId).eq("id", r.id);
+    setBusy("");
+    if(error){ setMsg(giveErrKind(error) === "deny" ? "지울 권한이 없습니다." : "지우지 못했습니다. 잠시 뒤 다시 해 주세요."); return; }
+    setMsg("한 줄을 지웠습니다."); load(year);
+  };
+
+  const tabs = [["sum", "정리"], ...(canWrite ? [["up", "올리기"]] : []), ["person", "교인별"], ["batch", "올린 묶음"], ["list", "내역"]];
+  const cur = tabs.some(t => t[0] === tab) ? tab : "sum";
+  const years = []; for(let y = thisYear + 1; y >= thisYear - 8; y--) years.push(y);
+  return (
+    <div className="give-page">
+      <div className="panel">
+        <div className="row" style={{alignItems:"center", gap:10, flexWrap:"wrap"}}>
+          <h2 style={{margin:0}}>재정 · 헌금 내역</h2>
+          <select className="give-year" value={year} onChange={e => { setYear(+e.target.value); setMore(100); }}>{years.map(y => <option key={y} value={y}>{y}년</option>)}</select>
+          <button className="btn sm ghost" onClick={() => load(year)} disabled={state === "load"}>새로 고침</button>
+          {busy && <span className="muted small">{busy}</span>}
+        </div>
+        <p className="small muted" style={{margin:"8px 0 0"}}>관리자와 재정부장 담당만 보는 화면입니다. 교인 한 분의 내역은 그 교인의 화면 「헌금」 폴더에서 관리자만 봅니다.</p>
+        {msg && <p className="give-msg">{msg}</p>}
+      </div>
+
+      {state !== "ok" && cur !== "up" ? <div className="panel"><GiveState state={state} retry={() => load(year)}/></div> : null}
+      {(state === "ok" || cur === "up") && state !== "none" && state !== "deny" && <div className="panel">
+        <div className="svc-tabs give-tabs">{tabs.map(([k, l]) => <button key={k} className={cur === k ? "on" : ""} onClick={() => { setTab(k); setMsg(""); }}>{l}</button>)}</div>
+
+        {cur === "sum" && state === "ok" && (rows.length === 0 ? <p className="muted give-empty">{year}년에 올라온 헌금이 없습니다.{canWrite ? " 「올리기」에서 시작하세요." : ""}</p> : <div className="give-sum">
+          <div className="give-kpis">
+            <div className="give-kpi"><span>{year}년 합계</span><b>{won(total)}</b></div>
+            <div className="give-kpi"><span>건수</span><b>{rows.length.toLocaleString("ko-KR")}건</b></div>
+            <div className="give-kpi"><span>이름이 이어진 교인</span><b>{people}분</b></div>
+          </div>
+          <h3>종류별</h3>
+          <div className="tbl-wrap"><table className="give-tbl gk"><thead><tr><th>종류</th><th className="num">건수</th><th className="num">합계</th><th className="num">비율</th></tr></thead>
+            <tbody>{byKind.map(g => <tr key={g.k}><td>{g.k}</td><td className="num">{g.n}</td><td className="num">{won(g.sum)}</td><td className="num">{total ? Math.round(g.sum / total * 1000) / 10 : 0}%</td></tr>)}</tbody>
+            <tfoot><tr><th>합계</th><th className="num">{rows.length}</th><th className="num">{won(total)}</th><th></th></tr></tfoot></table></div>
+          <h3>월별</h3>
+          <div className="tbl-wrap"><table className="give-tbl gm"><thead><tr><th>월</th><th className="num">건수</th><th className="num">합계</th><th></th></tr></thead>
+            <tbody>{byMonth.map(g => <tr key={g.m}><td>{g.m}월</td><td className="num">{g.n || ""}</td><td className="num">{g.sum ? won(g.sum) : ""}</td>
+              <td className="bar"><span style={{width: Math.round(g.sum / maxMonth * 100) + "%"}}></span></td></tr>)}</tbody></table></div>
+          <h3>날짜별</h3>
+          <div className="tbl-wrap"><table className="give-tbl gd"><thead><tr><th>날짜</th><th className="num">건수</th><th className="num">합계</th></tr></thead>
+            <tbody>{byDate.slice(0, 60).map(g => <tr key={g.d}><td>{g.d}</td><td className="num">{g.n}</td><td className="num">{won(g.sum)}</td></tr>)}</tbody></table></div>
+        </div>)}
+
+        {cur === "up" && canWrite && <GiveUpload sb={sb} churchId={churchId} members={members} kinds={kinds} meName={meName} history={rows} onDone={() => load(year)}/>}
+
+        {cur === "person" && state === "ok" && <div className="give-person">
+          <input className="give-q" placeholder="이름으로 찾기" value={q} onChange={e => setQ(e.target.value)}/>
+          {persons.length === 0 ? <p className="muted give-empty">해당하는 분이 없습니다.</p> :
+          <div className="tbl-wrap"><table className="give-tbl gp"><thead><tr><th>이름</th><th className="num">횟수</th><th className="num">{year}년 합계</th><th>마지막 날짜</th></tr></thead>
+            <tbody>{persons.slice(0, more * 3).map(g => <tr key={g.k}>
+              <td>{g.id && openMember ? <button type="button" className="linkish" onClick={() => openMember(g.id)}>{g.name}</button> : g.name}{g.out && <span className="muted small"> (명단에 없음)</span>}</td>
+              <td className="num">{g.n}</td><td className="num">{won(g.sum)}</td><td>{g.last}</td></tr>)}</tbody></table></div>}
+        </div>}
+
+        {cur === "batch" && state === "ok" && (batches.length === 0 ? <p className="muted give-empty">{year}년에 올린 묶음이 없습니다.</p> :
+          <div className="tbl-wrap"><table className="give-tbl gb"><thead><tr><th>올린 때</th><th>헌금 날짜</th><th className="num">건수</th><th className="num">합계</th><th>올린 분</th>{canWrite && <th></th>}</tr></thead>
+            <tbody>{batches.map(g => <tr key={g.b}><td>{giveWhen(g.at)}</td><td>{g.d0 === g.d1 ? g.d0 : g.d0 + " ~ " + g.d1}</td><td className="num">{g.n}</td><td className="num">{won(g.sum)}</td><td>{g.by}</td>
+              {canWrite && <td><button className="btn sm ghost give-undo" onClick={() => undo(g)} disabled={!!busy}>되돌리기</button></td>}</tr>)}</tbody></table></div>)}
+
+        {cur === "list" && state === "ok" && <div className="give-list">
+          <div className="give-line">
+            <input className="give-q" placeholder="이름으로 찾기" value={q} onChange={e => { setQ(e.target.value); setMore(100); }}/>
+            <select value={fKind} onChange={e => { setFKind(e.target.value); setMore(100); }}><option value="">종류 전체</option>{byKind.map(g => <option key={g.k} value={g.k}>{g.k}</option>)}</select>
+            <select value={fMonth} onChange={e => { setFMonth(e.target.value); setMore(100); }}><option value="">월 전체</option>{byMonth.map(g => <option key={g.m} value={pad(g.m)}>{g.m}월</option>)}</select>
+            <span className="muted small">{list.length}건 · {won(giveSum(list))}</span>
+          </div>
+          {list.length === 0 ? <p className="muted give-empty">해당하는 내역이 없습니다.</p> :
+          <div className="tbl-wrap"><table className="give-tbl gl"><thead><tr><th>날짜</th><th>이름</th><th>종류</th><th className="num">금액</th><th>비고</th>{canWrite && <th></th>}</tr></thead>
+            <tbody>{list.slice(0, more).map(r => <tr key={r.id}><td>{r.date}</td>
+              <td>{r.member_id && byId.get(r.member_id) && openMember ? <button type="button" className="linkish" onClick={() => openMember(r.member_id)}>{nameOf(r)}</button> : nameOf(r)}</td>
+              <td>{r.kind}</td><td className="num">{won(r.amount)}</td><td>{r.note}</td>
+              {canWrite && <td><button className="btn sm ghost give-del" onClick={() => dropRow(r)} disabled={!!busy}>지우기</button></td>}</tr>)}</tbody></table></div>}
+          {list.length > more && <button className="btn sm ghost" style={{marginTop:8}} onClick={() => setMore(more + 200)}>더 보기 ({list.length - more}건 남음)</button>}
+        </div>}
+      </div>}
+    </div>);
+}
+
+/* ───────── 교인창의 「헌금」 폴더 — 관리자만 ───────── */
+function MemberGive({sb, churchId, member}){
+  const [rows, setRows] = useState([]);
+  const [state, setState] = useState("load");
+  const [year, setYear] = useState("");
+  const id = member && member.id;
+  const load = async () => {
+    if(!id){ setRows([]); setState("ok"); return; }
+    setState("load");
+    const r = await giveFetch(sb, churchId, {member: id});
+    if(r.error){ setRows([]); setState(giveErrKind(r.error)); return; }
+    setRows(r.data); setState("ok");
+  };
+  useEffect(() => { load(); }, [id, churchId]);
+  if(state !== "ok") return <GiveState state={state} retry={load}/>;
+  if(!rows.length) return <p className="muted give-empty">올라온 헌금 내역이 없습니다.</p>;
+  const years = [...new Set(rows.map(r => r.date.slice(0, 4)))].sort().reverse();
+  const y = years.indexOf(year) >= 0 ? year : years[0];
+  const mine = rows.filter(r => r.date.slice(0, 4) === y).sort((a, b) => b.date.localeCompare(a.date));
+  const kinds = new Map(); mine.forEach(r => kinds.set(r.kind, (kinds.get(r.kind) || 0) + r.amount));
+  const months = Array.from({length: 12}, (_, i) => ({m: i + 1, sum: 0})); mine.forEach(r => { const i = +r.date.slice(5, 7) - 1; if(months[i]) months[i].sum += r.amount; });
+  const max = Math.max(1, ...months.map(x => x.sum));
+  return (
+    <div className="mg">
+      <div className="row" style={{alignItems:"center", gap:10, flexWrap:"wrap"}}>
+        <select className="mg-year" value={y} onChange={e => setYear(e.target.value)}>{years.map(v => <option key={v} value={v}>{v}년</option>)}</select>
+        <span className="mg-total">합계 <b>{won(giveSum(mine))}</b> <span className="muted small">({mine.length}회)</span></span>
+      </div>
+      <div className="give-chips" style={{marginTop:10}}>{[...kinds.entries()].sort((a, b) => b[1] - a[1]).map(([k, v]) => <span key={k} className="give-chip">{k} <b>{won(v)}</b></span>)}</div>
+      <div className="mg-months" aria-label="월별 헌금">{months.map(x => (
+        <div key={x.m} className={"mg-m" + (x.sum ? "" : " zero")} title={`${x.m}월 ${won(x.sum)}`}>
+          <span className="mg-bar"><i style={{height: Math.max(x.sum ? 6 : 0, Math.round(x.sum / max * 100)) + "%"}}></i></span><em>{x.m}월</em></div>))}</div>
+      <div className="tbl-wrap"><table className="give-tbl mgl"><thead><tr><th>날짜</th><th>종류</th><th className="num">금액</th><th>비고</th></tr></thead>
+        <tbody>{mine.map(r => <tr key={r.id}><td>{r.date}</td><td>{r.kind}</td><td className="num">{won(r.amount)}</td><td>{r.note}</td></tr>)}</tbody></table></div>
+      <p className="small muted" style={{margin:"10px 0 0"}}>관리자에게만 보이는 내용입니다. 교적 카드를 인쇄해도 헌금은 찍히지 않습니다.</p>
+    </div>);
+}
+
+/* ───────── 설정 → 헌금 ───────── */
+function GiveSettings({giving, save}){
+  const g = cleanGiving(giving);
+  const [txt, setTxt] = useState((g.kinds.length ? g.kinds : GIVE_KINDS_DEFAULT).join(", "));
+  const [on, setOn] = useState(g.on);     /* 누르는 즉시 표시가 바뀌게 — 저장에 실패하면 되돌립니다 */
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState("");
+  const put = async (next, done) => { setBusy(true); setMsg(""); const ok = await save(next); setBusy(false);
+    if(!ok) setOn(g.on); setMsg(ok ? done : "저장하지 못했습니다. 다시 해 주세요."); };
+  const kinds = txt.split(",").map(s => s.trim()).filter(Boolean);
+  return (
+    <div className="give-cfg">
+      <h2>헌금</h2>
+      <p className="small muted" style={{marginTop:0}}>켜면 메뉴 맨 끝에 「재정」이, 교인 화면에 「헌금」 폴더가 생깁니다. <b>메뉴는 관리자와 재정부장 담당만, 교인 화면의 폴더는 관리자만</b> 봅니다.
+        헌금 내역은 교인 기록과 따로 보관하며, 속장·교사·교역자에게는 보이지 않습니다.</p>
+      <label className="give-onoff"><input type="checkbox" checked={on} disabled={busy} onChange={e => { setOn(e.target.checked); put({...g, on: e.target.checked}, e.target.checked ? "헌금 기능을 켰습니다." : "헌금 기능을 껐습니다. 올려 둔 내역은 지워지지 않습니다."); }}/> 헌금 내역 쓰기</label>
+      <h3>헌금 종류</h3>
+      <p className="small muted" style={{marginTop:0}}>쉼표로 구분해 적으세요. 올릴 때 「십일조 헌금」처럼 조금 다르게 적혀 있어도 여기 이름에 맞춰 넣습니다.</p>
+      <textarea rows="2" value={txt} onChange={e => setTxt(e.target.value)} disabled={busy}/>
+      <div className="row" style={{gap:8, marginTop:8}}><button type="button" className="btn sm" disabled={busy || !kinds.length} onClick={() => put({...g, on, kinds}, "헌금 종류를 저장했습니다.")}>종류 저장</button>
+        {msg && <span className="small give-msg" style={{margin:0}}>{msg}</span>}</div>
+      <p className="small muted" style={{marginBottom:0}}>재정부에서 올리는 분이 관리자가 아니라면, 사용자 화면에서 그분에게 「재정부장 (재정 메뉴)」 담당을 주세요. 열람은 보기만, 수정은 올리기와 되돌리기까지 됩니다.</p>
+    </div>);
+}
+
+function MemberDetail({m, att, setMemView, update, remove, canEdit, canDelete, allMembers, openMember, limited, seeSecret, outside, canPray, meName, meId, canAtt = true, specials, printChurch, give}){
   const [pSecret, setPSecret] = useState(false);
   const visiblePrayers = (m && m.prayers ? m.prayers : []).filter(p => seeSecret || !p.secret);
   /* 속장·교사는 자기가 남긴 심방 기록만 봅니다 */
@@ -5888,6 +6508,7 @@ function MemberDetail({m, att, setMemView, update, remove, canEdit, canDelete, a
           {k:"att",   l:"예배출석", n:null},
           ...(showCare ? [{k:"visit", l:"심방", n:visibleVisits.length},
                           {k:"pray",  l:"중보기도", n:visiblePrayers.length}] : []),
+          ...(give ? [{k:"give", l:"헌금", n:null}] : []),   /* 관리자만 — 중보기도 다음 */
         ];
         const cur = tabs.some(x=>x.k===tab) ? tab : "fam";
         if(cur !== tab) setTimeout(()=>setTab(cur), 0);
@@ -5901,7 +6522,7 @@ function MemberDetail({m, att, setMemView, update, remove, canEdit, canDelete, a
           </div>);
       })()}
 
-      <div className={"panel folder-panel f-fam" + ((tab==="fam" || (tab!=="fam" && tab!=="dept" && tab!=="att" && tab!=="visit" && tab!=="pray" && "fam"==="fam")) ? " on" : "")}>
+      <div className={"panel folder-panel f-fam" + ((tab==="fam" || (tab!=="fam" && tab!=="dept" && tab!=="att" && tab!=="visit" && tab!=="pray" && tab!=="give" && "fam"==="fam")) ? " on" : "")}>
         <h2>가족</h2>
         {(m.family||[]).length===0 ? <p className="empty">등록된 가족이 없습니다.{canEdit ? " '정보 수정'에서 추가할 수 있습니다." : ""}</p> :
           <div className="tbl-wrap"><table>
@@ -6064,6 +6685,12 @@ function MemberDetail({m, att, setMemView, update, remove, canEdit, canDelete, a
         {limited && <p className="muted small" style={{marginTop:8, marginBottom:0}}>
           여기에 올린 기도제목은 목회자와 함께 보게 됩니다.</p>}
         </React.Fragment>}
+      </div>}
+
+      {/* 헌금 — 관리자만. 열었을 때만 서버에서 불러오고, 교적 카드 인쇄에는 찍히지 않습니다 */}
+      {give && <div className={"panel folder-panel f-give no-print" + (tab==="give" ? " on" : "")}>
+        <h2>헌금</h2>
+        {tab==="give" && <MemberGive sb={give.sb} churchId={give.churchId} member={m}/>}
       </div>}
     </div>
   );
@@ -7094,7 +7721,7 @@ function BulkPhotos({members, bulkSave}){
   );
 }
 
-function ChurchConfig({saveConfig, churchName, homePhoto, homePhotoReady, initialMessage, members, bulkSave, helpProps, backupProps}){
+function ChurchConfig({saveConfig, churchName, homePhoto, homePhotoReady, initialMessage, members, bulkSave, helpProps, backupProps, giveProps}){
   const [cfgTab, setCfgTab] = useState("photo");   /* 열려 있는 설정 폴더 */
   const [c, setC] = useState(currentChurchConfig());
   const [msg, setMsg] = useState(initialMessage || "");
@@ -7207,6 +7834,7 @@ function ChurchConfig({saveConfig, churchName, homePhoto, homePhotoReady, initia
           {k:"sok",    l:"속회"},
           {k:"school", l:"교회학교"},
           ...(members && bulkSave ? [{k:"data", l:"명단"}] : []),
+          ...(giveProps ? [{k:"give", l:"헌금"}] : []),
           ...(helpProps ? [{k:"help", l:"지원"}] : []),
         ];
         const cur = tabs.some(x=>x.k===cfgTab) ? cfgTab : "photo";
@@ -7280,6 +7908,7 @@ function ChurchConfig({saveConfig, churchName, homePhoto, homePhotoReady, initia
       </div>
 
       {helpProps && <div className={"folder-wrap cf-help" + (cfgTab==="help" ? " on" : "")}><HelpPanel {...helpProps}/></div>}
+      {giveProps && <div className={"panel folder-panel cf-give" + (cfgTab==="give" ? " on" : "")}><GiveSettings giving={giveProps.giving} save={giveProps.save}/></div>}
       {members && bulkSave && <div className={"folder-wrap cf-data" + (cfgTab==="data" ? " on" : "")}>
         {backupProps && <BackupPanel {...backupProps}/>}
         <ExcelSheet members={members} bulkSave={bulkSave}/>
