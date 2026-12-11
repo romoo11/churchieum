@@ -3,7 +3,7 @@
   "short_name": "목양수첩",
   "description": "한 사람 한 사람을 기억하고 돌보기 위한 목양 수첩",
   "id": "./",
-  "start_url": "./",
+  "start_url": "./app/",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

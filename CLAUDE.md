@@ -11,21 +11,25 @@
 
 ## 2. 구조
 - 사이트: `churchieum.co.kr` (GitHub Pages, `CNAME` 파일로 연결)
-- 휴대폰 홈 화면에 설치하는 웹앱 (`manifest.webmanifest`)
-- **앱 전체가 `index.html` 한 파일**이다 (약 8천 줄). 빌드 과정 없음.
+- 맨 위 `index.html`은 **회사 홈페이지**다 (10.37부터). 앱은 `churchieum.co.kr/app/`에 있다.
+  - 홈페이지 머리의 작은 글이 ① 메일 링크(비밀번호 재설정 등) ② 홈 화면에 설치한 앱 ③ 이 기기에서 로그인해 쓰던 분을 `/app/`으로 바로 보낸다.
+  - 앱 안 "교회이음 홈페이지" 링크는 `/?home`으로 간다. `?home`이 있으면 로그인한 분도 홈페이지를 그대로 본다.
+  - 홈페이지 그림은 `images/`에 있다. 앱 화면 그림은 지어낸 자료로 찍은 것만 쓴다.
+- 휴대폰 홈 화면에 설치하는 웹앱 (`manifest.webmanifest`는 맨 위에 둔다. 시작 주소 `./app/`, 이름표 `id`는 `./` 그대로 — 바꾸면 이미 설치한 앱과 다른 앱이 된다)
+- **앱 전체가 `app/index.html` 한 파일**이다 (약 9천 줄). 빌드 과정 없음. 아이콘·설정 파일·`privacy.html`은 `/`로 시작하는 주소로 부른다.
   - React 18 + 브라우저 안 Babel(`<script type="text/babel">`), 모두 CDN에서 불러온다.
-  - 서버: Supabase (로그인, 자료 저장). 접속 주소와 공개 키(anon key)는 `index.html` 안에 있다. 공개용 키라 괜찮지만, **실제 보호는 서버 보호 규칙(RLS)이 맡는다.**
+  - 서버: Supabase (로그인, 자료 저장). 접속 주소와 공개 키(anon key)는 `app/index.html` 안에 있다. 공개용 키라 괜찮지만, **실제 보호는 서버 보호 규칙(RLS)이 맡는다.**
 - `privacy.html`: 개인정보처리방침
 - 큰 파일이므로 통째로 읽지 말고 `grep`으로 찾아 필요한 부분만 읽고 고친다.
 
 ### 판 번호
-- `index.html` 안 `const APP_VER = "10.23";` — **고칠 때마다 올린다.** 로그인 화면 맨 아래에 보인다.
+- `app/index.html` 안 `const APP_VER = "10.37";` — **고칠 때마다 올린다.** 로그인 화면 맨 아래에 보인다.
 
 ### 서버 표와 함수 (Supabase)
 - 표: `members`(교인), `attendance`(출석), `attendance_log`, `settings`(교회별 설정), `church_users`(사용자·권한), `churches`, `owner_log`
 - 함수(rpc): `att_mark`, `bulk_save_members`, `can_create_church`, `claim_admin`, `create_church`, `delete_church`, `delete_my_account`, `is_app_owner`, `join_church`, `my_account_check`, `owner_note`, `owner_overview`, `set_help`
 
-### 주요 화면 (index.html 안 함수 이름)
+### 주요 화면 (app/index.html 안 함수 이름)
 - 들어가기: `Root` → `Gate`/`Auth`/`NewPassword`/`Pending`/`ChurchPicker`/`Setup` → `App`
 - 여덟 화면: 홈 `Home` · 교인 `MemberList`/`MemberDetail`/`MemberForm` · 출석 `Attendance`/`AttLog` · 달력 `Calendar` · 심방 `Visits` · 중보기도 `Prayers` · 사용자 `Team` · 설정 `ChurchConfig`
 - 인쇄: `PrintCenter`와 `Pr…` 화면들
