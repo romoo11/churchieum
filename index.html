@@ -107,13 +107,13 @@
   /* 회사 소개 */
   .about{background:var(--cream)}
   .about-photo{border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(60,40,10,.18)}
-  .about-text{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:56px;align-items:start}
-  .about-text h3{font-family:var(--serif);font-size:28px;line-height:1.5;color:var(--navy);margin:0}
-  .about-text p{margin:0 0 14px;color:#3D4356;font-size:16.5px}
-  .values{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
-  .value{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
-  .value b{font-family:var(--serif);font-size:22px;color:var(--gold)}
-  .value p{margin:6px 0 0;color:var(--muted);font-size:15px}
+  .story{max-width:720px;margin:64px auto 0;font-size:17.5px;line-height:2;color:#3D4356}
+  .story p{margin:0 0 22px}
+  .story .lede{font-family:var(--serif);font-size:22px;line-height:1.85;color:var(--navy);margin-bottom:30px}
+  .story .turn{font-family:var(--serif);font-size:21px;color:var(--gold);font-weight:700;margin:34px 0}
+  .story .vow{font-family:var(--serif);font-size:24px;line-height:1.9;color:var(--navy);text-align:center;
+       margin:48px 0 40px;padding:34px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .story .sign{font-family:var(--serif);font-size:19px;line-height:1.9;color:var(--navy);text-align:center;font-weight:700;margin:0}
 
   /* 기능 */
   .features{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -215,7 +215,6 @@
     .phones .p2{right:8%}
     .features,.steps{grid-template-columns:repeat(2,1fr)}
     .shot-row{grid-template-columns:repeat(2,1fr);max-width:560px;margin:0 auto}
-    .about-text{grid-template-columns:1fr;gap:18px}
     .menu{display:none}
     .top .btn{margin-left:auto}
   }
@@ -225,7 +224,12 @@
     .hero p.lead{font-size:16px}
     .sec{padding:72px 0}
     .sec-head h2{font-size:28px}
-    .values,.safe-grid,.foot{grid-template-columns:1fr}
+    .safe-grid,.foot{grid-template-columns:1fr}
+    .story{margin-top:40px;font-size:16.5px}
+    .story .lede{font-size:19px}
+    .story .turn{font-size:18.5px}
+    .story .vow{font-size:20px;padding:26px 8px}
+    .story .sign{font-size:17px}
     .features,.steps{grid-template-columns:1fr}
     .price-main,.price-side{padding:32px 24px}
     .price-main h2{font-size:28px}
@@ -286,26 +290,21 @@
     <div class="wrap">
       <div class="sec-head">
         <div class="eyebrow">ABOUT US</div>
-        <h2>교회와 사람을 잇습니다</h2>
-        <p>교회이음은 교회 공동체가 서로를 기억하고 돌보며, 함께 세워 갈 수 있도록 돕는 회사입니다.</p>
+        <h2>목회자와 성도를, 성도와 이웃을<br>이어 주는 교회이음</h2>
       </div>
       <figure class="about-photo" style="margin:0">
         <img src="/images/church-ieum.webp" width="1672" height="941" loading="lazy"
              alt="노을 진 교회 앞마당에서 성도들이 함께 이야기 나누는 모습 — CHURCH IEUM, 교회와 사람을 잇는 churchieum">
       </figure>
-      <div class="about-text">
-        <h3>목회자 수첩 한 권에 담던 목양의 마음을,<br>함께 섬기는 분들과 나누는 수첩으로</h3>
-        <div>
-          <p>목회자의 수첩에는 성도의 이름과 가족, 기도 제목과 심방 기록이 빼곡합니다.
-             그러나 수첩은 한 사람만 볼 수 있고, 교역자가 바뀌면 그 기억도 함께 떠나기 쉽습니다.</p>
-          <p>교회이음 목양수첩은 그 기록을 목회자와 함께 섬기는 분들이 이어 가도록 만들었습니다.
-             맡은 분은 맡은 성도를, 목회자는 교회 전체를 — 각자의 자리에서 필요한 만큼만 보며 함께 돌봅니다.</p>
-        </div>
-      </div>
-      <div class="values">
-        <div class="value"><b>기억</b><p>이름과 얼굴, 가족과 기도 제목까지 한 분 한 분을 기억합니다.</p></div>
-        <div class="value"><b>돌봄</b><p>결석과 심방, 응답을 기다리는 기도를 놓치지 않고 살핍니다.</p></div>
-        <div class="value"><b>이음</b><p>교역자와 장로, 속장과 교사가 맡은 성도를 함께 돌보도록 잇습니다.</p></div>
+      <div class="story">
+        <p class="lede">신앙은 혼자 걷는 길이 아닙니다. 누군가 나의 이름을 기억해 주고, 기쁨과 아픔을 함께 나누며, 서로를 위해 기도할 때 우리는 믿음 안에서 함께 성장합니다.</p>
+        <p>목회자는 하나님께서 맡겨 주신 한 사람, 한 사람의 삶을 기억하고 돌보고자 합니다. 그러나 바쁜 목회와 수많은 사역 속에서 마음에 품었던 이야기들을 미처 돌아보지 못할 때가 있습니다.</p>
+        <p class="turn">교회이음은 이러한 목회자의 마음에서 시작되었습니다.</p>
+        <p>지난 심방에서 나누었던 이야기가 다음 만남의 따뜻한 안부가 되고, 한 번의 기도 부탁이 지속적인 중보기도로 이어지며, 예배의 빈자리가 누군가를 향한 관심과 돌봄의 시작이 되기를 소망합니다.</p>
+        <p>교회이음은 목회자가 말씀과 기도에 더욱 전념하고, 성도 한 사람을 돌보는 일에 더 많은 시간을 사용할 수 있도록 돕습니다. 그리고 교회 안에서 사랑받고 말씀으로 성장한 성도가 삶의 자리에서 이웃에게 하나님의 사랑을 전하며 살아가기를 기대합니다.</p>
+        <p>목양수첩을 비롯한 교회이음의 모든 도구에는 이 한 가지 마음이 담겨 있습니다.</p>
+        <p class="vow">한 사람을 더 기억하고,<br>한 사람을 더 돌아보며,<br>한 사람에게 더 가까이 다가갈 수 있도록.</p>
+        <p class="sign">목회자와 성도를 잇고, 교회와 이웃을 잇는 일에<br>교회이음이 함께하겠습니다.</p>
       </div>
     </div>
   </section>
