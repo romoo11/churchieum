@@ -2255,7 +2255,7 @@ const emptyMember = () => ({
 
 /* ───────── 대문 그림 (교회와 사람들, 스테인드글라스) ───────── */
 /* 판 표시 — 고칠 때마다 바꿉니다. 로그인 화면 맨 아래에 보이므로 새 판이 올라갔는지 바로 알 수 있습니다 */
-const APP_VER = "10.38";
+const APP_VER = "10.39";
 /* 교회이음 홈페이지 — 끝의 ?home 은 "로그인한 분도 앱으로 되돌려 보내지 말고 홈페이지를 보여 달라"는 표시입니다 */
 const HOME_URL = "/?home";
 
@@ -3900,7 +3900,7 @@ function App({sb, profile, logout, churchId, leaveChurch}){
           ? <PrintCenter members={canPrint ? myMembers : []} prayMembers={canPrint ? seeable : []} att={att} specials={specials} schoolClasses={schoolClasses}
               churchName={churchName} seeSecret={canSeeSecret} limited={!canSeeVisits} meId={profile.id}
               canSeeAbsent={canSeeAbsent} canSeeAtt={isAdmin || isPastorNow} onZip={canEdit ? fillZip : null} askZips={canEdit ? askZips : null}
-              onlyReceipt={!canPrint} receipt={canReceipt ? {sb, churchId, giving, meName: profile.name || profile.email, members} : null}/>
+              onlyReceipt={!canPrint} receipt={canReceipt ? {sb, churchId, giving, meName: profile.name || profile.email, members, isAdmin} : null}/>
           : <p className="empty">인쇄는 관리자와 교역자만 쓸 수 있습니다.</p>)}
         {view==="team" && isAdmin && <Team sb={sb} me={profile} leaders={leaders} saveLeaders={saveLeaders}
           churchId={churchId} joinCode={joinCode}/>}
@@ -5323,7 +5323,9 @@ function PrCustom({members, church, att, specials, limited, meId, seeSecret, can
    교인 이름을 넣어 고르면 그해 헌금 합계로 영수증을 찍습니다. 관리자와 재정부장(수정) 담당 (헌금을 켠 교회).
    · 금액: 그분 앞으로 기록된 헌금 (개인 + 남편 앞으로 기록된 가정 헌금). 부서·속회·예배·무명은 넣지 않습니다.
    · 주민등록번호 칸은 비워 찍어 손으로 적습니다 — 앱에도 서버에도 받지 않습니다 (대표 결정 2026-12-10).
-   · 발급하면 발급 기록(번호·교인·해·금액·날짜·발급한 사람)을 남깁니다. 같은 해 같은 금액으로 다시 찍으면 번호를 다시 씁니다. */
+   · 발급하면 발급 기록(번호·교인·해·금액·날짜·발급한 사람)을 남깁니다. 같은 해 같은 금액으로 다시 찍으면 번호를 다시 씁니다.
+   · 관리자는 발급 기록을 지울 수 있습니다 (시험 삼아 찍은 것 등). 서버도 관리자만 지우게 막고 있습니다.
+     새 번호는 그해 비어 있는 가장 작은 번호부터 줍니다 — 지운 번호는 다음 발급 때 다시 쓰입니다 (10.39, 대표 결정 2026-12-12). */
 const rcToday = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 const rcDay = s => { const m = String(s || "").match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? `${m[1]}년 ${+m[2]}월 ${+m[3]}일` : "        년      월      일"; };
 const rcGiver = r => !r.giver_type || r.giver_type === "person" || r.giver_type === "couple";
@@ -5345,7 +5347,7 @@ function rcFitPrint(){
     try{ document.title = oldTitle; }catch(_){}
   };
 }
-function PrReceipt({members, church, sb, churchId, giving, meName}){
+function PrReceipt({members, church, sb, churchId, giving, meName, isAdmin}){
   const now = new Date();
   useEffect(() => {
     let undo = null;
@@ -5441,10 +5443,12 @@ function PrReceipt({members, church, sb, churchId, giving, meName}){
       for(let attempt = 0; attempt < 3; attempt++){
         const cur = await loadRc(year);
         if(cur.error){ setMsg("발급 기록을 불러오지 못해 멈췄습니다. 다시 해 주세요."); return; }
-        let max = cur.data.reduce((n, r) => { const t = r.no.match(/^(\d{4})-(\d+)$/); return t && +t[1] === year ? Math.max(n, +t[2]) : n; }, 0);
+        /* 그해 쓰고 있는 번호 — 비어 있는 가장 작은 번호부터 채웁니다 (지운 번호를 다시 씀) */
+        const used = new Set(); cur.data.forEach(r => { const t = r.no.match(/^(\d{4})-(\d+)$/); if(t && +t[1] === year && +t[2] > 0) used.add(+t[2]); });
+        let nextNo = 0; const takeNo = () => { do{ nextNo++; }while(used.has(nextNo)); used.add(nextNo); return nextNo; };
         const add = [];
         ready.forEach(x => { if(cur.data.some(r => r.member_id === x.id && r.amount === x.sum && famIdsKey(r.merged) === famIdsKey(x.fam))) return;
-          max++; add.push({church_id: churchId, id: "r" + uid(), no: `${year}-${String(max).padStart(4, "0")}`, year, member_id: x.id,
+          const n = takeNo(); add.push({church_id: churchId, id: "r" + uid(), no: `${year}-${String(n).padStart(4, "0")}`, year, member_id: x.id,
             name: String(x.m.name || "").slice(0, 60), amount: x.sum, issued_on: rcToday(), by_name: String(meName || "").slice(0, 60),
             merged: x.fam.map(f => ({id: f.id, name: f.name.slice(0, 60), amount: f.amount}))}); });
         if(add.length){ const {error} = await sb.from("give_receipts").insert(add);
@@ -5457,6 +5461,19 @@ function PrReceipt({members, church, sb, churchId, giving, meName}){
         return;
       }
       setMsg("다른 분이 동시에 발급하고 있어 번호가 겹쳤습니다. 잠시 뒤 다시 해 주세요.");
+    } finally { setBusy(false); }
+  };
+  /* 발급 기록 지우기 — 관리자만. 실제로 나눠 드린 영수증은 지우지 않도록 묻고 지웁니다 */
+  const delRc = async r => {
+    if(!isAdmin || busy || !r || !r.id) return;
+    if(!confirm(`${r.no} ${r.name} 님 영수증 발급 기록을 지울까요?\n\n시험 삼아 찍었거나 잘못 찍은 것만 지워 주세요. 이미 나눠 드린 영수증이면 지우지 마세요.\n지운 번호(${r.no})는 다음에 발급하는 분께 다시 쓰입니다.`)) return;
+    setBusy(true); setMsg("");
+    try{
+      const {data, error} = await sb.from("give_receipts").delete().eq("church_id", churchId).eq("id", r.id).select("id");
+      if(error){ setMsg(error.code === "42501" ? "발급 기록을 지울 권한이 없습니다." : "발급 기록을 지우지 못했습니다. 다시 해 주세요."); return; }
+      if(!Array.isArray(data) || !data.length){ setMsg("발급 기록을 지우지 못했습니다 (권한이 없거나 이미 지워졌습니다)."); }
+      else setMsg(`${r.no} ${r.name} 님 발급 기록을 지웠습니다. 이 번호는 다음 발급 때 다시 쓰입니다.`);
+      const again = await loadRc(year); if(!again.error) setRcs(again.data);
     } finally { setBusy(false); }
   };
   const years = []; for(let y = now.getFullYear(); y >= now.getFullYear() - 5; y--) years.push(y);
@@ -5570,8 +5587,8 @@ function PrReceipt({members, church, sb, churchId, giving, meName}){
         {msg && <p className="small give-msg rc-msg" style={{margin:"4px 0 0"}}>{msg}</p>}
         <details className="rc-ledger" open={ledger} onToggle={e => setLedger(e.target.open)}>
           <summary>{year}년 발급 기록 {rcs.length}건</summary>
-          {rcs.length ? <div className="tbl-wrap"><table className="give-tbl rc-led"><thead><tr><th>번호</th><th>교인</th><th className="num">금액</th><th>발급일</th><th>발급한 사람</th></tr></thead>
-            <tbody>{rcs.slice().sort((a, b) => a.no.localeCompare(b.no)).map(r => <tr key={r.no}><td>{r.no}</td><td>{r.name}{r.merged.length > 0 && <div className="small muted">가족 합산: {r.merged.map(f => f.name).join(", ")}</div>}</td><td className="num">{won(r.amount)}</td><td>{r.issued_on}</td><td>{r.by_name}</td></tr>)}</tbody></table></div>
+          {rcs.length ? <div className="tbl-wrap"><table className="give-tbl rc-led"><thead><tr><th>번호</th><th>교인</th><th className="num">금액</th><th>발급일</th><th>발급한 사람</th>{isAdmin && <th></th>}</tr></thead>
+            <tbody>{rcs.slice().sort((a, b) => a.no.localeCompare(b.no)).map(r => <tr key={r.no}><td>{r.no}</td><td>{r.name}{r.merged.length > 0 && <div className="small muted">가족 합산: {r.merged.map(f => f.name).join(", ")}</div>}</td><td className="num">{won(r.amount)}</td><td>{r.issued_on}</td><td>{r.by_name}</td>{isAdmin && <td><button type="button" className="text-link" disabled={busy} onClick={() => delRc(r)}>지우기</button></td>}</tr>)}</tbody></table></div>
             : <p className="small muted">아직 발급한 영수증이 없습니다.</p>}
         </details>
       </div>
@@ -5613,7 +5630,7 @@ function PrintCenter({members: m0, prayMembers: p0, att, specials, schoolClasses
       {cur === "absent" && canSeeAbsent && <PrAbsent members={members} church={church} {...care}/>}
       {cur === "label" && <PrLabel members={members} onZip={typeof onZip === "function" ? onZip : null} askZips={typeof askZips === "function" ? askZips : null}/>}
       {cur === "custom" && <PrCustom members={members} church={church} canSeeAbsent={canSeeAbsent} {...care}/>}
-      {cur === "receipt" && receipt && <PrReceipt members={prList(receipt.members)} church={church} sb={receipt.sb} churchId={receipt.churchId} giving={receipt.giving} meName={receipt.meName}/>}
+      {cur === "receipt" && receipt && <PrReceipt members={prList(receipt.members)} church={church} sb={receipt.sb} churchId={receipt.churchId} giving={receipt.giving} meName={receipt.meName} isAdmin={!!receipt.isAdmin}/>}
     </div>);
 }
 
@@ -8968,6 +8985,7 @@ function ChurchConfig({saveConfig, churchName, homePhoto, homePhotoReady, initia
 /* ═══ 업데이트 소식 — 새 기능을 올릴 때 맨 위에 한 줄씩 더합니다 ═══
    who: "all" 모두 · "pastor" 관리자·교역자 · "admin" 관리자만  (쓸 수 없는 분에게는 보이지 않습니다) */
 const UPDATES = [
+  {date:"2026-12-12", who:"admin", text:"인쇄 → 기부금 영수증: 발급 기록 옆 「지우기」로 시험 삼아 찍은 기록을 지울 수 있습니다 (관리자만). 지운 번호는 다음에 발급하는 분께 다시 쓰입니다."},
   {date:"2026-12-12", who:"all", text:"교회이음 홈페이지(churchieum.co.kr)가 생겼습니다. 앱 주소는 churchieum.co.kr/app/ 입니다. 쓰시던 휴대폰과 홈 화면 아이콘은 지금처럼 바로 앱이 열리니 따로 하실 일은 없습니다. 화면 맨 아래 「교회이음 홈페이지」를 누르면 홈페이지로 갑니다. 교회이음 목양수첩은 지금 무료로 쓰실 수 있습니다."},
   {date:"2026-12-08", who:"pastor", text:"인쇄 → 중보기도: 같은 분의 기도 제목을 한 칸에 모아 뽑습니다. 일반은 일반끼리, 긴밀은 긴밀끼리 모읍니다. 중보기도 화면은 응답 표시를 위해 지금처럼 하나씩 보입니다."},
   {date:"2026-12-08", who:"pastor", text:"인쇄 → 직분별 명단을 손봤습니다. 사진이 종이 쪽 사이에서 갈라지지 않게 한 줄씩 넘기고, 사진은 잘리지 않고 전체가 보이게 했습니다. 한 줄 인원은 8명이 기본이고 12명까지 고를 수 있습니다. 태블릿·컴퓨터 화면에서도 사진이 작게 보입니다."},

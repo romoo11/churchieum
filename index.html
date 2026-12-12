@@ -191,17 +191,6 @@
   .price-side p{margin:0 0 12px;color:rgba(255,255,255,.75);font-size:15.5px}
   .price-side a{color:var(--gold-2)}
 
-  /* 이음 가족 */
-  .family{background:var(--cream)}
-  .fam-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  .fam{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 22px;display:flex;flex-direction:column}
-  .fam.main{background:var(--navy);color:#fff;border-color:var(--navy)}
-  .fam h3{font-family:var(--serif);margin:0 0 6px;font-size:21px}
-  .fam p{margin:0 0 16px;font-size:15px;color:var(--muted);flex:1}
-  .fam.main p{color:rgba(255,255,255,.75)}
-  .tag{align-self:flex-start;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:#F1EADB;color:#8A6A2E}
-  .fam.main .tag{background:var(--gold);color:#fff;text-decoration:none}
-
   /* 맨 아래 */
   footer{background:#0F1830;color:rgba(255,255,255,.7);font-size:14.5px;padding:56px 0 40px}
   .foot{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
@@ -224,7 +213,7 @@
     .phone{width:200px}
     .phones .p1{right:auto;left:8%;top:40px}
     .phones .p2{right:8%}
-    .features,.steps,.fam-grid{grid-template-columns:repeat(2,1fr)}
+    .features,.steps{grid-template-columns:repeat(2,1fr)}
     .shot-row{grid-template-columns:repeat(2,1fr);max-width:560px;margin:0 auto}
     .about-text{grid-template-columns:1fr;gap:18px}
     .menu{display:none}
@@ -237,7 +226,7 @@
     .sec{padding:72px 0}
     .sec-head h2{font-size:28px}
     .values,.safe-grid,.foot{grid-template-columns:1fr}
-    .features,.steps,.fam-grid{grid-template-columns:1fr}
+    .features,.steps{grid-template-columns:1fr}
     .price-main,.price-side{padding:32px 24px}
     .price-main h2{font-size:28px}
     .price-main .amount{font-size:46px}
@@ -263,7 +252,6 @@
       <a href="#safe">안심</a>
       <a href="#start">시작하기</a>
       <a href="#price">이용 안내</a>
-      <a href="#family">이음 가족</a>
       <a href="#contact">문의</a>
     </nav>
     <a class="btn btn-gold btn-sm" href="/app/">앱 시작하기</a>
@@ -299,7 +287,7 @@
       <div class="sec-head">
         <div class="eyebrow">ABOUT US</div>
         <h2>교회와 사람을 잇습니다</h2>
-        <p>교회이음은 교회 공동체가 서로를 더 잘 기억하고 돌볼 수 있도록 돕는 도구를 만듭니다.</p>
+        <p>교회이음은 교회 공동체가 서로를 기억하고 돌보며, 함께 세워 갈 수 있도록 돕는 회사입니다.</p>
       </div>
       <figure class="about-photo" style="margin:0">
         <img src="/images/church-ieum.webp" width="1672" height="941" loading="lazy"
@@ -484,22 +472,6 @@
     </div>
   </section>
 
-  <!-- 이음 가족 -->
-  <section class="sec family" id="family">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="eyebrow">IEUM FAMILY</div>
-        <h2>교회를 잇는 이음 가족</h2>
-        <p>교회 사역의 자리마다 필요한 도구를 하나씩 이어 가고 있습니다.</p>
-      </div>
-      <div class="fam-grid">
-        <div class="fam main"><h3>교회이음 목양수첩</h3><p>교인 명부·출석·심방·중보기도를 돌보는 목양 수첩</p><a class="tag" href="/app/">지금 사용하기</a></div>
-        <div class="fam"><h3>묵상이음</h3><p>교회가 올린 한 주치 말씀으로 날마다 묵상하고, 묵상 질문에 답하며 기록을 이어 가는 묵상 도구</p><span class="tag">곧 소개합니다</span></div>
-        <div class="fam"><h3>설교이음</h3><p>설교를 정리하고 성도와 나누는 설교 도구</p><span class="tag">곧 소개합니다</span></div>
-        <div class="fam"><h3>회계이음</h3><p>교회 재정을 바르고 투명하게 기록하는 회계 도구</p><span class="tag">곧 소개합니다</span></div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer id="contact">
