@@ -13,7 +13,8 @@
 - 사이트: `churchieum.co.kr` (GitHub Pages, `CNAME` 파일로 연결)
 - 회사 홈페이지는 세 페이지다 (2026-12-13부터). 앱은 `churchieum.co.kr/app/`에 있다.
   - `index.html`(목양수첩 소개·첫 페이지) · `about/index.html`(회사 소개 — 대표님 글, 낱말을 바꾸지 않는다) · `guide/index.html`(시작 방법·무료 안내)
-  - 세 페이지가 함께 쓰는 모양은 `css/site.css`. 맨 위 차례와 맨 아래 회사 정보는 세 파일에 똑같이 들어 있으니 고칠 때 셋 다 고친다.
+  - `feedback/index.html` + `feedback/feedback.js`(의견 보내기, 2026-12-13): 목양수첩 로그인을 그대로 써서 의견을 `feedback` 표에 넣는다. 쓴 사람은 자기 글만, `is_app_owner` 운영자는 전체를 보고 상태·답변을 단다 — 서버 보호 규칙이 지킨다. 글은 화면에 글자로만 넣는다(innerHTML 금지).
+  - 네 페이지가 함께 쓰는 모양은 `css/site.css`. 맨 위 차례와 맨 아래 회사 정보는 네 파일에 똑같이 들어 있으니 고칠 때 넷 다 고친다.
   - 첫 페이지 머리의 작은 글이 ① 메일 링크(비밀번호 재설정 등) ② 홈 화면에 설치한 앱 ③ 이 기기에서 로그인해 쓰던 분을 `/app/`으로 바로 보낸다.
   - 앱 안 "교회이음 홈페이지" 링크는 `/?home`으로 간다. `?home`으로 왔거나 같은 창에서 회사 소개·이용 안내를 본 뒤(창 안의 `ieumBrowsing` 표시)면 로그인한 분도 첫 페이지를 그대로 본다. 메일 링크는 언제나 앱으로 보낸다.
   - 홈페이지 그림은 `images/`에 있다. 앱 화면 그림은 지어낸 자료로 찍은 것만 쓴다.
@@ -28,7 +29,7 @@
 - `app/index.html` 안 `const APP_VER = "10.37";` — **고칠 때마다 올린다.** 로그인 화면 맨 아래에 보인다.
 
 ### 서버 표와 함수 (Supabase)
-- 표: `members`(교인), `attendance`(출석), `attendance_log`, `settings`(교회별 설정), `church_users`(사용자·권한), `churches`, `owner_log`
+- 표: `members`(교인), `attendance`(출석), `attendance_log`, `settings`(교회별 설정), `church_users`(사용자·권한), `churches`, `owner_log`, `give_receipts`, `feedback`(홈페이지 의견 — 쓴 사람·운영자만 봄, 하루 20건까지)
 - 함수(rpc): `att_mark`, `bulk_save_members`, `can_create_church`, `claim_admin`, `create_church`, `delete_church`, `delete_my_account`, `is_app_owner`, `join_church`, `my_account_check`, `owner_note`, `owner_overview`, `set_help`
 
 ### 주요 화면 (app/index.html 안 함수 이름)
