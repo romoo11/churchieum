@@ -2255,7 +2255,7 @@ const emptyMember = () => ({
 
 /* ───────── 대문 그림 (교회와 사람들, 스테인드글라스) ───────── */
 /* 판 표시 — 고칠 때마다 바꿉니다. 로그인 화면 맨 아래에 보이므로 새 판이 올라갔는지 바로 알 수 있습니다 */
-const APP_VER = "10.39";
+const APP_VER = "10.40";
 /* 교회이음 홈페이지 — 끝의 ?home 은 "로그인한 분도 앱으로 되돌려 보내지 말고 홈페이지를 보여 달라"는 표시입니다 */
 const HOME_URL = "/?home";
 
@@ -3638,6 +3638,23 @@ function App({sb, profile, logout, churchId, leaveChurch}){
     if(error){ await loadAll(); fail(error); }
   };
 
+  /* 특별예배의 출석 기록을 서버에서 지웁니다 — 지운 뒤 다시 읽어 정말 지워졌는지 확인합니다.
+     keys: 지울 특별예배 key 목록. 성공하면 true */
+  const removeSpecialAtt = async (keys) => {
+    const list = (Array.isArray(keys) ? keys : [keys]).filter(k => typeof k === "string" && /^sp[0-9a-z]+$/.test(k));
+    if(!list.length) return true;
+    const {error} = await sb.from("attendance").delete().eq("church_id", churchId).in("service", list);
+    if(error){ fail(error); await refreshAtt(); return false; }
+    const {data, error: e2} = await sb.from("attendance").select("service").eq("church_id", churchId).in("service", list);
+    await refreshAtt();
+    if(e2){ fail(e2); return false; }
+    if(Array.isArray(data) && data.length){
+      alert("출석 기록을 지우지 못했습니다.\n\n이 계정에는 출석 기록을 지울 권한이 없습니다. 교회 관리자께 부탁해 주세요.");
+      return false;
+    }
+    return true;
+  };
+
   const saveEvents = async (next) => {
     setEvents(next);
     const {error} = await sb.from("settings").upsert({church_id:churchId, key:"events", value:JSON.stringify(next)});
@@ -3877,7 +3894,7 @@ function App({sb, profile, logout, churchId, leaveChurch}){
         {view==="att" && <Attendance members={attMembers} att={att} saveAtt={saveAtt} markAtt={markAtt} refreshAtt={refreshAtt}
           canEdit={canCheckAtt}
           canCheckMember={canCheckMember}
-          schoolClasses={schoolClasses} specials={specials} saveSpecials={saveSpecials} isAdmin={isAdmin || canEdit}
+          schoolClasses={schoolClasses} specials={specials} saveSpecials={saveSpecials} removeSpecialAtt={removeSpecialAtt} isAdmin={isAdmin || canEdit}
           canOrder={canOrder} saveOrder={saveOrder} orderVer={memberOrder}
           logView={isAdmin ? {sb, churchId, members} : null}/>}
         {view==="visit" && (!canSeeVisits
@@ -7644,7 +7661,7 @@ function MemberDetail({m, att, setMemView, update, remove, canEdit, canDelete, a
 }
 
 /* ───────── 출석 체크 ───────── */
-function Attendance({members: members0, att: att0, saveAtt, markAtt, refreshAtt, canEdit, canCheckMember, schoolClasses, specials, saveSpecials, isAdmin, canOrder, saveOrder, orderVer, logView}){
+function Attendance({members: members0, att: att0, saveAtt, markAtt, refreshAtt, canEdit, canCheckMember, schoolClasses, specials, saveSpecials, removeSpecialAtt, isAdmin, canOrder, saveOrder, orderVer, logView}){
   const [ordering, setOrdering] = useState(null);   /* 순서를 바꾸는 중인 묶음 */
   /* 자료가 조금 어긋나 있어도 화면이 멈추지 않게 합니다 — 빈 칸·이름 없는 교인·비어 있는 출석 날짜 */
   const members = useMemo(() => (Array.isArray(members0) ? members0 : [])
@@ -7673,6 +7690,25 @@ function Attendance({members: members0, att: att0, saveAtt, markAtt, refreshAtt,
   const allServices = useMemo(()=> [...SERVICES, ...spAll], [spAll]);
   const svcObj = allServices.find(s=>s.key===svc) || SERVICES[0];
   const [spForm, setSpForm] = useState(null);
+  const [spBusy, setSpBusy] = useState(false);
+  /* 특별예배 출석 기록 세기 — 날짜 수와 체크된 사람 수 */
+  const spCount = keys => {
+    let days = 0, marks = 0;
+    Object.keys(att).forEach(d => keys.forEach(k => {
+      const ids = att[d][k];
+      if(Array.isArray(ids) && ids.length){ days++; marks += ids.length; }
+    }));
+    return {days, marks};
+  };
+  /* 목록에서 이미 빠졌는데 출석 기록만 남은 특별예배 (예전 판에서 지운 것) */
+  const spOrphans = useMemo(() => {
+    const known = new Set([...SERVICES.map(s=>s.key), ...(specials||[]).map(s=>s && s.key)]);
+    const out = new Set();
+    Object.keys(att).forEach(d => Object.keys(att[d]).forEach(k => {
+      if(/^sp[0-9a-z]+$/.test(k) && !known.has(k)) out.add(k);
+    }));
+    return [...out];
+  }, [att, specials]);
   const pickSvc = s => {
     setSvc(s.key);
     if(s.special){
@@ -7841,6 +7877,19 @@ function Attendance({members: members0, att: att0, saveAtt, markAtt, refreshAtt,
               </button>))}
           </div>}
 
+        {isAdmin && removeSpecialAtt && spOrphans.length>0 && (()=>{
+          const c = spCount(spOrphans);
+          if(!c.days) return null;
+          return <div className="sp-note" style={{flexWrap:"wrap"}}>
+            <span className="small">지운 특별예배의 출석 기록이 {c.days}일치 남아 있습니다.</span>
+            <button className="btn sm danger" style={{marginLeft:"auto"}} disabled={spBusy} onClick={async ()=>{
+              if(!confirm("목록에서 이미 지운 특별예배의 출석 기록 " + c.days + "일치(" + c.marks + "명분)를 모두 지울까요?\n\n교인 상세의 '지난 특별예배' 기록도 사라지고, 되돌릴 수 없습니다.")) return;
+              setSpBusy(true);
+              try{ await removeSpecialAtt(spOrphans); } finally { setSpBusy(false); }
+            }}>{spBusy ? "지우는 중…" : "남은 기록 지우기"}</button>
+          </div>;
+        })()}
+
         {spForm && isAdmin &&
           <div className="panel" style={{padding:"14px 16px", marginBottom:12}}>
             <h3 style={{marginTop:0}}>{spForm.key ? "특별예배" : "새 특별예배"}</h3>
@@ -7867,12 +7916,21 @@ function Attendance({members: members0, att: att0, saveAtt, markAtt, refreshAtt,
                 }}>저장</button>
               <button className="btn ghost" onClick={()=>setSpForm(null)}>취소</button>
               {spForm.key &&
-                <button className="btn sm danger" style={{marginLeft:"auto"}} onClick={()=>{
-                  if(confirm("이 특별예배를 목록에서 지울까요?\n이미 체크한 출석 기록은 그대로 남습니다.")){
-                    saveSpecials((specials||[]).filter(x=>x.key!==spForm.key));
+                <button className="btn sm danger" style={{marginLeft:"auto"}} disabled={spBusy} onClick={async ()=>{
+                  const k = spForm.key;
+                  const c = spCount([k]);
+                  const msg = c.days
+                    ? "이 특별예배를 지울까요?\n\n체크해 둔 출석 기록 " + c.days + "일치(" + c.marks + "명분)도 함께 지워지고, 되돌릴 수 없습니다."
+                    : "이 특별예배를 지울까요?";
+                  if(!confirm(msg)) return;
+                  setSpBusy(true);
+                  try{
+                    const ok = removeSpecialAtt ? await removeSpecialAtt([k]) : true;
+                    if(!ok) return;
+                    await saveSpecials((specials||[]).filter(x=>x.key!==k));
                     setSvc("sun"); setSpForm(null);
-                  }
-                }}>목록에서 빼기</button>}
+                  } finally { setSpBusy(false); }
+                }}>{spBusy ? "지우는 중…" : "특별예배 지우기"}</button>}
             </div>
           </div>}
 
@@ -8985,6 +9043,7 @@ function ChurchConfig({saveConfig, churchName, homePhoto, homePhotoReady, initia
 /* ═══ 업데이트 소식 — 새 기능을 올릴 때 맨 위에 한 줄씩 더합니다 ═══
    who: "all" 모두 · "pastor" 관리자·교역자 · "admin" 관리자만  (쓸 수 없는 분에게는 보이지 않습니다) */
 const UPDATES = [
+  {date:"2026-12-15", who:"admin", text:"출석 → 특별예배: 「특별예배 지우기」를 누르면 그 예배에 체크한 출석 기록도 함께 지워집니다. 예전에 목록에서만 빼 두어 기록이 남아 있으면 출석 화면에 「남은 기록 지우기」가 보입니다 (관리자만)."},
   {date:"2026-12-12", who:"admin", text:"인쇄 → 기부금 영수증: 발급 기록 옆 「지우기」로 시험 삼아 찍은 기록을 지울 수 있습니다 (관리자만). 지운 번호는 다음에 발급하는 분께 다시 쓰입니다."},
   {date:"2026-12-12", who:"all", text:"교회이음 홈페이지(churchieum.co.kr)가 생겼습니다. 앱 주소는 churchieum.co.kr/app/ 입니다. 쓰시던 휴대폰과 홈 화면 아이콘은 지금처럼 바로 앱이 열리니 따로 하실 일은 없습니다. 화면 맨 아래 「교회이음 홈페이지」를 누르면 홈페이지로 갑니다. 교회이음 목양수첩은 지금 무료로 쓰실 수 있습니다."},
   {date:"2026-12-08", who:"pastor", text:"인쇄 → 중보기도: 같은 분의 기도 제목을 한 칸에 모아 뽑습니다. 일반은 일반끼리, 긴밀은 긴밀끼리 모읍니다. 중보기도 화면은 응답 표시를 위해 지금처럼 하나씩 보입니다."},
