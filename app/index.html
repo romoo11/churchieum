@@ -1760,6 +1760,23 @@ const orderSort = (a, b) => {
   if(ha !== hb) return ha ? -1 : 1;
   return koSort(a || {}, b || {});
 };
+/* 직분별 순서 (10.41) — 교인 명부의 직분별 보기·직분별 인쇄에만 씁니다 (장로는 먼저 되신 분 먼저 등).
+   속별·교회학교·출석의 순서(속장 자리)와 따로 둡니다. 따로 정한 적이 없으면 위의 교회 순서를 그대로 씁니다. */
+let POS_RANK = null;
+const setPosRank = ids => {
+  if(!Array.isArray(ids) || !ids.length){ POS_RANK = null; return; }
+  const r = {};
+  ids.forEach((id, i) => { if(id != null && r[id] === undefined) r[id] = i; });
+  POS_RANK = r;
+};
+const posSort = (a, b) => {
+  if(!POS_RANK) return orderSort(a, b);
+  const ra = a ? POS_RANK[a.id] : undefined, rb = b ? POS_RANK[b.id] : undefined;
+  const ha = ra !== undefined, hb = rb !== undefined;
+  if(ha && hb && ra !== rb) return ra - rb;
+  if(ha !== hb) return ha ? -1 : 1;
+  return orderSort(a, b);
+};
 /* 첫 칸을 속장·리더 자리로 표시할 묶음인가 — 교역자·사모·미지정·방문자·미배정은 제외 */
 const isSokLeadKey = key => {
   const k = String(key == null ? "" : key);
@@ -1768,9 +1785,9 @@ const isSokLeadKey = key => {
 };
 
 /* 한 묶음 안에서 바꾼 순서를 교회 전체 순서에 끼워 넣습니다 — 다른 묶음의 앞뒤는 그대로 둡니다 */
-const placeOrder = (allMembers, groupIds) => {
+const placeOrder = (allMembers, groupIds, sorter) => {
   const full = (Array.isArray(allMembers) ? allMembers : []).filter(m => m && m.id != null)
-    .slice().sort(orderSort).map(m => m.id);
+    .slice().sort(sorter || orderSort).map(m => m.id);
   const want = (Array.isArray(groupIds) ? groupIds : []).filter(id => full.includes(id));
   const slots = want.map(id => full.indexOf(id)).sort((x, y) => x - y);
   slots.forEach((pos, i) => { full[pos] = want[i]; });
@@ -1825,8 +1842,8 @@ function MultiOrderEditor({groups, onSave, onClose}){
         <b>순서</b>
         <p className="muted small" style={{margin:"4px 0 0"}}>
           같은 직분 안에서 <b>▲ ▼</b>로 한 칸씩, <b>⤒</b>로 맨 위로 옮기고 아래 <b>순서 저장</b>을 눌러 주세요.
-          선임을 앞에 두시면 됩니다. 저장한 순서는 직분별 명부 · 속별 명부 · 출석 체크에 함께 쓰이고,
-          새로 등록한 분은 그 직분의 맨 뒤에 붙습니다.</p>
+          선임을 앞에 두시면 됩니다. 저장한 순서는 직분별 명부와 직분별 인쇄에 쓰이고,
+          속별 명부 · 출석 체크의 순서(속장 자리)는 바뀌지 않습니다. 새로 등록한 분은 그 직분의 맨 뒤에 붙습니다.</p>
       </div>
       {gs.map((g, gi) => { const ids = g.ids.filter(id => byId[id]); if(!ids.length) return null; return (
         <div key={g.key} className="order-edit" style={{marginBottom:14}}>
@@ -2255,7 +2272,7 @@ const emptyMember = () => ({
 
 /* ───────── 대문 그림 (교회와 사람들, 스테인드글라스) ───────── */
 /* 판 표시 — 고칠 때마다 바꿉니다. 로그인 화면 맨 아래에 보이므로 새 판이 올라갔는지 바로 알 수 있습니다 */
-const APP_VER = "10.40";
+const APP_VER = "10.41";
 /* 교회이음 홈페이지 — 끝의 ?home 은 "로그인한 분도 앱으로 되돌려 보내지 말고 홈페이지를 보여 달라"는 표시입니다 */
 const HOME_URL = "/?home";
 
@@ -3125,6 +3142,7 @@ function App({sb, profile, logout, churchId, leaveChurch}){
   /* 교회학교 반: {부서키: {classes:[{id,name}], of:{교인ID:반ID}}} */
   const [schoolClasses, setSchoolClasses] = useState({});
   const [memberOrder, setMemberOrder] = useState([]);   /* 교인 배치 순서 (선임 먼저) */
+  const [posOrder, setPosOrder] = useState([]);         /* 직분별 순서 — 속별 순서와 따로 */
   const [events, setEvents] = useState([]);   /* 교회 행사 [{id,date,endDate,title,place,note,kind}] */
   const [specials, setSpecials] = useState([]);  /* 특별예배 [{key,label,from,to}] */
   const [giving, setGiving] = useState(cleanGiving(null));   /* 헌금 기능 {on, kinds} */
@@ -3268,6 +3286,9 @@ function App({sb, profile, logout, churchId, leaveChurch}){
       const mo = (s.data||[]).find(r=>r.key==="memberOrder");
       { let arr = []; if(mo && mo.value){ try{ const v = JSON.parse(mo.value); if(Array.isArray(v)) arr = v; }catch(_){} }
         setMemberRank(arr); setMemberOrder(arr); }
+      const po = (s.data||[]).find(r=>r.key==="posOrder");
+      { let arr = []; if(po && po.value){ try{ const v = JSON.parse(po.value); if(Array.isArray(v)) arr = v.filter(x => typeof x === "string" || typeof x === "number"); }catch(_){} }
+        setPosRank(arr); setPosOrder(arr); }
       const sc = (s.data||[]).find(r=>r.key==="schoolClasses");
       if(sc && sc.value){ try{ setSchoolClasses(JSON.parse(sc.value)||{}); }catch(_){ setSchoolClasses({}); } }
       const ld = (s.data||[]).find(r=>r.key==="leaders");
@@ -3673,6 +3694,13 @@ function App({sb, profile, logout, churchId, leaveChurch}){
     const {error} = await sb.from("settings").upsert({church_id:churchId, key:"memberOrder", value:JSON.stringify(next)});
     if(error){ fail(error); loadAll(); throw error; }
   };
+  /* 직분별 보기에서 바꾼 순서 — 속별 순서는 건드리지 않습니다 */
+  const savePosOrder = async (groupIds) => {
+    const next = placeOrder(members, groupIds, posSort);
+    setPosRank(next); setPosOrder(next);
+    const {error} = await sb.from("settings").upsert({church_id:churchId, key:"posOrder", value:JSON.stringify(next)});
+    if(error){ fail(error); loadAll(); throw error; }
+  };
   const canOrder = canEdit && !isLeader;   /* 순서는 교회 전체에 쓰이므로 관리자·교역자(수정)만 바꿉니다 */
 
   const saveLeaders = async (next) => {
@@ -3855,7 +3883,7 @@ function App({sb, profile, logout, churchId, leaveChurch}){
           memView.mode==="list" ? <MemberList members={myMembers}
             setMemView={v=>{ pushHistory({view:"members", memView:{mode:"list"}}); setMemView(v); }} canEdit={canEdit}
             schoolClasses={schoolClasses} saveClasses={saveClasses}
-            canOrder={canOrder} saveOrder={saveOrder} orderVer={memberOrder.length}
+            canOrder={canOrder} saveOrder={saveOrder} savePosOrder={savePosOrder} orderVer={memberOrder.length + ":" + posOrder.length}
             canFix={canEdit || listEnts.some(isW)}
             canBulk={isAdmin} bulkSave={bulkSaveMembers}
             canEditClass={(deptKey)=> canEdit ||
@@ -3917,6 +3945,7 @@ function App({sb, profile, logout, churchId, leaveChurch}){
           ? <PrintCenter members={canPrint ? myMembers : []} prayMembers={canPrint ? seeable : []} att={att} specials={specials} schoolClasses={schoolClasses}
               churchName={churchName} seeSecret={canSeeSecret} limited={!canSeeVisits} meId={profile.id}
               canSeeAbsent={canSeeAbsent} canSeeAtt={isAdmin || isPastorNow} onZip={canEdit ? fillZip : null} askZips={canEdit ? askZips : null}
+              give={giveAdmin && canPrint ? {sb, churchId} : null}
               onlyReceipt={!canPrint} receipt={canReceipt ? {sb, churchId, giving, meName: profile.name || profile.email, members, isAdmin} : null}/>
           : <p className="empty">인쇄는 관리자와 교역자만 쓸 수 있습니다.</p>)}
         {view==="team" && isAdmin && <Team sb={sb} me={profile} leaders={leaders} saveLeaders={saveLeaders}
@@ -4824,7 +4853,7 @@ function PrPos({members, church}){
   members.forEach(m => { if(isLongAbsent(m)) return; const p = m.position || "성도"; (map[p] || (map[p] = [])).push(m); });
   const P = Array.isArray(POSITIONS) ? POSITIONS : [];
   const all = [...P.filter(p => map[p]), ...Object.keys(map).filter(p => !P.includes(p)).sort((a, b) => a.localeCompare(b, "ko"))];
-  const groups = all.filter(p => !off.includes(p)).map(p => ({pos: p, items: map[p].slice().sort(orderSort)}));
+  const groups = all.filter(p => !off.includes(p)).map(p => ({pos: p, items: map[p].slice().sort(posSort)}));
   const total = groups.reduce((n, g) => n + g.items.length, 0);
   const toggle = p => setOff(o => o.includes(p) ? o.filter(x => x !== p) : [...o, p]);
   return (
@@ -5063,7 +5092,7 @@ function PrPray({members, church, seeSecret}){
 }
 
 /* ── 한 사람의 내용 묶음 — 장기결석자 명단과 맞춤 인쇄가 함께 씁니다 ── */
-function PrPerson({m, parts, att, specials, limited, meId, seeSecret, newPage}){
+function PrPerson({m, parts, att, specials, limited, meId, seeSecret, newPage, give, giveYear}){
   const P = parts || {};
   const visits = prArr(m.visits).filter(v => !limited || v.byId === meId)      /* 남의 심방은 볼 수 있는 분에게만 */
     .slice().sort((x, y) => prStr(y.when).localeCompare(prStr(x.when)));
@@ -5111,8 +5140,27 @@ function PrPerson({m, parts, att, specials, limited, meId, seeSecret, newPage}){
           <tbody>{prayers.map((p, i) => <tr key={i}><td className="bd">{prStr(p.date)}</td>
             <td className="tx">{p.secret ? "[긴밀] " : ""}{prStr(p.request)}</td>
             <td className="sk">{p.status === "answered" ? "응답" + (p.answeredDate ? ` (${prStr(p.answeredDate)})` : "") : "요청 중"}</td></tr>)}</tbody></table>}</Sec>}
+      {P.give && give != null && <Sec title={`헌금 (${prStr(giveYear)}년)`}>{prGiveBody(give)}</Sec>}
     </div>);
 }
+/* 맞춤 인쇄의 헌금 칸 — 종류별 횟수·금액과 합계. 가정 헌금이 배우자 앞으로 기록된 것은 따로 적습니다 */
+const prGiveBody = g => {
+  if(g === "load") return <p className="pp-none">헌금 내역을 불러오는 중입니다…</p>;
+  if(!g || typeof g !== "object" || !Array.isArray(g.mine)) return <p className="pp-none">헌금 내역을 불러오지 못했습니다.</p>;
+  const amt = r => (r && Number.isFinite(Number(r.amount))) ? Number(r.amount) : 0;
+  const mine = g.mine, spouse = Array.isArray(g.spouse) ? g.spouse : [];
+  if(!mine.length && !spouse.length) return <p className="pp-none">올라온 헌금 내역이 없습니다.</p>;
+  const kinds = new Map();
+  mine.forEach(r => { const k = prStr(r.kind) || "기타"; const o = kinds.get(k) || {n: 0, sum: 0}; o.n++; o.sum += amt(r); kinds.set(k, o); });
+  const total = mine.reduce((n, r) => n + amt(r), 0);
+  return (<React.Fragment>
+    {mine.length > 0 && <table className="by-tbl pl"><thead><tr><th>종류</th><th>횟수</th><th>금액</th></tr></thead>
+      <tbody>{[...kinds.entries()].sort((a, b) => b[1].sum - a[1].sum).map(([k, o]) => <tr key={k}><td className="nm">{k}</td>
+        <td className="num">{o.n}회</td><td className="num">{won(o.sum)}</td></tr>)}
+        <tr className="pp-sum"><td className="nm"><b>합계</b></td><td className="num">{mine.length}회</td><td className="num"><b>{won(total)}</b></td></tr></tbody></table>}
+    {spouse.length > 0 && <p className="pp-none">가정 헌금 {spouse.length}건 · {won(spouse.reduce((n, r) => n + amt(r), 0))}은 배우자 앞으로 기록되어 합계에 넣지 않았습니다.</p>}
+  </React.Fragment>);
+};
 const PR_ALL_PARTS = {photo:true, birth:true, gender:true, sok:true, phone:true, address:true, memo:true, family:true, depts:true, att:true, visits:true, prayers:true};
 
 /* ── 장기결석자 명단: 그분의 모든 내용 ── */
@@ -5159,7 +5207,7 @@ function PrLabel({members, onZip, askZips}){
   const P = Array.isArray(POSITIONS) ? POSITIONS : [];
   const have = [...new Set(base.map(m => m.position || "성도"))];
   const posList = [...P.filter(p => have.includes(p)), ...have.filter(p => !P.includes(p)).sort((a, b) => a.localeCompare(b, "ko"))];
-  const picked = base.filter(m => pos === "all" || (m.position || "성도") === pos).sort(orderSort);
+  const picked = base.filter(m => pos === "all" || (m.position || "성도") === pos).sort(pos === "all" ? orderSort : posSort);
   const withAd = picked.filter(m => m.address);
   const noAd = picked.length - withAd.length;
   const plain = m => !m.position || ["성도", "청년", "방문"].includes(m.position);   /* 직분을 붙여 부르지 않는 분 */
@@ -5235,7 +5283,7 @@ function PrLabel({members, onZip, askZips}){
 }
 
 /* ── 맞춤: 대상과 인쇄 항목을 직접 고릅니다 ── */
-function PrCustom({members, church, att, specials, limited, meId, seeSecret, canSeeAbsent}){
+function PrCustom({members, church, att, specials, limited, meId, seeSecret, canSeeAbsent, give}){
   const [gender, setGender] = useState("all");
   const [posOn, setPosOn] = useState([]);                 /* 고른 직분 — 비어 있으면 전체 */
   const [from, setFrom] = useState("");
@@ -5243,7 +5291,31 @@ function PrCustom({members, church, att, specials, limited, meId, seeSecret, can
   const [sokPick, setSokPick] = useState("all");
   const [withAbsent, setWithAbsent] = useState(false);
   const [F, setF] = useState({birth:true, sok:true, phone:true, address:true});
-  const [X, setX] = useState({family:false, depts:false, att:false, visits:false, prayers:false});
+  const [X, setX] = useState({family:false, depts:false, att:false, visits:false, prayers:false, give:false});
+  /* 헌금 (10.41) — 관리자만. 고른 해의 헌금을 서버에서 불러와 한 분씩 종류별 합계를 찍습니다 */
+  const thisYear = new Date().getFullYear();
+  const [gYear, setGYear] = useState(String(thisYear));
+  const [gRows, setGRows] = useState(null);       /* null=아직 · "load" · "err" · 배열 */
+  const giveOn = !!(give && X.give);
+  useEffect(() => {
+    if(!giveOn) return;
+    let live = true;
+    setGRows("load");
+    giveFetch(give.sb, give.churchId, {from: gYear + "-01-01", to: gYear + "-12-31"})
+      .then(r => { if(live) setGRows(r && !r.error && Array.isArray(r.data) ? r.data : "err"); })
+      .catch(() => { if(live) setGRows("err"); });
+    return () => { live = false; };
+  }, [giveOn, gYear]);
+  const giveOf = useMemo(() => {
+    if(!giveOn) return null;
+    if(!Array.isArray(gRows)) return id => gRows;          /* "load" | "err" */
+    const by = {};
+    gRows.forEach(r => {
+      if(r.member_id) (by[r.member_id] || (by[r.member_id] = {mine: [], spouse: []})).mine.push(r);
+      if(r.member_id2 && r.member_id2 !== r.member_id) (by[r.member_id2] || (by[r.member_id2] = {mine: [], spouse: []})).spouse.push(r);
+    });
+    return id => by[id] || {mine: [], spouse: []};
+  }, [giveOn, gRows]);
   const [title, setTitle] = useState("");
   const [newPage, setNewPage] = useState(false);
   const P = Array.isArray(POSITIONS) ? POSITIONS : [];
@@ -5260,7 +5332,7 @@ function PrCustom({members, church, att, specials, limited, meId, seeSecret, can
     if(sokPick !== "all" && prSokKey(prSok(m)) !== sokPick) return false;
     return true;
   }).sort(orderSort);
-  const anyX = Object.keys(X).some(k => X[k]);
+  const anyX = Object.keys(X).some(k => X[k] && (k !== "give" || give));
   const cond = [gender === "all" ? "" : gender === "여" ? "여자" : "남자", posOn.length ? posOn.join("·") : "",
     (lo != null && hi != null) ? `${lo}~${hi}년생` : lo != null ? `${lo}년생부터` : hi != null ? `${hi}년생까지` : "",
     sokPick !== "all" ? prKeyShort(sokPick) : "", (canSeeAbsent && withAbsent) ? "장기결석자 포함" : ""].filter(Boolean);
@@ -5314,15 +5386,20 @@ function PrCustom({members, church, att, specials, limited, meId, seeSecret, can
         <div className="by-line">
           <span className="by-lab">인쇄 · 기록</span>
           {xChk("family", "가족")}{xChk("depts", "봉사")}{xChk("att", "예배출석")}{xChk("visits", "심방")}{xChk("prayers", "중보기도")}
+          {give && xChk("give", "헌금")}
+          {giveOn && <select className="pr-give-year" value={gYear} onChange={e => setGYear(e.target.value)} aria-label="헌금 연도">
+            {[0, 1, 2, 3, 4].map(d => String(thisYear - d)).map(v => <option key={v} value={v}>{v}년</option>)}</select>}
           {anyX && <PrChk on={newPage} set={setNewPage}>한 분마다 새 쪽</PrChk>}
         </div>
+        {give && <p className="by-tip pr-give-tip" style={{margin:"0 0 6px"}}>헌금은 관리자에게만 보이는 항목입니다. 종이로 나가는 자료이니 보관에 유의해 주세요.</p>}
         <PrBar disabled={list.length === 0}/>
       </div>
       {list.length === 0 ? <PrNone>조건에 맞는 분이 없습니다. 대상을 다시 골라 주세요.</PrNone> :
       <PrSheet title={title.trim() || `${church} 교인 명단`} sub={`${cond.length ? "대상: " + cond.join(" · ") + " · " : ""}총 ${list.length}명`}
         notes={anyX ? ((X.visits && limited ? "※ 심방은 본인이 적은 기록만 나옵니다. " : "") + (X.prayers && !seeSecret ? "※ 긴밀 기도 제목은 나오지 않습니다." : "")) : ""}>
         {anyX
-          ? list.map((m, i) => <PrPerson key={m.id} m={m} parts={{...F, ...X}} att={att} specials={specials}
+          ? list.map((m, i) => <PrPerson key={m.id} m={m} parts={{...F, ...X, give: giveOn}} att={att} specials={specials}
+              give={giveOn ? giveOf(m.id) : null} giveYear={gYear}
               limited={limited} meId={meId} seeSecret={seeSecret} newPage={newPage && i > 0}/>)
           : <div className="by-wrap"><table className="by-tbl pl">
               <thead><tr><th>번호</th><th>이름</th>{cols.map(c => <th key={c[0]}>{c[1]}</th>)}</tr></thead>
@@ -5613,7 +5690,7 @@ function PrReceipt({members, church, sb, churchId, giving, meName, isAdmin}){
     </React.Fragment>);
 }
 
-function PrintCenter({members: m0, prayMembers: p0, att, specials, schoolClasses, churchName, seeSecret, limited, meId, canSeeAbsent, canSeeAtt, onZip, askZips, receipt, onlyReceipt}){
+function PrintCenter({members: m0, prayMembers: p0, att, specials, schoolClasses, churchName, seeSecret, limited, meId, canSeeAbsent, canSeeAtt, onZip, askZips, receipt, onlyReceipt, give}){
   const members = useMemo(() => prList(m0), [m0]);
   const prayMembers = useMemo(() => prList(p0), [p0]);
   const tabs = onlyReceipt ? [{k:"receipt", l:"기부금 영수증"}] : [
@@ -5646,12 +5723,12 @@ function PrintCenter({members: m0, prayMembers: p0, att, specials, schoolClasses
       {cur === "pray" && <PrPray members={prayMembers} church={church} seeSecret={seeSecret}/>}
       {cur === "absent" && canSeeAbsent && <PrAbsent members={members} church={church} {...care}/>}
       {cur === "label" && <PrLabel members={members} onZip={typeof onZip === "function" ? onZip : null} askZips={typeof askZips === "function" ? askZips : null}/>}
-      {cur === "custom" && <PrCustom members={members} church={church} canSeeAbsent={canSeeAbsent} {...care}/>}
+      {cur === "custom" && <PrCustom members={members} church={church} canSeeAbsent={canSeeAbsent} give={give && give.sb ? give : null} {...care}/>}
       {cur === "receipt" && receipt && <PrReceipt members={prList(receipt.members)} church={church} sb={receipt.sb} churchId={receipt.churchId} giving={receipt.giving} meName={receipt.meName} isAdmin={!!receipt.isAdmin}/>}
     </div>);
 }
 
-function MemberList({members: members0, setMemView, canEdit, schoolClasses, saveClasses, canEditClass, canOrder, saveOrder, canFix = false, canBulk = false, bulkSave}){
+function MemberList({members: members0, setMemView, canEdit, schoolClasses, saveClasses, canEditClass, canOrder, saveOrder, savePosOrder, canFix = false, canBulk = false, bulkSave}){
   const [bulk, setBulk] = useState(false);          /* 여러 명 고치기 중인가 */
   const [sel, setSel] = useState([]);               /* 고른 교인 id */
   const [bulkVal, setBulkVal] = useState("");       /* 새 직분 또는 새 속 */
@@ -5678,7 +5755,8 @@ function MemberList({members: members0, setMemView, canEdit, schoolClasses, save
   const list = members
     .filter(m => book!=="all" || mode==="order" || pos==="전체" || m.position===pos)
     .filter(m => (book==="all" && mode==="order") || !q || (m.name+m.phone+m.address).includes(q))
-    .sort((book==="all" && mode==="name") ? koSort : orderSort);   /* 가나다순 보기만 가나다, 나머지는 교회가 정한 순서 */
+    .sort(book!=="all" ? orderSort : mode==="name" ? koSort : posSort);   /* 가나다순 보기만 가나다. 교인 명부(직분별)는 직분별 순서, 속별·교회학교는 속 순서 */
+  const savePos = savePosOrder || saveOrder;
   /* 여러 명 고치기 — 지금 화면이 무엇을 바꿀지 정합니다 */
   const bulkField = book==="sok" ? "sok" : "position";
   const bulkOpts  = bulkField==="position"
@@ -5864,7 +5942,7 @@ function MemberList({members: members0, setMemView, canEdit, schoolClasses, save
         </div>
        : (mode==="order" && canOrder && saveOrder) ?
         <MultiOrderEditor key={"ord"+list.length} groups={groups.map(g=>({key:g.pos, label:g.pos, items:g.items}))}
-          onSave={saveOrder} onClose={()=>setMode("pos")}/>
+          onSave={savePos} onClose={()=>setMode("pos")}/>
        : mode==="name" ?
         <div className="mem-list">
           {list.map(m=>(
@@ -5879,7 +5957,7 @@ function MemberList({members: members0, setMemView, canEdit, schoolClasses, save
             <div key={g.pos} style={{marginBottom:18}}>
               <h3 style={gTitle}>{g.pos} <span className="muted small">{g.items.length}명</span></h3>
               {ordering==="pos:"+g.pos
-                ? <OrderEditor items={g.items} onSave={saveOrder} onClose={()=>setOrdering(null)}/>
+                ? <OrderEditor items={g.items} onSave={savePos} onClose={()=>setOrdering(null)}/>
                 : <div className="mem-list">
                 {g.items.map(m=>(
                   <BulkWrap key={m.id} on={bulk} checked={sel.includes(m.id)} toggle={()=>toggleOne(m.id)}>
@@ -9043,6 +9121,8 @@ function ChurchConfig({saveConfig, churchName, homePhoto, homePhotoReady, initia
 /* ═══ 업데이트 소식 — 새 기능을 올릴 때 맨 위에 한 줄씩 더합니다 ═══
    who: "all" 모두 · "pastor" 관리자·교역자 · "admin" 관리자만  (쓸 수 없는 분에게는 보이지 않습니다) */
 const UPDATES = [
+  {date:"2026-12-15", who:"admin", text:"교인 명부: 직분별 보기(장로 등)에서 바꾼 순서가 속별 명부의 순서(속장 자리)를 더 이상 바꾸지 않습니다. 직분별 순서와 속별 순서를 따로 정하실 수 있습니다. 이미 섞인 속은 속별 명부의 [순서]로 한 번 바로잡아 주세요."},
+  {date:"2026-12-15", who:"admin", text:"인쇄 → 맞춤: 「인쇄 · 기록」에 헌금을 넣을 수 있습니다 (관리자만, 헌금 기능을 켠 교회). 연도를 고르면 한 분마다 종류별 횟수·금액과 합계가 찍힙니다."},
   {date:"2026-12-15", who:"admin", text:"출석 → 특별예배: 「특별예배 지우기」를 누르면 그 예배에 체크한 출석 기록도 함께 지워집니다. 예전에 목록에서만 빼 두어 기록이 남아 있으면 출석 화면에 「남은 기록 지우기」가 보입니다 (관리자만)."},
   {date:"2026-12-12", who:"admin", text:"인쇄 → 기부금 영수증: 발급 기록 옆 「지우기」로 시험 삼아 찍은 기록을 지울 수 있습니다 (관리자만). 지운 번호는 다음에 발급하는 분께 다시 쓰입니다."},
   {date:"2026-12-12", who:"all", text:"교회이음 홈페이지(churchieum.co.kr)가 생겼습니다. 앱 주소는 churchieum.co.kr/app/ 입니다. 쓰시던 휴대폰과 홈 화면 아이콘은 지금처럼 바로 앱이 열리니 따로 하실 일은 없습니다. 화면 맨 아래 「교회이음 홈페이지」를 누르면 홈페이지로 갑니다. 교회이음 목양수첩은 지금 무료로 쓰실 수 있습니다."},
