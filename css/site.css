@@ -268,3 +268,23 @@ footer{background:#0F1830;color:rgba(255,255,255,.7);font-size:14.5px;padding:56
   .fb-box{padding:22px 18px;border-radius:14px}
   .menu{gap:18px}
 }
+
+/* 첫 페이지 — 기능 소개 영상 (유튜브, 누를 때만 불러옴) */
+.videos{background:var(--paper)}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.video-grid.one{grid-template-columns:1fr;max-width:820px;margin:0 auto}
+.video-card h3{margin:14px 0 4px;font-size:18px;color:var(--navy)}
+.video-card p{margin:0;color:var(--muted);font-size:15px}
+.video-box{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0E1628;
+           box-shadow:0 14px 34px rgba(22,34,61,.18)}
+.video-box iframe,.video-play{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-play{padding:0;cursor:pointer;background:#0E1628}
+.video-play img{width:100%;height:100%;object-fit:cover;opacity:.92;transition:opacity .2s}
+.video-play:hover img{opacity:1}
+.video-icon{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;
+            background:linear-gradient(135deg,var(--gold-2),var(--gold));box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.video-icon::after{content:"";position:absolute;left:29px;top:22px;border-left:22px solid #fff;
+                   border-top:14px solid transparent;border-bottom:14px solid transparent}
+.video-play:focus-visible{outline:3px solid var(--gold-2);outline-offset:-3px}
+.video-link{display:inline-block;margin-top:8px;font-size:14px;color:var(--gold)}
+@media (max-width: 760px){ .video-grid{grid-template-columns:1fr} }

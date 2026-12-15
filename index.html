@@ -175,6 +175,19 @@
     </div>
   </section>
 
+  <!-- 영상 — 아래 VIDEOS 목록에 유튜브 주소를 넣으면 나타납니다. 목록이 비어 있으면 이 칸은 숨겨집니다 -->
+  <section class="sec videos" id="videos" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">VIDEO</div>
+        <h2>영상으로 둘러보기</h2>
+        <p>교회이음 목양수첩의 기능을 짧은 영상으로 보여 드립니다.</p>
+      </div>
+      <div class="video-grid" id="videoGrid"></div>
+      <p class="demo-note">영상은 유튜브에서 재생됩니다. 누르기 전에는 영상을 불러오지 않습니다.</p>
+    </div>
+  </section>
+
   <!-- 안심 -->
   <section class="sec safe" id="safe">
     <div class="wrap">
@@ -245,6 +258,49 @@
     </div>
   </div>
 </footer>
+
+<script>
+/* 기능 소개 영상 — 유튜브 주소만 넣으면 됩니다 (youtu.be/…, youtube.com/watch?v=…, shorts/… 모두 됨).
+   제목·설명은 화면에 글자로만 넣습니다. 예:
+   {url:"https://youtu.be/XXXXXXXXXXX", title:"교인 명부 쓰는 법", desc:"사진과 가족까지 한 번에 정리하기"} */
+var VIDEOS = [
+];
+(function(){
+  var sec = document.getElementById("videos"), grid = document.getElementById("videoGrid");
+  function vid(u){
+    var m = String(u || "").match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(u || "") ? u : null);
+  }
+  var shown = 0;
+  (Array.isArray(VIDEOS) ? VIDEOS : []).forEach(function(v){
+    var id = v && vid(v.url); if(!id) return;
+    var card = document.createElement("article"); card.className = "video-card";
+    var box = document.createElement("div"); box.className = "video-box";
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "video-play";
+    btn.setAttribute("aria-label", (v.title || "영상") + " 재생");
+    var img = document.createElement("img"); img.alt = ""; img.loading = "lazy";
+    img.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+    var icon = document.createElement("span"); icon.className = "video-icon"; icon.setAttribute("aria-hidden", "true");
+    btn.appendChild(img); btn.appendChild(icon);
+    btn.addEventListener("click", function(){
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1";
+      f.title = v.title || "교회이음 영상";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      box.replaceChild(f, btn);
+    });
+    box.appendChild(btn); card.appendChild(box);
+    var t = document.createElement("h3"); t.textContent = v.title || ""; if(v.title) card.appendChild(t);
+    if(v.desc){ var d = document.createElement("p"); d.textContent = v.desc; card.appendChild(d); }
+    var a = document.createElement("a"); a.className = "video-link"; a.textContent = "유튜브에서 보기";
+    a.href = "https://www.youtube.com/watch?v=" + id; a.target = "_blank"; a.rel = "noopener";
+    card.appendChild(a);
+    grid.appendChild(card); shown++;
+  });
+  if(shown){ sec.hidden = false; if(shown === 1) grid.className += " one"; }
+})();
+</script>
 
 <script>
 /* 컴퓨터 화면 미리보기 — 단추를 누르면 그림을 바꿉니다 */
