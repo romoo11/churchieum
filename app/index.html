@@ -2278,7 +2278,7 @@ const emptyMember = () => ({
 
 /* ───────── 대문 그림 (교회와 사람들, 스테인드글라스) ───────── */
 /* 판 표시 — 고칠 때마다 바꿉니다. 로그인 화면 맨 아래에 보이므로 새 판이 올라갔는지 바로 알 수 있습니다 */
-const APP_VER = "10.42";
+const APP_VER = "10.43";
 /* 교회이음 홈페이지 — 끝의 ?home 은 "로그인한 분도 앱으로 되돌려 보내지 말고 홈페이지를 보여 달라"는 표시입니다 */
 const HOME_URL = "/?home";
 
@@ -5119,7 +5119,9 @@ function PrPerson({m, parts, att, specials, limited, meId, seeSecret, newPage, g
   const info = [];
   if(P.birth) info.push(["생년월일", m.birth ? m.birth + (age !== null && !isNaN(age) ? ` (${age}세)` : "") : "미입력"]);
   if(P.gender) info.push(["성별", m.gender || "미입력"]);
-  if(P.sok) info.push(["속회", prSokName(m, true) || "미지정"]);
+  if(P.sok){ const sd = (() => { try{ return isLongAbsent(m) ? absentSchoolDeptOf(m) : prDept(m); }catch(_){ return null; } })();
+    if(sd) info.push(["교회학교", prStr(sd.label).replace(/\s*\(.*\)\s*$/, "")]);
+    else info.push(["속회", prSokName(m, true) || "미지정"]); }
   if(P.phone) info.push(["연락처", m.phone || "미입력"]);
   if(P.address) info.push(["주소", m.address ? (m.zip ? `(${m.zip}) ` : "") + m.address : "미입력"]);
   if(P.memo && m.memo) info.push(["메모", m.memo]);
@@ -7486,6 +7488,8 @@ function MemberDetail({m, att, setMemView, update, remove, canEdit, canDelete, a
   if(!m) return <div className="panel empty">교인 정보를 찾을 수 없습니다.</div>;
   const age = calcAge(m.birth);
   const year = String(new Date().getFullYear());
+  /* 교회학교 부서 (장기결석 학생도 원래 부서). 자료가 이상해도 멈추지 않게 */
+  const schDept = (() => { try{ return schoolDeptOf(m) || absentSchoolDeptOf(m); }catch(_){ return null; } })();
 
   /* 기본 예배 + 특별예배. 출석 기록에만 남아 있는 예배(목록에서 뺀 것)도 함께 찾아 준다 */
   const attStat = (()=>{
@@ -7539,7 +7543,12 @@ function MemberDetail({m, att, setMemView, update, remove, canEdit, canDelete, a
         <div className="tbl-wrap" style={{marginTop:12}}><table>
           <tbody>
             <tr><th style={{width:90}}>생년월일</th><td>{m.birth ? `${m.birth} (${age}세)` : <span className="muted">미입력</span>}</td></tr>
-            <tr><th>속회</th><td>{
+            {schDept
+              ? /* 교회학교 아이들은 속회 대신 부서를 보여 줍니다 (10.43) */
+                <tr><th>교회학교</th><td>{prStr(schDept.label).replace(/\s*\(.*\)\s*$/, "") || "교회학교"}
+                  {isLongAbsent(m) && <span className="chip secret" style={{marginLeft:6}}>장기결석자 · 재적 제외</span>}
+                  {m.gender && <span className="muted small"> · 성별: {m.gender}</span>}</td></tr>
+              : <tr><th>속회</th><td>{
               /* 교역자·사모·청년은 속회 편성 대상이 아니라 안내를 띄우지 않습니다 */
               isLongAbsent(m) ? <span className="chip secret">장기결석자 · 재적 제외</span>
               : sokOf(m) ? sokLabel(sokOf(m))
@@ -7550,7 +7559,7 @@ function MemberDetail({m, att, setMemView, update, remove, canEdit, canDelete, a
                 ? "미지정 — '정보 수정'에서 속회를 골라 주세요"
                 : SOK_MODE==="area"
                 ? "미지정 — 주소에 맞는 속이 없습니다. 주소를 확인하거나 '정보 수정'에서 속회를 골라 주세요"
-                : "미지정 — 성별과 생년월일을 입력하면 자동 배정됩니다"}</span>}{m.gender && <span className="muted small"> · 성별: {m.gender}</span>}</td></tr>
+                : "미지정 — 성별과 생년월일을 입력하면 자동 배정됩니다"}</span>}{m.gender && <span className="muted small"> · 성별: {m.gender}</span>}</td></tr>}
             <tr><th>연락처</th><td>{m.phone ? <a href={"tel:"+m.phone.replace(/[^0-9+]/g,"")}>{m.phone}</a> : <span className="muted">미입력</span>}</td></tr>
             <tr><th>주소</th><td>{zipOnly(m.zip) ? `(${zipOnly(m.zip)}) ` : ""}{m.address || <span className="muted">미입력</span>}</td></tr>
             {m.memo && <tr><th>메모</th><td>
