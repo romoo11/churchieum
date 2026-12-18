@@ -38,7 +38,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js" crossorigin="anonymous"></script>
+<!-- 바벨(코드 변환기)은 처음 한 번 변환할 때만 아래 「빠르게 열기」가 불러옵니다 (10.45) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" crossorigin="anonymous"></script>
 <style>
   :root{
@@ -1477,7 +1477,8 @@
 <body>
 <div id="root"></div>
 
-<script type="text/babel" data-presets="react">
+<script type="text/plain" id="app-src">
+window.__ieumStarted = true;   /* 「빠르게 열기」 확인용 — 이 줄까지 실행되면 보관한 코드가 멀쩡한 것 */
 const {useState, useEffect, useMemo, useRef, useCallback} = React;
 
 /* ───────── 공통 ───────── */
@@ -2302,7 +2303,7 @@ const emptyMember = () => ({
 
 /* ───────── 대문 그림 (교회와 사람들, 스테인드글라스) ───────── */
 /* 판 표시 — 고칠 때마다 바꿉니다. 로그인 화면 맨 아래에 보이므로 새 판이 올라갔는지 바로 알 수 있습니다 */
-const APP_VER = "10.44";
+const APP_VER = "10.45";
 /* 교회이음 홈페이지 — 끝의 ?home 은 "로그인한 분도 앱으로 되돌려 보내지 말고 홈페이지를 보여 달라"는 표시입니다 */
 const HOME_URL = "/?home";
 
@@ -9267,6 +9268,7 @@ function ChurchConfig({saveConfig, churchName, homePhoto, homePhotoReady, initia
 /* ═══ 업데이트 소식 — 새 기능을 올릴 때 맨 위에 한 줄씩 더합니다 ═══
    who: "all" 모두 · "pastor" 관리자·교역자 · "admin" 관리자만  (쓸 수 없는 분에게는 보이지 않습니다) */
 const UPDATES = [
+  {date:"2026-12-18", who:"all", text:"앱이 더 빨리 열립니다. 새 판을 처음 열 때만 몇 초 걸리고, 그다음부터는 기다림 없이 바로 열립니다."},
   {date:"2026-12-18", who:"all", text:"출석 체크: 예배당처럼 인터넷이 약한 곳에서 저장하지 못한 체크는 「저장 대기」로 표시하고 휴대폰에 보관했다가, 연결되면 저절로 다시 보냅니다. 오류 안내도 쉬운 우리말로 바꿨습니다."},
   {date:"2026-12-18", who:"admin", text:"교회학교: 장기결석으로 옮긴 학생은 장년 장기결석자와 섞이지 않고, 교회학교 그 부서 맨 아래 「장기결석자」에 따로 나옵니다. 인쇄의 교회학교 반별 명단·장기결석자 명단도 같습니다."},
   {date:"2026-12-15", who:"admin", text:"교인 명부: 직분별 보기(장로 등)에서 바꾼 순서가 속별 명부의 순서(속장 자리)를 더 이상 바꾸지 않습니다. 직분별 순서와 속별 순서를 따로 정하실 수 있습니다. 이미 섞인 속은 속별 명부의 [순서]로 한 번 바로잡아 주세요."},
@@ -9792,6 +9794,61 @@ class Guard extends React.Component {
 try{
   ReactDOM.createRoot(document.getElementById("root")).render(<Guard><Root/></Guard>);
 }catch(e){ showFatal(e && (e.stack || e.message)); }
+</script>
+<script>
+/* ═══ 빠르게 열기 (10.45) ═══
+   예전에는 열 때마다 휴대폰이 앱 코드 전체를 바벨로 변환해서(몇 초) 하얀 화면이 보였습니다.
+   이제는 처음 한 번만 변환해 이 기기 보관함(Cache)에 넣어 두고, 다음부터는 변환 없이 바로 엽니다.
+   - 코드가 한 글자라도 바뀌면(새 판) 이름표가 달라져 저절로 다시 변환하고, 지난 것은 지웁니다.
+   - 보관함을 못 쓰는 기기, 보관한 코드가 이상한 경우에는 예전처럼 그 자리에서 변환합니다. */
+(function(){
+  var BABEL = "https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js";
+  var src = document.getElementById("app-src").textContent;
+  var h = 2166136261;
+  for(var i = 0; i < src.length; i++){ h ^= src.charCodeAt(i); h = Math.imul(h, 16777619); }
+  var key = "/__ieum-app/" + src.length + "-" + (h >>> 0).toString(36) + ".js";
+  var canStore = !!(window.caches && window.isSecureContext);
+  function run(code){ var s = document.createElement("script"); s.text = code; document.body.appendChild(s); }
+  function compile(){
+    return new Promise(function(ok, no){
+      if(window.Babel) return ok();
+      var s = document.createElement("script"); s.src = BABEL; s.crossOrigin = "anonymous";
+      s.onload = ok; s.onerror = function(){ no(new Error("변환기를 받지 못했습니다")); };
+      document.head.appendChild(s);
+    }).then(function(){ return window.Babel.transform(src, {presets: ["react"]}).code; });
+  }
+  function fresh(){
+    return compile().then(function(code){
+      run(code);
+      if(!canStore || !window.__ieumStarted) return;
+      return caches.open("ieum-app").then(function(c){
+        return c.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return c.delete(k); })); })
+          .then(function(){ return c.put(key, new Response(code, {headers: {"content-type": "text/javascript; charset=utf-8"}})); });
+      }).catch(function(){});
+    });
+  }
+  function fatal(e){
+    try{ console.error(e); }catch(_){}
+    var d = document.createElement("div");
+    d.style.cssText = "padding:28px 20px;font-size:17px;line-height:1.6;text-align:center";
+    d.textContent = "앱을 여는 중 문제가 생겼습니다. 인터넷 연결을 확인한 뒤 새로고침해 주세요.";
+    document.body.appendChild(d);
+  }
+  (canStore ? caches.open("ieum-app").then(function(c){ return c.match(key); }).then(function(r){ return r ? r.text() : null; })
+            : Promise.resolve(null))
+    .catch(function(){ return null; })
+    .then(function(code){
+      if(code){
+        window.__ieumStarted = false;
+        run(code);
+        if(window.__ieumStarted) return;
+        /* 보관한 코드가 이상함 — 지우고 새로 변환 */
+        return caches.delete("ieum-app").catch(function(){}).then(fresh);
+      }
+      return fresh();
+    })
+    .catch(fatal);
+})();
 </script>
 </body>
 </html>
