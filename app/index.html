@@ -2263,6 +2263,12 @@ const schoolDeptOf = m => {
   return SCHOOL_DEPTS.find(s => a >= s.min && a <= s.max) || null;
 };
 
+/* 장기결석으로 옮긴 교회학교 학생의 부서 (10.42) — 장년 장기결석자와 섞지 않고 그 부서 맨 아래 「장기결석자」에 따로 둡니다 */
+const absentSchoolDeptOf = m => {
+  if(!isLongAbsent(m)) return null;
+  try{ return schoolDeptOf({...m, longAbsent: false}); }catch(_){ return null; }
+};
+
 const ROLE_LABEL = {admin:"관리자", editor:"구성원", viewer:"구성원", pending:"승인 대기"};
 
 const emptyMember = () => ({
@@ -2272,7 +2278,7 @@ const emptyMember = () => ({
 
 /* ───────── 대문 그림 (교회와 사람들, 스테인드글라스) ───────── */
 /* 판 표시 — 고칠 때마다 바꿉니다. 로그인 화면 맨 아래에 보이므로 새 판이 올라갔는지 바로 알 수 있습니다 */
-const APP_VER = "10.41";
+const APP_VER = "10.42";
 /* 교회이음 홈페이지 — 끝의 ?home 은 "로그인한 분도 앱으로 되돌려 보내지 말고 홈페이지를 보여 달라"는 표시입니다 */
 const HOME_URL = "/?home";
 
@@ -4423,7 +4429,8 @@ function MemberCard({m, onClick, lead, leadLabel}){
 function SchoolDept({g, canEdit, setMemView, data, saveDept, canOrder, saveOrder}){
   const [ordering, setOrdering] = useState(null);   /* 순서를 바꾸는 중인 반 */
   /* 자료가 조금 어긋나 있어도 멈추지 않게 — 목록이 비었거나 빈 칸이 섞인 경우 */
-  g = {...(g || {}), items: ((g && Array.isArray(g.items)) ? g.items : []).filter(m => m && m.id != null)};
+  g = {...(g || {}), items: ((g && Array.isArray(g.items)) ? g.items : []).filter(m => m && m.id != null),
+       absent: ((g && Array.isArray(g.absent)) ? g.absent : []).filter(m => m && m.id != null)};
   const preset = DEFAULT_CLASSES[g.key] || [];
   const classes = (data && data.classes) ? data.classes
                 : preset.map((n,i)=>({id:"c"+g.key+i, name:n}));
@@ -4478,7 +4485,7 @@ function SchoolDept({g, canEdit, setMemView, data, saveDept, canOrder, saveOrder
 
   return (
     <div style={{marginBottom:22}}>
-      <DeptHead sKey={"S_"+g.key} name={g.label} count={g.items.length+"명"}
+      <DeptHead sKey={"S_"+g.key} name={g.label} count={g.items.length+"명" + (g.absent.length ? " · 장기결석 " + g.absent.length + "명" : "")}
         right={canEdit && <button onClick={()=>setEditing(!editing)}>{editing ? "닫기" : "반 편집"}</button>}/>
 
       {editing && canEdit &&
@@ -4500,13 +4507,20 @@ function SchoolDept({g, canEdit, setMemView, data, saveDept, canOrder, saveOrder
         </div>}
 
       {g.items.length===0
-        ? <p className="muted small" style={{margin:"0 0 8px"}}>해당 교인이 없습니다.</p>
+        ? <p className="muted small" style={{margin:"0 0 8px"}}>{g.absent.length ? "재적 학생이 없습니다." : "해당 교인이 없습니다."}</p>
         : classes.length===0
           ? <Row rowKey="all" name="전체" items={(g.items || []).filter(m => m && m.id != null)}/>
           : <React.Fragment>
               {classes.map(c=> <Row key={c.id} rowKey={c.id} name={c.name} items={bucket[c.id]}/>)}
               {rest.length>0 && <Row rowKey="none" name="미배정" items={rest} none/>}
             </React.Fragment>}
+      {g.absent.length>0 &&
+        <div className="sch-absent" style={{marginBottom:14}}>
+          <div className="cls-head none"><NmLabel text="장기결석자 (재적 제외)"/><span className="ct">{g.absent.length}명</span></div>
+          <div className="mem-list" style={{marginTop:8}}>
+            {g.absent.map(m => <MemberCard key={m.id} m={m} onClick={()=>setMemView({mode:"detail", id:m.id})}/>)}
+          </div>
+        </div>}
     </div>
   );
 }
@@ -4694,7 +4708,7 @@ const prSokName = (m, raw) => {             /* raw: 장기결석자도 원래 �
   if(isMinister(m)) return "교역자";
   if(isSamo(m)) return "사모";
   const s = prSok(m); if(s) return prKeyShort(prSokKey(s));
-  const d = isLongAbsent(m) ? null : prDept(m); return d ? prStr(d.label).replace(/\s*\(.*\)\s*$/, "") : "";
+  const d = isLongAbsent(m) ? absentSchoolDeptOf(m) : prDept(m); return d ? prStr(d.label).replace(/\s*\(.*\)\s*$/, "") : "";
 };
 const prPhoto = m => (typeof m.photo === "string" && /^(data:image\/|https?:\/\/)/.test(m.photo)) ? m.photo : "";
 const prYearOf = m => /^\d{4}/.test(m.birth) ? Number(m.birth.slice(0, 4)) : 0;
@@ -4804,7 +4818,9 @@ function PrSchool({members, church, schoolClasses}){
     items.forEach(m => { const cid = of[m.id]; if(cid != null && bucket[cid]) bucket[cid].push(m); else rest.push(m); });
     const rows = classes.map(c => ({key: s.key + "|" + c.id, name: prStr(c.name) || "이름 없는 반", items: bucket[c.id]})).filter(r => r.items.length);
     if(rest.length) rows.push({key: s.key + "|rest", name: classes.length ? "반 미배정" : "", items: rest});
-    return {key: s.key, label: prStr(s.label), rows, n: items.length};
+    const absent = members.filter(m => { const d = absentSchoolDeptOf(m); return d && d.key === s.key; }).sort(orderSort);
+    if(absent.length) rows.push({key: s.key + "|absent", name: "장기결석자", items: absent, absent: true});   /* 부서 맨 아래 */
+    return {key: s.key, label: prStr(s.label), rows, n: items.length + absent.length};
   }).filter(d => d.n > 0);
   const shown = pick === "all" ? all : all.filter(d => d.key === pick);
   const total = shown.reduce((n, d) => n + d.n, 0);
@@ -5166,7 +5182,9 @@ const PR_ALL_PARTS = {photo:true, birth:true, gender:true, sok:true, phone:true,
 /* ── 장기결석자 명단: 그분의 모든 내용 ── */
 function PrAbsent({members, church, att, specials, limited, meId, seeSecret}){
   const [newPage, setNewPage] = useState(false);
-  const list = members.filter(isLongAbsent).sort(orderSort);
+  const adults = members.filter(m => isLongAbsent(m) && !absentSchoolDeptOf(m)).sort(orderSort);
+  const school = members.filter(m => absentSchoolDeptOf(m)).sort(orderSort);
+  const list = [...adults, ...school];
   return (
     <React.Fragment>
       <div className="panel pr-panel by-set no-print pt-absent">
@@ -5180,8 +5198,10 @@ function PrAbsent({members, church, att, specials, limited, meId, seeSecret}){
       {list.length === 0 ? <PrNone>장기결석자로 옮겨 둔 분이 없습니다.</PrNone> :
       <PrSheet title={`${church} 장기결석자 명단`} sub={`총 ${list.length}명`}
         notes={(limited ? "※ 심방은 본인이 적은 기록만 나옵니다. " : "") + (!seeSecret ? "※ 긴밀 기도 제목은 나오지 않습니다." : "")}>
-        {list.map((m, i) => <PrPerson key={m.id} m={m} parts={PR_ALL_PARTS} att={att} specials={specials}
-          limited={limited} meId={meId} seeSecret={seeSecret} newPage={newPage && i > 0}/>)}
+        {list.map((m, i) => <React.Fragment key={m.id}>
+          {school.length > 0 && i === adults.length && <h2 className={"pr-grp" + (newPage && i > 0 ? " newpage" : "")}>교회학교 장기결석자 <span>{school.length}명</span></h2>}
+          <PrPerson m={m} parts={PR_ALL_PARTS} att={att} specials={specials}
+            limited={limited} meId={meId} seeSecret={seeSecret} newPage={newPage && i > 0 && i !== adults.length}/></React.Fragment>)}
       </PrSheet>}
     </React.Fragment>);
 }
@@ -5798,12 +5818,13 @@ function MemberList({members: members0, setMemView, canEdit, schoolClasses, save
 
   const groups = useMemo(()=>{
     const map = {};
-    const absent = [];
-    list.forEach(m=>{ if(isLongAbsent(m)){ absent.push(m); return; } const p = m.position || "성도"; (map[p]=map[p]||[]).push(m); });
+    const absent = [], absentSchool = [];
+    list.forEach(m=>{ if(isLongAbsent(m)){ (absentSchoolDeptOf(m) ? absentSchool : absent).push(m); return; } const p = m.position || "성도"; (map[p]=map[p]||[]).push(m); });
     const known = POSITIONS.filter(p=>map[p]);
     const extra = Object.keys(map).filter(p=>!POSITIONS.includes(p)).sort((a,b)=>a.localeCompare(b,"ko"));
     const out = [...known, ...extra].map(p=>({pos:p, items:map[p]}));
     if(absent.length) out.push({pos:"장기결석자", items:absent, absent:true});   /* 재적 밖 — 맨 아래 */
+    if(absentSchool.length) out.push({pos:"교회학교 장기결석자", items:absentSchool, absent:true});   /* 학생은 장년과 따로 */
     return out;
   }, [list]);
 
@@ -5811,6 +5832,7 @@ function MemberList({members: members0, setMemView, canEdit, schoolClasses, save
     const map = {};
     list.forEach(m=>{
       if(isLongAbsent(m)){                                 /* 장기결석자는 속에서 빠져 따로 */
+        if(absentSchoolDeptOf(m)) return;                  /* 교회학교 학생은 교회학교 부서 맨 아래에 */
         if(!map["LONG"]) map["LONG"] = {s:null, items:[]};
         map["LONG"].items.push(m); return;
       }
@@ -5844,7 +5866,8 @@ function MemberList({members: members0, setMemView, canEdit, schoolClasses, save
       items: list.filter(m=>{
         const d = schoolDeptOf(m);                          /* 청년 표시·교역자·사모까지 함께 판정 */
         return d && d.key === s.key;
-      })
+      }),
+      absent: list.filter(m=>{ const d = absentSchoolDeptOf(m); return d && d.key === s.key; })   /* 그 부서의 장기결석 학생 */
     }));
   }, [list]);
 
@@ -5908,7 +5931,7 @@ function MemberList({members: members0, setMemView, canEdit, schoolClasses, save
       {list.length===0 ? <div className="panel empty">조건에 맞는 교인이 없습니다.</div> :
        book==="school" ?
         <div>
-          {schoolGroups.every(g=>g.items.length===0) ?
+          {schoolGroups.every(g=>g.items.length===0 && g.absent.length===0) ?
             <div className="panel empty">교회학교(5~29세)에 해당하는 교인이 없습니다.<br/>
               {canEdit && "자녀·학생도 '새 교인 등록'에서 생년월일과 함께 등록하면 나이에 따라 자동으로 분류됩니다."}</div> :
             schoolGroups.map(g=>(
@@ -9121,6 +9144,7 @@ function ChurchConfig({saveConfig, churchName, homePhoto, homePhotoReady, initia
 /* ═══ 업데이트 소식 — 새 기능을 올릴 때 맨 위에 한 줄씩 더합니다 ═══
    who: "all" 모두 · "pastor" 관리자·교역자 · "admin" 관리자만  (쓸 수 없는 분에게는 보이지 않습니다) */
 const UPDATES = [
+  {date:"2026-12-18", who:"admin", text:"교회학교: 장기결석으로 옮긴 학생은 장년 장기결석자와 섞이지 않고, 교회학교 그 부서 맨 아래 「장기결석자」에 따로 나옵니다. 인쇄의 교회학교 반별 명단·장기결석자 명단도 같습니다."},
   {date:"2026-12-15", who:"admin", text:"교인 명부: 직분별 보기(장로 등)에서 바꾼 순서가 속별 명부의 순서(속장 자리)를 더 이상 바꾸지 않습니다. 직분별 순서와 속별 순서를 따로 정하실 수 있습니다. 이미 섞인 속은 속별 명부의 [순서]로 한 번 바로잡아 주세요."},
   {date:"2026-12-15", who:"admin", text:"인쇄 → 맞춤: 「인쇄 · 기록」에 헌금을 넣을 수 있습니다 (관리자만, 헌금 기능을 켠 교회). 연도를 고르면 한 분마다 종류별 횟수·금액과 합계가 찍힙니다."},
   {date:"2026-12-15", who:"admin", text:"출석 → 특별예배: 「특별예배 지우기」를 누르면 그 예배에 체크한 출석 기록도 함께 지워집니다. 예전에 목록에서만 빼 두어 기록이 남아 있으면 출석 화면에 「남은 기록 지우기」가 보입니다 (관리자만)."},
