@@ -2303,7 +2303,7 @@ const emptyMember = () => ({
 
 /* ───────── 대문 그림 (교회와 사람들, 스테인드글라스) ───────── */
 /* 판 표시 — 고칠 때마다 바꿉니다. 로그인 화면 맨 아래에 보이므로 새 판이 올라갔는지 바로 알 수 있습니다 */
-const APP_VER = "10.45";
+const APP_VER = "10.46";
 /* 교회이음 홈페이지 — 끝의 ?home 은 "로그인한 분도 앱으로 되돌려 보내지 말고 홈페이지를 보여 달라"는 표시입니다 */
 const HOME_URL = "/?home";
 
@@ -3828,12 +3828,13 @@ function App({sb, profile, logout, churchId, leaveChurch}){
   
   /* 뒤로 가기: 지나온 화면을 쌓아 두었다가 한 걸음씩 되돌아감 */
   const histRef = useRef([]);
+  useEffect(() => { resetListUI(); }, []);   /* 교회를 바꿔 들어오면 명부 묶음도 처음으로 */
   const [histLen, setHistLen] = useState(0);
   const nowScreen = useRef({view:"home", memView:{mode:"list"}});
   nowScreen.current = {view, memView};
 
   const pushHistory = (from) => {
-    const cur = from || nowScreen.current;
+    const cur = {...(from || nowScreen.current), y: window.scrollY || 0};
     const last = histRef.current[histRef.current.length-1];
     /* 같은 화면이면 쌓지 않음 */
     if(last && last.view===cur.view &&
@@ -3849,13 +3850,17 @@ function App({sb, profile, logout, churchId, leaveChurch}){
     setHistLen(histRef.current.length);
     setView(prev.view);
     setMemView(prev.memView || {mode:"list"});
+    /* 보던 자리로 (화면이 다 그려진 뒤) */
+    const y = +prev.y || 0;
     window.scrollTo(0,0);
+    if(y > 0) setTimeout(() => window.scrollTo(0, y), 60);
   };
 
   const go = v => {
     const allowed = navItems.some(x => x[0] === v);
     if(!allowed) return;
     if(v !== view) pushHistory();
+    if(v==="members") resetListUI();
     setView(v); if(v==="members") setMemView({mode:"list"}); window.scrollTo(0,0);
   };
   /* 인쇄 화면 — 관리자와 교역자만 (장로·속장·교사·출석 담당·담당 없는 분에게는 단추도 화면도 없습니다.
@@ -5863,6 +5868,11 @@ function PrintCenter({members: m0, prayMembers: p0, att, specials, schoolClasses
     </div>);
 }
 
+/* 교인 명부에서 고른 묶음(교인 명부·속별 명부·교회학교)·검색어·거르기를 기억해 둠 —
+   교인 정보를 보다가 「뒤로」를 누르면 보던 묶음으로 돌아옵니다 (10.46). 위 차례에서 「교인」을 누르면 처음으로 */
+const LIST_UI0 = {book:"all", q:"", pos:"전체", mode:"pos"};
+let listUI = {...LIST_UI0};
+const resetListUI = () => { listUI = {...LIST_UI0}; };
 function MemberList({members: members0, setMemView, canEdit, schoolClasses, saveClasses, canEditClass, canOrder, saveOrder, savePosOrder, canFix = false, canBulk = false, bulkSave}){
   const [bulk, setBulk] = useState(false);          /* 여러 명 고치기 중인가 */
   const [sel, setSel] = useState([]);               /* 고른 교인 id */
@@ -5876,10 +5886,11 @@ function MemberList({members: members0, setMemView, canEdit, schoolClasses, save
       && typeof m.name === "string" ? m
       : {...m, name:str(m.name), birth:str(m.birth), position:str(m.position), phone:str(m.phone), address:str(m.address)}), [members0]);
   const [ordering, setOrdering] = useState(null);   /* 순서를 바꾸는 중인 묶음 */
-  const [book, setBook] = useState("all"); // all=교인 명부 | sok=속별 명부
-  const [q, setQ] = useState("");
-  const [pos, setPos] = useState("전체");
-  const [mode, setMode] = useState("pos"); // pos=직분별 | name=가나다순
+  const [book, setBook] = useState(["all","sok","school"].includes(listUI.book) ? listUI.book : "all"); // all=교인 명부 | sok=속별 명부 | school=교회학교
+  const [q, setQ] = useState(typeof listUI.q==="string" ? listUI.q : "");
+  const [pos, setPos] = useState(listUI.pos || "전체");
+  const [mode, setMode] = useState(listUI.mode==="order" ? "pos" : (listUI.mode || "pos")); // pos=직분별 | name=가나다순
+  useEffect(() => { listUI = {book, q, pos, mode}; }, [book, q, pos, mode]);
   const positions = ["전체", ...Array.from(new Set(members.map(m=>m.position).filter(Boolean)))
     .sort((a,b)=>{
       const ia = POSITIONS.indexOf(a), ib = POSITIONS.indexOf(b);
@@ -9268,6 +9279,7 @@ function ChurchConfig({saveConfig, churchName, homePhoto, homePhotoReady, initia
 /* ═══ 업데이트 소식 — 새 기능을 올릴 때 맨 위에 한 줄씩 더합니다 ═══
    who: "all" 모두 · "pastor" 관리자·교역자 · "admin" 관리자만  (쓸 수 없는 분에게는 보이지 않습니다) */
 const UPDATES = [
+  {date:"2026-12-19", who:"all", text:"교인 명부: 교회학교·속별 명부에서 교인 정보를 보다가 「뒤로」나 「← 명부로」를 누르면 보던 명단(그리고 보던 자리)으로 돌아옵니다."},
   {date:"2026-12-18", who:"all", text:"앱이 더 빨리 열립니다. 새 판을 처음 열 때만 몇 초 걸리고, 그다음부터는 기다림 없이 바로 열립니다."},
   {date:"2026-12-18", who:"all", text:"출석 체크: 예배당처럼 인터넷이 약한 곳에서 저장하지 못한 체크는 「저장 대기」로 표시하고 휴대폰에 보관했다가, 연결되면 저절로 다시 보냅니다. 오류 안내도 쉬운 우리말로 바꿨습니다."},
   {date:"2026-12-18", who:"admin", text:"교회학교: 장기결석으로 옮긴 학생은 장년 장기결석자와 섞이지 않고, 교회학교 그 부서 맨 아래 「장기결석자」에 따로 나옵니다. 인쇄의 교회학교 반별 명단·장기결석자 명단도 같습니다."},
