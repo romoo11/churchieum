@@ -1526,29 +1526,48 @@
   }
   @media (max-width:640px){
     /* 휴대폰: 1줄 = 교회 이름 · 뒤로 · 이름 ▾ / 2줄부터 = 큰 그림 단추 4칸(많으면 5칸) */
-    .top-in{padding:7px 8px 8px;gap:6px}
+    .top-in{padding:5px 8px 6px;gap:4px 6px}
     .top-in > .brand{flex:1 1 0;min-width:0;order:0}
     .brand button{max-width:none}
-    .top-in > .back-btn{display:inline-flex;order:1;padding:5px 10px;font-size:13.5px}
+    .top-in > .back-btn{display:inline-flex;order:1;padding:3px 9px;font-size:13px}
     .top-in > .top-right{flex:0 0 auto;margin-left:0;order:1}
     .top-right{display:flex;gap:4px;overflow:visible}
     .top-right > *{flex:none}
     .me-nm{max-width:64px}
     .me-pill{font-size:13px;padding:2px 9px 2px 2px;gap:5px}
-    .me-pill i{width:26px;height:26px}
-    header.top nav.mainnav{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:4px;
+    .me-pill i{width:22px;height:22px;font-size:12px}
+    header.top nav.mainnav{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:2px 3px;
       flex:1 1 100%;order:2;overflow:visible}
     header.top nav.mainnav.n5{gap:3px}
-    header.top nav.mainnav button{flex-direction:column;justify-content:center;gap:3px;min-height:56px;
-      padding:7px 1px 8px;font-size:14px;letter-spacing:-.4px;border-radius:12px;min-width:0;
+    /* 10.48 — 너무 크다는 말씀에 줄임 (높이 약 44) */
+    header.top nav.mainnav button{flex-direction:column;justify-content:center;gap:1px;min-height:0;
+      padding:4px 1px 6px;font-size:12.5px;letter-spacing:-.4px;border-radius:10px;min-width:0;
       white-space:nowrap;overflow:hidden;text-overflow:clip}
-    header.top nav.mainnav .nv-ic svg{width:24px;height:24px}
-    header.top nav.mainnav button.on::after{left:24%;right:24%;bottom:3px}
+    header.top nav.mainnav .nv-ic svg{width:19px;height:19px}
+    header.top nav.mainnav button.on::after{left:26%;right:26%;bottom:2px;height:2.5px}
   }
   @media (max-width:360px){
-    header.top nav.mainnav button{font-size:12.5px;letter-spacing:-.6px}
-    header.top nav.mainnav.n5 button{font-size:12px}
+    header.top nav.mainnav button{font-size:11.5px;letter-spacing:-.6px}
+    header.top nav.mainnav.n5 button{font-size:11.5px}
   }
+
+  /* ═══ 휴대폰 접는 메뉴 (10.48) ═══ */
+  .nav-toggle{display:none}
+  @media (max-width:640px){
+    .nav-toggle{display:inline-flex;align-items:center;gap:7px;order:1;flex:none;cursor:pointer;
+      background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#EEF1F7;
+      border-radius:10px;padding:4px 10px 4px 8px;font-size:13.5px;font-weight:700;white-space:nowrap;max-width:40vw}
+    .nav-toggle.open{background:#fff;color:#16223D;border-color:#fff}
+    .nt-bars{display:flex;flex-direction:column;gap:3px;flex:none}
+    .nt-bars i{display:block;width:15px;height:2px;border-radius:2px;background:currentColor}
+    .nt-lab{overflow:hidden;text-overflow:ellipsis;border-bottom:2.5px solid var(--c);padding-bottom:1px}
+    .nav-toggle.open .nt-lab{border-bottom-color:transparent}
+    header.top:not(.nav-open) nav.mainnav{display:none}
+    header.top.nav-open nav.mainnav{padding:4px 0 2px;animation:navDrop .14s ease-out}
+    .me-nm{display:none}
+    .me-pill{padding:2px 7px 2px 2px}
+  }
+  @keyframes navDrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -2406,7 +2425,7 @@ const emptyMember = () => ({
 
 /* ───────── 대문 그림 (교회와 사람들, 스테인드글라스) ───────── */
 /* 판 표시 — 고칠 때마다 바꿉니다. 로그인 화면 맨 아래에 보이므로 새 판이 올라갔는지 바로 알 수 있습니다 */
-const APP_VER = "10.47";
+const APP_VER = "10.48";
 /* 교회이음 홈페이지 — 끝의 ?home 은 "로그인한 분도 앱으로 되돌려 보내지 말고 홈페이지를 보여 달라"는 표시입니다 */
 const HOME_URL = "/?home";
 
@@ -3942,7 +3961,17 @@ function App({sb, profile, logout, churchId, leaveChurch}){
     document.addEventListener("pointerdown", off); document.addEventListener("keydown", esc);
     return () => { document.removeEventListener("pointerdown", off); document.removeEventListener("keydown", esc); };
   }, [meOpen]);
-  useEffect(() => { setMeOpen(false); }, [view]);   /* 교회를 바꿔 들어오면 명부 묶음도 처음으로 */
+  /* 휴대폰: 메뉴는 접혀 있다가 「메뉴」 단추를 누르면 펼쳐짐 (10.48) */
+  const [navOpen, setNavOpen] = useState(false);
+  const headRef = useRef(null);
+  useEffect(() => {
+    if(!navOpen) return;
+    const off = e => { if(headRef.current && !headRef.current.contains(e.target)) setNavOpen(false); };
+    const esc = e => { if(e.key === "Escape") setNavOpen(false); };
+    document.addEventListener("pointerdown", off); document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("pointerdown", off); document.removeEventListener("keydown", esc); };
+  }, [navOpen]);
+  useEffect(() => { setMeOpen(false); setNavOpen(false); }, [view, memView && memView.mode, memView && memView.id]);   /* 교회를 바꿔 들어오면 명부 묶음도 처음으로 */
   const [histLen, setHistLen] = useState(0);
   const nowScreen = useRef({view:"home", memView:{mode:"list"}});
   nowScreen.current = {view, memView};
@@ -4018,6 +4047,7 @@ function App({sb, profile, logout, churchId, leaveChurch}){
   const navAll = (canPrint || canReceipt) ? [...navItems, ["print","인쇄"]] : navItems;
   /* 휴대폰에서 한 줄에 몇 칸 — 5칸은 한 줄, 6칸은 3+3, 7~8칸은 4칸씩, 9칸부터 5칸씩 (한 칸만 남는 줄이 없게) */
   const navCols = navAll.length <= 5 ? navAll.length : navAll.length === 6 ? 3 : navAll.length <= 8 ? 4 : 5;
+  const curNav = navAll.find(x => x[0] === view) || [];
   const meLabel = guestOwner ? "운영자" : (String(profile.name || "").trim() || "나");
 
   if(!entered) return <Gate churchName={churchName} onEnter={enterApp} isAdmin={isAdmin} isPastor={isPastorNow}
@@ -4040,7 +4070,7 @@ function App({sb, profile, logout, churchId, leaveChurch}){
           </div>
         </div>
       )}
-      <header className="top">
+      <header className={"top" + (navOpen ? " nav-open" : "")} ref={headRef}>
         <div className="top-in">
           <div className="brand">
             <button className="logo-btn" onClick={()=>{ setEntered(false); window.scrollTo(0,0); }}
@@ -4051,6 +4081,12 @@ function App({sb, profile, logout, churchId, leaveChurch}){
           </div>
           <button className={"back-btn"+(histLen>0?"":" off")} onClick={goBack}
             title="이전 화면으로" aria-hidden={histLen===0} tabIndex={histLen>0?0:-1}>‹ 뒤로</button>
+          {/* 휴대폰에서만 보이는 「메뉴」 단추 — 지금 화면 그림·이름을 보여 주고, 누르면 아래로 메뉴가 펼쳐짐 */}
+          <button className={"nav-toggle" + (navOpen ? " open" : "")} onClick={()=>{ setMeOpen(false); setNavOpen(o=>!o); }}
+            aria-expanded={navOpen} aria-label="메뉴 열기" style={{"--c": NAV_COLOR[curNav[0]] || "#9AA6C0"}}>
+            <span className="nt-bars" aria-hidden="true"><i/><i/><i/></span>
+            <span className="nt-lab">{curNav[0] ? (TAB_SHORT_TOP[curNav[1]] || curNav[1]) : "메뉴"}</span>
+          </button>
           <nav className={"mainnav" + (navCols >= 5 ? " n5" : "")} style={{"--cols": navCols}} aria-label="화면 이동">
             {navAll.map(([k,l])=>(
               <button key={k} className={"nv-"+k + (view===k ? " on" : "") + (k==="print" ? " print-btn" : "")}
@@ -4070,7 +4106,7 @@ function App({sb, profile, logout, churchId, leaveChurch}){
             {photoJob && <span className="photo-job" title="예전에 넣은 큰 사진을 작게 줄이는 중입니다">{photoJob}</span>}
             {/* 내 메뉴 — 새로고침·교회 바꾸기·로그아웃을 이름 단추 안으로 모음 (10.47) */}
             <div className="me-wrap" ref={meRef}>
-              <button className={"me-pill" + (meOpen ? " open" : "")} onClick={()=>setMeOpen(o=>!o)}
+              <button className={"me-pill" + (meOpen ? " open" : "")} onClick={()=>{ setNavOpen(false); setMeOpen(o=>!o); }}
                 aria-haspopup="menu" aria-expanded={meOpen} title="내 메뉴">
                 <i>{String(meLabel).trim().charAt(0) || "나"}</i>
                 <span className="me-nm">{meLabel}</span><b aria-hidden="true">▾</b></button>
@@ -9405,7 +9441,7 @@ function ChurchConfig({saveConfig, churchName, homePhoto, homePhotoReady, initia
 /* ═══ 업데이트 소식 — 새 기능을 올릴 때 맨 위에 한 줄씩 더합니다 ═══
    who: "all" 모두 · "pastor" 관리자·교역자 · "admin" 관리자만  (쓸 수 없는 분에게는 보이지 않습니다) */
 const UPDATES = [
-  {date:"2026-12-20", who:"all", text:"메뉴를 새로 꾸몄습니다. 휴대폰과 컴퓨터 모두 같은 그림과 같은 색(출석 금색·심방 초록·중보기도 보라…)으로 보이고, 지금 있는 화면은 흰 바탕에 밑줄로 표시합니다. 휴대폰에서는 단추가 커졌고 「뒤로」도 위에 생겼습니다. 새로고침·교회 바꾸기·로그아웃은 오른쪽 위 이름 단추(▾)를 누르면 나옵니다."},
+  {date:"2026-12-20", who:"all", text:"메뉴를 새로 꾸몄습니다. 휴대폰과 컴퓨터 모두 같은 그림과 같은 색(출석 금색·심방 초록·중보기도 보라…)으로 보이고, 지금 있는 화면은 흰 바탕에 밑줄로 표시합니다. 휴대폰에서는 메뉴가 접혀 있다가 위 「☰ 메뉴」 단추를 누르면 펼쳐지고, 「뒤로」도 위에 생겼습니다. 새로고침·교회 바꾸기·로그아웃은 오른쪽 위 이름 단추(▾)를 누르면 나옵니다."},
   {date:"2026-12-19", who:"all", text:"교인 명부: 교회학교·속별 명부에서 교인 정보를 보다가 「뒤로」나 「← 명부로」를 누르면 보던 명단(그리고 보던 자리)으로 돌아옵니다."},
   {date:"2026-12-18", who:"all", text:"앱이 더 빨리 열립니다. 새 판을 처음 열 때만 몇 초 걸리고, 그다음부터는 기다림 없이 바로 열립니다."},
   {date:"2026-12-18", who:"all", text:"출석 체크: 예배당처럼 인터넷이 약한 곳에서 저장하지 못한 체크는 「저장 대기」로 표시하고 휴대폰에 보관했다가, 연결되면 저절로 다시 보냅니다. 오류 안내도 쉬운 우리말로 바꿨습니다."},
