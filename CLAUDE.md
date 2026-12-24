@@ -25,7 +25,6 @@
   - React 18 + 브라우저 안 Babel(`<script type="text/babel">`), 모두 CDN에서 불러온다.
   - 서버: Supabase (로그인, 자료 저장). 접속 주소와 공개 키(anon key)는 `app/index.html` 안에 있다. 공개용 키라 괜찮지만, **실제 보호는 서버 보호 규칙(RLS)이 맡는다.**
 - `privacy.html`: 개인정보처리방침
-- `book/index.html`: **북이음(Book-Ieum)** — 문서(한글·워드·PDF·텍스트)를 책으로 읽고 EPUB으로 내려받는 앱 (2026-12-21). 한 파일, 빌드 없음, 판 번호는 파일 안 `APP_VERSION`. 가입·로그인은 **설교이음 서버**(Supabase `bnfjpkbpjbkuaidysclq`)를 같이 쓴다 — 교회이음 서버에 붙이면 가입자가 교인 명단에 '승인 대기'로 들어가므로 쓰지 않는다. 문서와 책은 서버로 보내지 않고 그 기기(IndexedDB)에만 둔다.
 - 큰 파일이므로 통째로 읽지 말고 `grep`으로 찾아 필요한 부분만 읽고 고친다.
 
 ### 판 번호
@@ -92,3 +91,4 @@
 - 묵상이음 `romoo11/meditation-ieum`
 - 설교이음 `romoo11/SermonMap`
 - 회계이음 `romoo11/ChurchLedger`
+- 북이음 `romoo11/book-ieum` (문서를 책으로 읽고 EPUB 받기, 2026-12-22에 이 저장소의 `book/`에서 옮겨 감. 가입은 설교이음 서버를 같이 씀)
