@@ -1564,8 +1564,9 @@
     .nav-toggle.open .nt-lab{border-bottom-color:transparent}
     header.top:not(.nav-open) nav.mainnav{display:none}
     header.top.nav-open nav.mainnav{padding:4px 0 2px;animation:navDrop .14s ease-out}
-    .me-nm{display:none}
-    .me-pill{padding:2px 7px 2px 2px}
+    /* 이름까지 보이게 (10.49 — 「이」 한 글자만으로는 내 메뉴인 줄 알기 어려움) */
+    .me-nm{display:inline;max-width:58px}
+    .me-pill{padding:2px 7px 2px 2px;gap:4px}
   }
   @keyframes navDrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 </style>
@@ -2425,7 +2426,7 @@ const emptyMember = () => ({
 
 /* ───────── 대문 그림 (교회와 사람들, 스테인드글라스) ───────── */
 /* 판 표시 — 고칠 때마다 바꿉니다. 로그인 화면 맨 아래에 보이므로 새 판이 올라갔는지 바로 알 수 있습니다 */
-const APP_VER = "10.48";
+const APP_VER = "10.49";
 /* 교회이음 홈페이지 — 끝의 ?home 은 "로그인한 분도 앱으로 되돌려 보내지 말고 홈페이지를 보여 달라"는 표시입니다 */
 const HOME_URL = "/?home";
 
@@ -4077,7 +4078,7 @@ function App({sb, profile, logout, churchId, leaveChurch}){
               title="시작 화면으로">
               <Logo/>
             </button>
-            <button onClick={isAdmin ? renameChurch : undefined} title={isAdmin?"교회 이름 수정":""}>{churchName} 교인 관리</button>
+            <button onClick={isAdmin ? renameChurch : undefined} title={isAdmin?"교회 이름 수정":""}>{churchName} 목양수첩</button>
           </div>
           <button className={"back-btn"+(histLen>0?"":" off")} onClick={goBack}
             title="이전 화면으로" aria-hidden={histLen===0} tabIndex={histLen>0?0:-1}>‹ 뒤로</button>
@@ -9441,6 +9442,7 @@ function ChurchConfig({saveConfig, churchName, homePhoto, homePhotoReady, initia
 /* ═══ 업데이트 소식 — 새 기능을 올릴 때 맨 위에 한 줄씩 더합니다 ═══
    who: "all" 모두 · "pastor" 관리자·교역자 · "admin" 관리자만  (쓸 수 없는 분에게는 보이지 않습니다) */
 const UPDATES = [
+  {date:"2026-12-26", who:"all", text:"맨 위 교회 이름 옆 글자를 「교인 관리」에서 「목양수첩」으로 바꿨습니다. 휴대폰에서도 오른쪽 위 단추에 이름이 보입니다 — 누르면 새로고침·교회 바꾸기·로그아웃이 나옵니다."},
   {date:"2026-12-20", who:"all", text:"메뉴를 새로 꾸몄습니다. 휴대폰과 컴퓨터 모두 같은 그림과 같은 색(출석 금색·심방 초록·중보기도 보라…)으로 보이고, 지금 있는 화면은 흰 바탕에 밑줄로 표시합니다. 휴대폰에서는 메뉴가 접혀 있다가 위 「☰ 메뉴」 단추를 누르면 펼쳐지고, 「뒤로」도 위에 생겼습니다. 새로고침·교회 바꾸기·로그아웃은 오른쪽 위 이름 단추(▾)를 누르면 나옵니다."},
   {date:"2026-12-19", who:"all", text:"교인 명부: 교회학교·속별 명부에서 교인 정보를 보다가 「뒤로」나 「← 명부로」를 누르면 보던 명단(그리고 보던 자리)으로 돌아옵니다."},
   {date:"2026-12-18", who:"all", text:"앱이 더 빨리 열립니다. 새 판을 처음 열 때만 몇 초 걸리고, 그다음부터는 기다림 없이 바로 열립니다."},
