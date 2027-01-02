@@ -2426,7 +2426,7 @@ const emptyMember = () => ({
 
 /* ───────── 대문 그림 (교회와 사람들, 스테인드글라스) ───────── */
 /* 판 표시 — 고칠 때마다 바꿉니다. 로그인 화면 맨 아래에 보이므로 새 판이 올라갔는지 바로 알 수 있습니다 */
-const APP_VER = "10.49";
+const APP_VER = "10.50";
 /* 교회이음 홈페이지 — 끝의 ?home 은 "로그인한 분도 앱으로 되돌려 보내지 말고 홈페이지를 보여 달라"는 표시입니다 */
 const HOME_URL = "/?home";
 
@@ -3349,9 +3349,18 @@ function App({sb, profile, logout, churchId, leaveChurch}){
   /* 담당이 있어 범위가 좁은 사람 */
   const isLeader = !isAdmin && !fullView && rangeEnts.length > 0;
 
+  /* 교사(수정 담당)는 자기 부서의 장기결석 학생을 봅니다 (10.50, 대표 결정 2027-01-02).
+     교회학교 전체 수정 담당은 교회학교 장기결석 학생 모두. 열람 담당·속장은 지금처럼 보지 않습니다.
+     장기결석으로 옮기기·돌아오기는 관리자·교역자만 (교인 수정 화면의 장기결석 칸은 canEdit일 때만 보임) */
+  const teacherAbsent = m => {
+    if(!isLongAbsent(m)) return false;
+    const d = absentSchoolDeptOf(m);
+    if(!d || !d.key) return false;
+    return listEnts.some(e => { const k = entKey(e); return isW(e) && (k === "S_ALL" || k === "S_" + d.key); });
+  };
   /* 이 교인을 볼 수 있는가 / 고칠 수 있는가 */
-  const canViewM = m => isAdmin || listEnts.some(e => inScope(m, entKey(e)));
-  const canWriteM = m => isAdmin || listEnts.some(e => isW(e) && inScope(m, entKey(e)));
+  const canViewM = m => isAdmin || teacherAbsent(m) || listEnts.some(e => inScope(m, entKey(e)));
+  const canWriteM = m => isAdmin || teacherAbsent(m) || listEnts.some(e => isW(e) && inScope(m, entKey(e)));
   /* 출석 체크는 '수정'으로 준 담당 안에서만 (출석 체크만 담당 포함) */
   const canCheckMember = m => isAdmin || rangeEnts.some(e => isW(e) && inScope(m, entKey(e)));
 
@@ -3360,9 +3369,9 @@ function App({sb, profile, logout, churchId, leaveChurch}){
   const canCheckAtt = isAdmin || rangeEnts.some(isW);
   const isSchoolTeacher = listEnts.some(e => { const k = entKey(e); return k === "S_ALL" || k.indexOf("S_") === 0; });
 
-  /* 장기결석자는 관리자·교역자에게만 보입니다 */
+  /* 장기결석자는 관리자·교역자에게만 보입니다 — 교사(수정)는 자기 부서 장기결석 학생만 더 봅니다 */
   const canSeeAbsent = isAdmin || isPastorNow;
-  const seeable = canSeeAbsent ? members : members.filter(m => !isLongAbsent(m));
+  const seeable = canSeeAbsent ? members : members.filter(m => !isLongAbsent(m) || teacherAbsent(m));
   /* 재적 교인 — 교인 수·출석·생일에 쓰는 명단 (장기결석자 제외) */
   const activeMembers = members.filter(m => !isLongAbsent(m));
 
@@ -9442,6 +9451,7 @@ function ChurchConfig({saveConfig, churchName, homePhoto, homePhotoReady, initia
 /* ═══ 업데이트 소식 — 새 기능을 올릴 때 맨 위에 한 줄씩 더합니다 ═══
    who: "all" 모두 · "pastor" 관리자·교역자 · "admin" 관리자만  (쓸 수 없는 분에게는 보이지 않습니다) */
 const UPDATES = [
+  {date:"2027-01-02", who:"all", text:"교회학교: 부서를 수정할 수 있는 교사는 자기 부서 맨 아래 「장기결석자」 칸에서 장기결석 학생을 보고 정보를 고칠 수 있습니다. 장기결석으로 옮기기·돌아오기는 관리자·교역자가 합니다."},
   {date:"2026-12-26", who:"all", text:"맨 위 교회 이름 옆 글자를 「교인 관리」에서 「목양수첩」으로 바꿨습니다. 휴대폰에서도 오른쪽 위 단추에 이름이 보입니다 — 누르면 새로고침·교회 바꾸기·로그아웃이 나옵니다."},
   {date:"2026-12-20", who:"all", text:"메뉴를 새로 꾸몄습니다. 휴대폰과 컴퓨터 모두 같은 그림과 같은 색(출석 금색·심방 초록·중보기도 보라…)으로 보이고, 지금 있는 화면은 흰 바탕에 밑줄로 표시합니다. 휴대폰에서는 메뉴가 접혀 있다가 위 「☰ 메뉴」 단추를 누르면 펼쳐지고, 「뒤로」도 위에 생겼습니다. 새로고침·교회 바꾸기·로그아웃은 오른쪽 위 이름 단추(▾)를 누르면 나옵니다."},
   {date:"2026-12-19", who:"all", text:"교인 명부: 교회학교·속별 명부에서 교인 정보를 보다가 「뒤로」나 「← 명부로」를 누르면 보던 명단(그리고 보던 자리)으로 돌아옵니다."},
